@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,7 +18,11 @@
   <meta name="twitter:description" content="Deterministic, 100% air-gapped ASC X12 (837, 835, 270/271, 834, 850, 856, 810, 999) and UN/EDIFACT (ORDERS, DESADV, INVOIC, CONTRL) inspector, semantic diff, balancing validator, and HIPAA test-fixture scrubber for IntelliJ IDEA, PyCharm, DataGrip, Rider, GoLand &amp; WebStorm.">
   <meta name="twitter:image" content="https://ediprism.github.io/assets/og-banner.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('ediprism-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,299 +62,635 @@
   }
   </script>
 </head>
-<body>
+<body data-vertical="x12">
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="/">
-        <img src="/favicon.svg" width="28" height="28" alt="EdiPrism logo">
+        <img src="/favicon.svg" width="26" height="26" alt="EdiPrism mark">
         <span>EdiPrism</span>
-        <span class="brand-badge">JetBrains Plugin</span>
+        <span class="brand-sub">OFFLINE IDE SUITE</span>
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="/docs/">Docs Hub</a>
-        <a href="/x12/">ASC X12</a>
-        <a href="/edifact/">UN/EDIFACT</a>
-        <a href="/cobol/">COBOL &amp; EBCDIC</a>
-        <a href="/can/">CAN &amp; AUTOSAR</a>
-        <a href="/sbe/">SBE &amp; ITCH</a>
-        <a href="/security-air-gap.html">Air-Gap Security</a>
+
+      <nav class="nav-center" aria-label="Primary Navigation">
+        <div class="nav-dropdown" id="suiteDropdown">
+          <button type="button" class="nav-link" id="suiteDropdownBtn" aria-expanded="false" aria-haspopup="true">
+            <span>Plugins</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-panel" role="menu">
+            <a class="nav-dropdown-item" href="/x12/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-x12);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EdiPrism X12 EDIFACT <span class="nav-dropdown-id">#35990</span></span>
+                <span class="nav-dropdown-desc">ASC X12 (837/835/850) &amp; UN/EDIFACT loops, diff &amp; HIPAA scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/cobol/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-cobol);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EbcdicPrism Copybook <span class="nav-dropdown-id">#36104</span></span>
+                <span class="nav-dropdown-desc">COBOL .cpy offsets, EBCDIC/COMP-3 overlays, S0C7 &amp; PCI PAN scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/can/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-can);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">CanPrism DBC ARXML <span class="nav-dropdown-id">#36115</span></span>
+                <span class="nav-dropdown-desc">CAN/CAN FD 64-bit Motorola/Intel matrix, J1939, ARXML &amp; C99 codegen</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/sbe/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-sbe);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">SbePrism SBE ITCH <span class="nav-dropdown-id">#36273</span></span>
+                <span class="nav-dropdown-desc">FIX SBE XML offsets, ITCH 5.0/OUCH, nanosecond PCAP &amp; C++20/Rust</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/docs/">Docs Hub</a>
+        <a class="nav-link" href="/edifact/">UN/EDIFACT</a>
+        <a class="nav-link" href="/security-air-gap.html">Air-Gap Security</a>
+        <a class="nav-link" href="/support.html">Support</a>
+      </nav>
+
+      <div class="nav-right">
         <button type="button" class="cmd-trigger" onclick="openCmdPalette()" aria-label="Search documentation">
-          <span>Search guides&hellip;</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search&hellip;</span>
           <kbd>Ctrl K</kbd>
         </button>
-        <a class="btn btn-sm" href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">Install in IDE</a>
-      </nav>
+        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle color theme"></button>
+        <a class="btn btn-sm nav-cta" href="https://plugins.jetbrains.com/vendor/EdiPrism">Marketplace</a>
+        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">JetBrains Plugin Suite</div>
+        <a href="/x12/"><span class="nav-dropdown-dot" style="background:var(--v-x12);margin-top:0;"></span>EdiPrism &mdash; ASC X12 &amp; UN/EDIFACT (#35990)</a>
+        <a href="/cobol/"><span class="nav-dropdown-dot" style="background:var(--v-cobol);margin-top:0;"></span>EbcdicPrism &mdash; COBOL &amp; EBCDIC (#36104)</a>
+        <a href="/can/"><span class="nav-dropdown-dot" style="background:var(--v-can);margin-top:0;"></span>CanPrism &mdash; CAN DBC &amp; AUTOSAR (#36115)</a>
+        <a href="/sbe/"><span class="nav-dropdown-dot" style="background:var(--v-sbe);margin-top:0;"></span>SbePrism &mdash; FIX SBE, ITCH &amp; PCAP (#36273)</a>
+      </div>
+      <div class="mobile-drawer-group" style="margin-bottom:0;">
+        <div class="mobile-drawer-label">Reference &amp; Trust</div>
+        <a href="/docs/">Documentation Hub (64 Guides)</a>
+        <a href="/edifact/">UN/EDIFACT Reference</a>
+        <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
+        <a href="/support.html">Support &amp; Enterprise Procurement</a>
+      </div>
     </div>
   </header>
   <main class="container">
-    <section class="hero-center">
-      <div class="pill-row">
-        <span class="pill">100% Offline &amp; Air-Gapped</span>
-        <span class="pill pill-blue">Zero Cloud &bull; Zero Telemetry</span>
-        <span class="pill pill-purple">HIPAA &amp; PCI Safe</span>
+
+    <!-- BAND 1: ASYMMETRIC PRECISION HERO + LIVE MULTI-PROTOCOL WIRE TELEMETRY -->
+    <section class="band band-first">
+      <div class="hero-split">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Air-Gapped JetBrains Suite &middot; 4 Live Plugins &middot; Zero Egress
+          </div>
+          <h1>Inspect, Diff &amp; Scrub Regulated Data Formats Strictly Offline.</h1>
+          <p class="hero-lead">
+            Deterministic native JetBrains plugins for <strong>ASC X12 &amp; UN/EDIFACT</strong>, <strong>COBOL Copybooks &amp; EBCDIC</strong>, <strong>CAN DBC / AUTOSAR</strong>, and <strong>FIX SBE / ITCH / PCAP</strong> &mdash; engineered for healthcare, banking, automotive, and quant teams barred from pasting production payloads into web parsers or cloud LLMs.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="https://plugins.jetbrains.com/vendor/EdiPrism">Browse Suite on JetBrains Marketplace &rarr;</a>
+            <a class="btn btn-outline" href="/docs/">Explore 64 Engineering Guides</a>
+          </div>
+          <div class="install-bar">
+            <span>IDE &rarr; Plugins &rarr; Marketplace &rarr; <strong>EdiPrism</strong></span>
+            <button type="button" class="install-copy" onclick="copyText('EdiPrism', this)">Copy</button>
+          </div>
+        </div>
+
+        <div class="telemetry-card" aria-label="Interactive Multi-Protocol Wire Inspector Preview">
+          <div class="telemetry-head">
+            <div class="telemetry-tabs" role="tablist">
+              <button type="button" class="tel-tab active" data-tel-tab="x12" role="tab" aria-selected="true" onclick="switchTelemetry('x12')">
+                <span class="tel-dot" style="background:var(--v-x12);"></span>X12 837P
+              </button>
+              <button type="button" class="tel-tab" data-tel-tab="cobol" role="tab" aria-selected="false" onclick="switchTelemetry('cobol')">
+                <span class="tel-dot" style="background:var(--v-cobol);"></span>COBOL .cpy
+              </button>
+              <button type="button" class="tel-tab" data-tel-tab="can" role="tab" aria-selected="false" onclick="switchTelemetry('can')">
+                <span class="tel-dot" style="background:var(--v-can);"></span>CAN .dbc
+              </button>
+              <button type="button" class="tel-tab" data-tel-tab="sbe" role="tab" aria-selected="false" onclick="switchTelemetry('sbe')">
+                <span class="tel-dot" style="background:var(--v-sbe);"></span>FIX SBE
+              </button>
+            </div>
+            <span class="telemetry-tag">LOCAL JVM</span>
+          </div>
+
+          <!-- X12 Preview -->
+          <div class="telemetry-panel active" data-tel-panel="x12">
+            <div class="telemetry-wire">
+              <div class="tw-row"><span class="tw-ln">01</span><span><span class="tok-seg">ST</span>*<span class="tok-qual">837</span>*0001*005010X222A1~</span></div>
+              <div class="tw-row"><span class="tw-ln">02</span><span><span class="tok-seg">NM1</span>*<span class="tok-qual">85</span>*2*NORTHSTAR CLINIC*****XX*<span class="tok-amt">1234567893</span>~</span></div>
+              <div class="tw-row"><span class="tw-ln">03</span><span class="tw-hi"><span class="tok-seg">CLM</span>*PAT88410*<span class="tok-amt">340.50</span>***<span class="tok-qual">11:B:1</span>*Y*A*Y*Y~</span></div>
+              <div class="tw-row"><span class="tw-ln">04</span><span><span class="tok-seg">SV1</span>*<span class="tok-qual">HC:99214</span>*<span class="tok-amt">190.50</span>*UN*1***1~</span></div>
+              <div class="tw-row"><span class="tw-ln">05</span><span><span class="tok-seg">SV1</span>*<span class="tok-qual">HC:36415</span>*<span class="tok-amt">150.00</span>*UN*1***1~</span></div>
+            </div>
+            <div class="telemetry-readout">
+              <div class="tr-cell" style="border-left-color:var(--v-x12);"><div class="tr-k">Loop / Coordinate</div><div class="tr-v">2300 &middot; CLM-02</div></div>
+              <div class="tr-cell" style="border-left-color:var(--ok);"><div class="tr-k">BigDecimal Check</div><div class="tr-v">340.50 == &Sigma;SV1 &check;</div></div>
+              <div class="tr-cell"><div class="tr-k">NPI 80840 Luhn</div><div class="tr-v">1234567893 (Valid)</div></div>
+              <div class="tr-cell"><div class="tr-k">Network Egress</div><div class="tr-v">0 Bytes</div></div>
+            </div>
+            <div class="telemetry-foot">
+              <span>EdiPrism X12 EDIFACT &middot; #35990</span>
+              <a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">Install &rarr;</a>
+            </div>
+          </div>
+
+          <!-- COBOL Preview -->
+          <div class="telemetry-panel" data-tel-panel="cobol">
+            <div class="telemetry-wire">
+              <div class="tw-row"><span class="tw-ln">01</span><span>05 ACCT-PAN        PIC X(16).       <span class="tok-dim">// B1..16 (16B)</span></span></div>
+              <div class="tw-row"><span class="tw-ln">02</span><span class="tw-hi tw-hi-amber">05 SETTLE-AMT      PIC S9(7)V99 <span class="tok-qual">COMP-3</span>. <span class="tok-dim">// B17..21 (5B)</span></span></div>
+              <div class="tw-row"><span class="tw-ln">03</span><span>05 POST-DATE       PIC 9(8) <span class="tok-qual">COMP-3</span>.  <span class="tok-dim">// B22..26 (5B)</span></span></div>
+              <div class="tw-row"><span class="tw-ln">04</span><span><span class="tok-dim">HEX B17..21:</span> <span class="tok-amt">00 00 45 02 5C</span>  <span class="tok-dim">(IBM037 + BCD Sign 0xC)</span></span></div>
+              <div class="tw-row"><span class="tw-ln">05</span><span><span class="tok-dim">RECORD LRECL:</span> 128B FB &middot; 0 S0C7 Nibbles</span></div>
+            </div>
+            <div class="telemetry-readout">
+              <div class="tr-cell" style="border-left-color:var(--v-cobol);"><div class="tr-k">1-Based / 0-Based</div><div class="tr-v">17..21 / [16:21]</div></div>
+              <div class="tr-cell" style="border-left-color:var(--ok);"><div class="tr-k">Decoded COMP-3</div><div class="tr-v">+450.25 (Sign 0xC)</div></div>
+              <div class="tr-cell"><div class="tr-k">PCI PAN Scrubber</div><div class="tr-v">BIN Kept + Luhn &check;</div></div>
+              <div class="tr-cell"><div class="tr-k">Codepages</div><div class="tr-v">IBM037 / 1047 / 1140</div></div>
+            </div>
+            <div class="telemetry-foot">
+              <span>EbcdicPrism Copybook Viewer &middot; #36104</span>
+              <a href="/cobol/">Product Hub &rarr;</a>
+            </div>
+          </div>
+
+          <!-- CAN Preview -->
+          <div class="telemetry-panel" data-tel-panel="can">
+            <div class="telemetry-wire">
+              <div class="tw-row"><span class="tw-ln">01</span><span><span class="tok-seg">BO_</span> 2364539904 J1939_EEC1_Ctrl: 8 INV</span></div>
+              <div class="tw-row"><span class="tw-ln">02</span><span class="tw-hi tw-hi-rose"> <span class="tok-qual">SG_</span> EngSpeed   : 24|16@1+ (0.125,0) [0|8031] "rpm"</span></div>
+              <div class="tw-row"><span class="tw-ln">03</span><span> <span class="tok-qual">SG_</span> ReqTorque  : 15|16@0- (0.1,-500) [-500|500] "Nm"</span></div>
+              <div class="tw-row"><span class="tw-ln">04</span><span><span class="tok-dim">WIRE ID:</span> <span class="tok-amt">0x0CF00400</span> &middot; PGN 61444 (PDU2) &middot; SA 0x00</span></div>
+              <div class="tw-row"><span class="tw-ln">05</span><span><span class="tok-dim">MATRIX:</span> 64-bit Classic CAN &middot; Byte 2 Overlap Flagged</span></div>
+            </div>
+            <div class="telemetry-readout">
+              <div class="tr-cell" style="border-left-color:var(--v-can);"><div class="tr-k">J1939 PGN / Prio</div><div class="tr-v">61444 (0xF004) &middot; P3</div></div>
+              <div class="tr-cell" style="border-left-color:var(--ok);"><div class="tr-k">Bit Order Engine</div><div class="tr-v">Motorola @0 + Intel @1</div></div>
+              <div class="tr-cell"><div class="tr-k">Trace Decoder</div><div class="tr-v">candump / Vector .asc</div></div>
+              <div class="tr-cell"><div class="tr-k">Codegen</div><div class="tr-v">MISRA-Clean C99 .h</div></div>
+            </div>
+            <div class="telemetry-foot">
+              <span>CanPrism DBC ARXML Viewer &middot; #36115</span>
+              <a href="/can/">Product Hub &rarr;</a>
+            </div>
+          </div>
+
+          <!-- FIX SBE Preview -->
+          <div class="telemetry-panel" data-tel-panel="sbe">
+            <div class="telemetry-wire">
+              <div class="tw-row"><span class="tw-ln">01</span><span>&lt;sbe:message name="MDIncrementalRefresh" id="46" blockLength="11"&gt;</span></div>
+              <div class="tw-row"><span class="tw-ln">02</span><span class="tw-hi tw-hi-blue">  &lt;field name="TransactTime" type="uint64" offset="0"/&gt; <span class="tok-dim">B0..7 LE</span></span></div>
+              <div class="tw-row"><span class="tw-ln">03</span><span>  &lt;field name="MatchEvent"   type="MatchBits" offset="8"/&gt; <span class="tok-dim">B8</span></span></div>
+              <div class="tw-row"><span class="tw-ln">04</span><span><span class="tok-dim">PCAP MAGIC:</span> <span class="tok-amt">0xA1B23C4D</span> (Solarflare Hardware ns)</span></div>
+              <div class="tw-row"><span class="tw-ln">05</span><span><span class="tok-dim">FEEDS:</span> CME MDP 3.0 &middot; Nasdaq ITCH 5.0 &middot; OUCH 5.0</span></div>
+            </div>
+            <div class="telemetry-readout">
+              <div class="tr-cell" style="border-left-color:var(--v-sbe);"><div class="tr-k">Root Wire Span</div><div class="tr-v">B0..B7 &middot; uint64 LE</div></div>
+              <div class="tr-cell" style="border-left-color:var(--ok);"><div class="tr-k">PCAP Engine</div><div class="tr-v">Pure-JVM (No libpcap)</div></div>
+              <div class="tr-cell"><div class="tr-k">Evolution Diff</div><div class="tr-v">sinceVersion Safe &check;</div></div>
+              <div class="tr-cell"><div class="tr-k">Zero-Copy Export</div><div class="tr-v">C++20 / #[no_std] Rust</div></div>
+            </div>
+            <div class="telemetry-foot">
+              <span>SbePrism SBE ITCH Viewer &middot; #36273</span>
+              <a href="/sbe/">Product Hub &rarr;</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <h1>Inspect, Diff, Validate &amp; Scrub <code>ASC X12</code> and <code>UN/EDIFACT</code> Inside Any JetBrains IDE</h1>
-      <p class="lead">
-        Purpose-built for healthcare clearinghouse, payer/provider (<code>837P/I/D</code>, <code>835</code>, <code>270/271</code>, <code>834</code>, <code>999</code>), retail ERP (<code>850</code>, <code>856</code>, <code>810</code>), and global logistics (<code>ORDERS</code>, <code>DESADV</code>, <code>INVOIC</code>, <code>CONTRL</code>) engineers barred from pasting production payloads into web parsers or cloud LLMs.
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">Install Free Tier + 14-Day Pro Trial &rarr;</a>
-        <a class="btn btn-outline" href="/docs/">Browse 45+ EDI Engineering Guides</a>
-        <a class="btn btn-outline" href="https://github.com/EdiPrism/ediprism">GitHub Docs &amp; Issues</a>
-      </div>
-      <div class="ide-strip" aria-label="Supported JetBrains IDEs">
-        <span class="ide-chip">IntelliJ IDEA</span>
-        <span class="ide-chip">PyCharm</span>
-        <span class="ide-chip">DataGrip</span>
-        <span class="ide-chip">Rider</span>
-        <span class="ide-chip">GoLand</span>
-        <span class="ide-chip">WebStorm</span>
+
+      <div class="spec-rail" aria-label="Core Architectural Guarantees">
+        <div class="spec-cell">
+          <div class="spec-val">0 Bytes</div>
+          <div class="spec-lbl">External network sockets, cloud APIs, LLM calls, or usage telemetry</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-val">20&ndash;50+ MB</div>
+          <div class="spec-lbl">Streaming pull-parsers &amp; background read-actions that keep IDE UI smooth</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-val">8 JetBrains IDEs</div>
+          <div class="spec-lbl">Pure <code>com.intellij.modules.platform</code> ABI &mdash; zero Java-plugin crashes</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-val">14-Day Trial</div>
+          <div class="spec-lbl">Forever-free core tier + offline RSA licensing via JetBrains s.r.o.</div>
+        </div>
       </div>
     </section>
 
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-val">0 Bytes</div>
-        <div class="kpi-lbl">External network traffic, cloud APIs, or telemetry pings</div>
+    <!-- BAND 2: 4-PLUGIN AIR-GAPPED SUITE BENTO -->
+    <section class="band">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">01 &middot; The Air-Gapped Plugin Suite</div>
+          <h2 class="section-title">Four Specialized Inspectors. One Zero-Egress Standard.</h2>
+          <p class="section-desc">Each plugin targets a single regulated wire or file specification with clean-room parsers, semantic <code>Ctrl+D</code> diffs, and deterministic test-fixture scrubbers.</p>
+        </div>
+        <a class="btn btn-sm btn-outline" href="https://plugins.jetbrains.com/vendor/EdiPrism">All 4 on Marketplace &rarr;</a>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-val">20&ndash;50+ MB</div>
-        <div class="kpi-lbl">Streaming <code>StAEDI</code> pull-parser &amp; background read-actions</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-val">X12 + EDIFACT</div>
-        <div class="kpi-lbl">Unified dual-standard loop tree, semantic diff &amp; validator</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-val">80840 Luhn</div>
-        <div class="kpi-lbl">Deterministic <code>HmacSHA256</code> HIPAA Safe Harbor NPI scrubber</div>
-      </div>
-    </div>
 
-    <div class="ide-frame">
-      <div class="ide-titlebar">
-        <div class="ide-dots">
-          <span class="ide-dot r"></span><span class="ide-dot y"></span><span class="ide-dot g"></span>
-          <span style="font-size:0.8rem;color:#94a3b8;margin-left:8px;">EdiPrism X12 EDIFACT &mdash; JetBrains IDE Workspace</span>
-        </div>
-        <div class="tab-bar" role="tablist">
-          <button type="button" class="tab-btn active" data-ide-tab="0" onclick="switchIdeTab(0)">Animated Tour</button>
-          <button type="button" class="tab-btn" data-ide-tab="1" onclick="switchIdeTab(1)">Loop Tree &amp; Inspector</button>
-          <button type="button" class="tab-btn" data-ide-tab="2" onclick="switchIdeTab(2)">Semantic EDI Diff</button>
-          <button type="button" class="tab-btn" data-ide-tab="3" onclick="switchIdeTab(3)">Claim &amp; ERA Balancing</button>
-          <button type="button" class="tab-btn" data-ide-tab="4" onclick="switchIdeTab(4)">106-Byte ISA Rescue</button>
-        </div>
-      </div>
-      <div class="tab-panel active" data-ide-panel="0">
-        <img src="/assets/ediprism-showcase.gif" alt="Animated walkthrough of EdiPrism X12 EDIFACT loop hierarchy, semantic diff, balancing validator, and broken ISA fixer inside IntelliJ IDEA">
-        <div class="tab-caption"><span>Full workflow preview inside IntelliJ IDEA (identical across PyCharm, DataGrip, Rider, GoLand &amp; WebStorm).</span><a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">View on Marketplace &rarr;</a></div>
-      </div>
-      <div class="tab-panel" data-ide-panel="1">
-        <img src="/assets/01-loop-tree-and-inspector.png" alt="Hierarchical HL and 2000A/2000B/2300/2400 loop tree with live element breakdown table" loading="lazy">
-        <div class="tab-caption"><span>Two-way caret synchronization between raw EDI segments, hierarchical <code>HL</code> loops, and composite sub-elements.</span><a href="/x12/837p-professional-claim-loop-structure.html">Read 837P Loop Guide &rarr;</a></div>
-      </div>
-      <div class="tab-panel" data-ide-panel="2">
-        <img src="/assets/02-semantic-edi-diff.png" alt="Semantic EDI Diff masking ISA GS ST control numbers and timestamps while highlighting real claim dollar changes" loading="lazy">
-        <div class="tab-caption"><span>Native <code>Ctrl+D</code> / <code>Alt+Shift+D</code> Semantic Diff strips envelope timestamp noise and wraps single-line streams automatically.</span><a href="/guides/semantic-edi-diff-ignore-isa-gs-control-numbers.html">How Semantic Diff Works &rarr;</a></div>
-      </div>
-      <div class="tab-panel" data-ide-panel="3">
-        <img src="/assets/03-financial-balancing-validator.png" alt="Offline BigDecimal CLM-02 and 835 BPR-02 financial balancing validator and trailer count checker" loading="lazy">
-        <div class="tab-caption"><span>Exact <code>BigDecimal</code> reconciliation for <code>CLM-02 == sum(SV1-02)</code>, <code>BPR-02 == sum(CLP-04) - PLB</code>, orphan <code>HL</code>, and <code>SE-01</code> trailers.</span><a href="/x12-837-clm02-service-line-balancing.html">Read Balancing Math &rarr;</a></div>
-      </div>
-      <div class="tab-panel" data-ide-panel="4">
-        <img src="/assets/04-free-tier-isa-rescue-and-highlighting.png" alt="Free-tier broken 106-byte ISA Slack/Jira space-collapse detector and 1-click padding repair" loading="lazy">
-        <div class="tab-caption"><span>Forever-Free Tier detects Slack/Jira/Teams collapsed <code>ISA</code> fixed-width spaces (<code>&lt;106</code> bytes) and repairs offsets in 1 click.</span><a href="/fix-x12-isa-106-characters.html">106-Byte ISA Offset Map &rarr;</a></div>
-      </div>
-    </div>
-
-    <h2>Try Interactive Coordinate Inspection (Synthetic <code>837P</code> Demo)</h2>
-    <p class="lead" style="margin-bottom:16px;">
-      Click any synthetic segment below to see how EdiPrism resolves loop context, composite element coordinates, balancing equations, and <code>80840</code> Luhn NPI checks locally inside your editor.
-    </p>
-    <div class="ide-frame">
-      <div class="ide-titlebar">
-        <div class="ide-dots"><span class="ide-dot r"></span><span class="ide-dot y"></span><span class="ide-dot g"></span></div>
-        <span style="font-size:0.8rem;color:#94a3b8;">synthetic_837p_demo.x12 &mdash; Click any segment line to inspect</span>
-        <span class="pill" style="font-size:0.68rem;padding:2px 8px;">Client-Side Synthetic Sample</span>
-      </div>
-      <div class="explorer-grid">
-        <div class="explorer-code">
-          <div class="edi-line" onclick="inspectDemoSeg('st', this)"><span class="tok-seg">ST</span>*<span class="tok-qual">837</span>*0001*<span class="tok-qual">005010X222A1</span>~ <span class="tok-dim">// Pos #1</span></div>
-          <div class="edi-line" onclick="inspectDemoSeg('hl1', this)"><span class="tok-seg">HL</span>*1**<span class="tok-qual">20</span>*1~ <span class="tok-dim">// Loop 2000A Root</span></div>
-          <div class="edi-line" onclick="inspectDemoSeg('nm1', this)"><span class="tok-seg">NM1</span>*<span class="tok-qual">85</span>*2*NORTHSTAR CLINIC*****<span class="tok-qual">XX</span>*<span class="tok-amt">1234567893</span>~</div>
-          <div class="edi-line active" onclick="inspectDemoSeg('clm', this)"><span class="tok-seg">CLM</span>*PAT88410*<span class="tok-amt">340.50</span>***<span class="tok-qual">11:B:1</span>*Y*A*Y*Y~</div>
-          <div class="edi-line" onclick="inspectDemoSeg('sv1a', this)"><span class="tok-seg">SV1</span>*<span class="tok-qual">HC:99214</span>*<span class="tok-amt">190.50</span>*UN*1***1~</div>
-          <div class="edi-line" onclick="inspectDemoSeg('sv1b', this)"><span class="tok-seg">SV1</span>*<span class="tok-qual">HC:36415</span>*<span class="tok-amt">150.00</span>*UN*1***1~</div>
-        </div>
-        <div class="explorer-inspector" id="demoInspectorBody">
+      <div class="suite-grid">
+        <article class="suite-card" style="--card-accent:var(--v-x12);">
           <div>
-            <div class="insp-loop">Loop 2300 &bull; Claim Information (ST Pos #7)</div>
-            <div class="insp-title">CLM &mdash; Health Care Claim &amp; Composite Place of Service</div>
-            <table class="insp-table">
-              <tbody>
-                <tr><td><code>CLM-01</code></td><td><strong>PAT88410</strong></td><td>Patient Control Number (echoed in 835 CLP-01)</td></tr>
-                <tr><td><code>CLM-02</code></td><td><strong>340.50</strong></td><td>Total Claim Charge == sum(SV1-02): 190.50 + 150.00</td></tr>
-                <tr><td><code>CLM-05-1</code></td><td><strong>11</strong></td><td>Place of Service: Office</td></tr>
-                <tr><td><code>CLM-05-3</code></td><td><strong>1</strong></td><td>Claim Frequency: Original Submission</td></tr>
-              </tbody>
-            </table>
+            <div class="suite-top">
+              <span class="suite-badge"><span class="tel-dot" style="background:var(--v-x12);"></span>Healthcare &amp; Supply Chain</span>
+              <span class="suite-id">#35990 &middot; v1.1.0</span>
+            </div>
+            <h3>EdiPrism X12 EDIFACT</h3>
+            <p>Lenient <code>&lt;106</code>-byte Slack/Jira <code>ISA</code> rescue, hierarchical <code>HL</code> &amp; loop tree (<code>837</code>/<code>835</code>/<code>270</code>/<code>850</code>/<code>ORDERS</code>), semantic <code>Ctrl+D</code> diff, <code>BigDecimal</code> claim/ERA balancing, <code>999</code> rejection pinpointer, and <code>80840</code> Luhn HIPAA scrubber.</p>
+            <div class="suite-specs">
+              <span class="suite-chip">ASC X12 5010/4010</span>
+              <span class="suite-chip">UN/EDIFACT</span>
+              <span class="suite-chip">999 Pinpointer</span>
+              <span class="suite-chip">HIPAA Safe Harbor</span>
+            </div>
           </div>
-          <div style="font-size:0.81rem;color:#94a3b8;">BigDecimal Balancing Validator checks CLM-02 == sum(SV1-02 / SV2-03 / SV3-02) with zero float drift.</div>
+          <div class="suite-actions">
+            <a class="suite-link" href="/x12/">Explore X12 &amp; EDIFACT Docs &rarr;</a>
+            <a class="suite-link-muted" href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">Install #35990 &#8599;</a>
+          </div>
+        </article>
+
+        <article class="suite-card" style="--card-accent:var(--v-cobol);">
+          <div>
+            <div class="suite-top">
+              <span class="suite-badge"><span class="tel-dot" style="background:var(--v-cobol);"></span>Mainframe &amp; Core Banking</span>
+              <span class="suite-id">#36104 &middot; v1.0.1</span>
+            </div>
+            <h3>EbcdicPrism Copybook Viewer</h3>
+            <p>Instant 1-based &amp; 0-based COBOL <code>.cpy</code> byte offsets, <code>REDEFINES</code> &amp; <code>RDW</code> framing, 7-codepage <code>EBCDIC</code> + <code>COMP-3</code> record overlays, batch <code>S0C7</code> nibble pinpointer, semantic binary diff, and Luhn-valid PCI-DSS PAN scrubber.</p>
+            <div class="suite-specs">
+              <span class="suite-chip">COBOL .cpy</span>
+              <span class="suite-chip">IBM037 / 1047</span>
+              <span class="suite-chip">COMP-3 / S0C7</span>
+              <span class="suite-chip">PCI PAN Scrubber</span>
+            </div>
+          </div>
+          <div class="suite-actions">
+            <a class="suite-link" href="/cobol/">Explore COBOL &amp; EBCDIC Hub &rarr;</a>
+            <a class="suite-link-muted" href="https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer">Install #36104 &#8599;</a>
+          </div>
+        </article>
+
+        <article class="suite-card" style="--card-accent:var(--v-can);">
+          <div>
+            <div class="suite-top">
+              <span class="suite-badge"><span class="tel-dot" style="background:var(--v-can);"></span>Automotive &amp; Embedded</span>
+              <span class="suite-id">#36115 &middot; v1.0.1</span>
+            </div>
+            <h3>CanPrism DBC ARXML Viewer</h3>
+            <p>Interactive 64-bit CAN &amp; 512-bit CAN FD Motorola (<code>@0</code>) vs. Intel (<code>@1</code>) bit-packing matrix, bit-overlap &amp; <code>DLC</code> validator, 29-bit <code>SAE J1939 PGN</code> decoder, <code>AUTOSAR 4.x .arxml</code> flattener, <code>candump</code>/<code>.asc</code> replay, and <code>C99</code> codegen.</p>
+            <div class="suite-specs">
+              <span class="suite-chip">CAN / CAN FD .dbc</span>
+              <span class="suite-chip">AUTOSAR .arxml</span>
+              <span class="suite-chip">SAE J1939</span>
+              <span class="suite-chip">C99 Codegen</span>
+            </div>
+          </div>
+          <div class="suite-actions">
+            <a class="suite-link" href="/can/">Explore CAN &amp; AUTOSAR Hub &rarr;</a>
+            <a class="suite-link-muted" href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">Install #36115 &#8599;</a>
+          </div>
+        </article>
+
+        <article class="suite-card" style="--card-accent:var(--v-sbe);">
+          <div>
+            <div class="suite-top">
+              <span class="suite-badge"><span class="tel-dot" style="background:var(--v-sbe);"></span>Quant, HFT &amp; Exchanges</span>
+              <span class="suite-id">#36273 &middot; v1.0.0</span>
+            </div>
+            <h3>SbePrism SBE ITCH Viewer</h3>
+            <p>Zero-hijack <code>&lt;sbe:messageSchema&gt;</code> byte-offset pills, 64-bit CPU word matrix, built-in <code>Nasdaq ITCH 5.0</code> &amp; <code>OUCH 5.0</code> catalogs, pure-JVM nanosecond <code>.pcap</code> &amp; <code>CME MDP 3.0</code> decoder, schema evolution diff, and zero-copy <code>C++20</code>/<code>Rust</code> codegen.</p>
+            <div class="suite-specs">
+              <span class="suite-chip">FIX SBE XML</span>
+              <span class="suite-chip">ITCH 5.0 / CME</span>
+              <span class="suite-chip">Nanosecond PCAP</span>
+              <span class="suite-chip">C++20 / Rust</span>
+            </div>
+          </div>
+          <div class="suite-actions">
+            <a class="suite-link" href="/sbe/">Explore FIX SBE &amp; PCAP Hub &rarr;</a>
+            <a class="suite-link-muted" href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">Install #36273 &#8599;</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="ide-rail" aria-label="Supported JetBrains IDEs">
+        <span class="ide-rail-label">Verified Cross-IDE Compatibility (2025.1+)</span>
+        <div class="ide-strip">
+          <span class="ide-chip">IntelliJ IDEA</span>
+          <span class="ide-chip">CLion</span>
+          <span class="ide-chip">RustRover</span>
+          <span class="ide-chip">PyCharm</span>
+          <span class="ide-chip">DataGrip</span>
+          <span class="ide-chip">Rider</span>
+          <span class="ide-chip">GoLand</span>
+          <span class="ide-chip">WebStorm</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <h2>Why Regulated Engineering Teams Standardize on EdiPrism</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="card-tag">Free Tier</span>
-        <h3>1-Click Slack/Jira Broken <code>ISA</code> Rescue</h3>
-        <p>Automatically infers delimiters even when chat/ticket tools collapse fixed-width <code>ISA</code> spaces below 106 bytes, restoring exact <code>0..105</code> byte offsets in one click.</p>
+    <!-- BAND 3: REAL IDE WORKSPACE GALLERY ACROSS ALL 4 PLUGINS -->
+    <section class="band">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">02 &middot; Live IDE Captures</div>
+          <h2 class="section-title">Built Directly Into the JetBrains Editor &amp; ToolWindow</h2>
+          <p class="section-desc">Real unretouched captures across all four plugins &mdash; native caret sync, gutter folding, <code>Ctrl+D</code> semantic diff viewers, and zero startup nag modals.</p>
+        </div>
       </div>
-      <div class="card">
-        <span class="card-tag">Loop Navigation</span>
-        <h3>Hierarchical <code>HL</code> &amp; Business Loop Tree</h3>
-        <p>Reconstructs nested <code>1000A/B &rarr; 2000A/B/C &rarr; 2300 &rarr; 2400</code>, <code>835 CLP/SVC</code>, <code>856 S/O/T/P/I</code>, and <code>EDIFACT SG2/SG25</code> with code folding.</p>
-      </div>
-      <div class="card">
-        <span class="card-tag">Git &amp; PR Review</span>
-        <h3>Semantic EDI Diff (<code>Ctrl+D</code> / <code>Alt+Shift+D</code>)</h3>
-        <p>Masks volatile <code>ISA</code>/<code>GS</code>/<code>ST</code>/<code>UNB</code> control numbers &amp; dates while unwrapping single-line files so real clinical or pricing diffs jump out.</p>
-      </div>
-      <div class="card">
-        <span class="card-tag">Pre-Clearinghouse QA</span>
-        <h3><code>999</code> Pinpointer &amp; <code>BigDecimal</code> Balancing</h3>
-        <p>Jumps directly from an inbound <code>999 IK3/IK4</code> rejection to the exact offending outbound <code>837</code> element, and verifies <code>CLM-02</code> &amp; <code>BPR-02</code> math.</p>
-      </div>
-      <div class="card">
-        <span class="card-tag">Unit-Test Fixtures</span>
-        <h3>HIPAA Scrubber &amp; 1-Click Batch Slicer</h3>
-        <p>Extracts one failing claim + parent <code>HL</code> chain from a <code>50 MB</code> batch and scrubs <code>NM1</code>/<code>N3</code>/<code>N4</code>/<code>DMG</code>/<code>REF</code> while keeping valid <code>80840</code> Luhn NPIs.</p>
-      </div>
-      <div class="card">
-        <span class="card-tag">Extensibility</span>
-        <h3><code>BYOS</code> Schemas &amp; Local JSON/CSV Export</h3>
-        <p>Load trading-partner <code>StAEDI</code> XML or JSON companion schemas and export structured payloads to JSON/CSV locally with zero external dependencies.</p>
-      </div>
-    </div>
 
-    <h2>Forever-Free Tier vs. <code>[Pro]</code> Feature Matrix</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Capability</th>
-            <th>Free Tier (Forever Free &bull; Zero Nag Modals)</th>
-            <th><code>[Pro]</code> (14-Day Free Trial in IDE)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Lenient <code>ISA</code> (<code>&lt;106</code>-byte) &amp; <code>UNA</code> Pre-Normalizer + 1-Click Header Padding Fix</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-          <tr><td><code>20&ndash;50+ MB</code> Incremental Lexer, Syntax Highlighting &amp; Hover Coordinates (<code>SV1-01-2</code>)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-          <tr><td>1-Click Single-Line Stream Wrap / Unwrap (<code>Alt+Shift+E</code>, EDIFACT <code>?'</code> escape-safe)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
-          <tr><td>Hierarchical <code>HL</code> &amp; Loop Tree ToolWindow, Code Folding &amp; Inline Loop Hints</td><td>&mdash;</td><td class="yes">Included</td></tr>
-          <tr><td>Semantic EDI Diff (<code>Alt+Shift+D</code> &amp; Native <code>Ctrl+D</code> Diff Viewer Integration)</td><td>&mdash;</td><td class="yes">Included</td></tr>
-          <tr><td>Inbound <code>999</code> Rejection Pinpointer (<code>IK3-02</code> / <code>IK4-01</code> &rarr; Exact Outbound Element)</td><td>&mdash;</td><td class="yes">Included</td></tr>
-          <tr><td>Offline Trailer (<code>SE01</code>/<code>GE01</code>/<code>UNT</code>), Orphan <code>HL</code> &amp; <code>BigDecimal</code> Balancing Validator</td><td>&mdash;</td><td class="yes">Included</td></tr>
-          <tr><td>1-Click Test-Fixture Claim/Order Slicer + Deterministic HIPAA Safe Harbor Scrubber</td><td>&mdash;</td><td class="yes">Included</td></tr>
-          <tr><td>Bring-Your-Own-Schema (<code>StAEDI</code> XML &amp; JSON) + Trading Partner Profiles + JSON/CSV Export</td><td>&mdash;</td><td class="yes">Included</td></tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="ide-frame">
+        <div class="ide-titlebar">
+          <span class="ide-crumb"><strong>JetBrains Workspace</strong> <span>&middot; Native Swing / Platform UI</span></span>
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-ide-tab="0" role="tab" aria-selected="true" onclick="switchIdeTab(0)">EdiPrism Tour</button>
+            <button type="button" class="tab-btn" data-ide-tab="1" role="tab" aria-selected="false" onclick="switchIdeTab(1)">Loop Tree</button>
+            <button type="button" class="tab-btn" data-ide-tab="2" role="tab" aria-selected="false" onclick="switchIdeTab(2)">Semantic Diff</button>
+            <button type="button" class="tab-btn" data-ide-tab="3" role="tab" aria-selected="false" onclick="switchIdeTab(3)">Balancing</button>
+            <button type="button" class="tab-btn" data-ide-tab="4" role="tab" aria-selected="false" onclick="switchIdeTab(4)">ISA Rescue</button>
+            <button type="button" class="tab-btn" data-ide-tab="5" role="tab" aria-selected="false" onclick="switchIdeTab(5)">EbcdicPrism</button>
+            <button type="button" class="tab-btn" data-ide-tab="6" role="tab" aria-selected="false" onclick="switchIdeTab(6)">CanPrism</button>
+            <button type="button" class="tab-btn" data-ide-tab="7" role="tab" aria-selected="false" onclick="switchIdeTab(7)">SbePrism</button>
+          </div>
+        </div>
+        <div class="tab-panel active" data-ide-panel="0">
+          <img src="/assets/ediprism-showcase.gif" alt="Animated walkthrough of EdiPrism X12 EDIFACT loop hierarchy, semantic diff, balancing validator, and broken ISA fixer inside IntelliJ IDEA">
+          <div class="tab-caption"><span>Full EdiPrism workflow inside IntelliJ IDEA (identical across PyCharm, DataGrip, Rider, GoLand &amp; WebStorm).</span><a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">Install EdiPrism #35990 &rarr;</a></div>
+        </div>
+        <div class="tab-panel" data-ide-panel="1">
+          <img src="/assets/01-loop-tree-and-inspector.png" alt="Hierarchical HL and 2000A/2000B/2300/2400 loop tree with live element breakdown table" loading="lazy">
+          <div class="tab-caption"><span>Two-way caret sync between raw EDI segments, hierarchical <code>HL</code> loops, and composite sub-elements.</span><a href="/x12/837p-professional-claim-loop-structure.html">Read 837P Loop Guide &rarr;</a></div>
+        </div>
+        <div class="tab-panel" data-ide-panel="2">
+          <img src="/assets/02-semantic-edi-diff.png" alt="Semantic EDI Diff masking ISA GS ST control numbers and timestamps while highlighting real claim dollar changes" loading="lazy">
+          <div class="tab-caption"><span>Native <code>Ctrl+D</code> / <code>Alt+Shift+D</code> Semantic Diff strips envelope timestamp noise and unwraps single-line files automatically.</span><a href="/guides/semantic-edi-diff-ignore-isa-gs-control-numbers.html">How Semantic Diff Works &rarr;</a></div>
+        </div>
+        <div class="tab-panel" data-ide-panel="3">
+          <img src="/assets/03-financial-balancing-validator.png" alt="Offline BigDecimal CLM-02 and 835 BPR-02 financial balancing validator and trailer count checker" loading="lazy">
+          <div class="tab-caption"><span>Exact <code>BigDecimal</code> reconciliation for <code>CLM-02 == sum(SV1-02)</code>, <code>BPR-02 == sum(CLP-04) - PLB</code>, orphan <code>HL</code>, and <code>SE-01</code> trailers.</span><a href="/x12-837-clm02-service-line-balancing.html">Read Balancing Math &rarr;</a></div>
+        </div>
+        <div class="tab-panel" data-ide-panel="4">
+          <img src="/assets/04-free-tier-isa-rescue-and-highlighting.png" alt="Free-tier broken 106-byte ISA Slack/Jira space-collapse detector and 1-click padding repair" loading="lazy">
+          <div class="tab-caption"><span>Forever-Free Tier detects Slack/Jira/Teams collapsed <code>ISA</code> fixed-width spaces (<code>&lt;106</code> bytes) and repairs offsets in 1 click.</span><a href="/fix-x12-isa-106-characters.html">106-Byte ISA Offset Map &rarr;</a></div>
+        </div>
+        <div class="tab-panel" data-ide-panel="5">
+          <img src="/assets/cobol/ebcdicprism-showcase.gif" alt="EbcdicPrism Copybook Viewer COBOL byte offsets, EBCDIC COMP-3 overlay, S0C7 diagnostics, and PCI PAN scrubber" loading="lazy">
+          <div class="tab-caption"><span><strong>EbcdicPrism (#36104):</strong> Inline <code>.cpy</code> offsets, multi-codepage <code>EBCDIC</code>/<code>COMP-3</code> overlays, <code>S0C7</code> pinpointer, and PCI PAN scrubbing.</span><a href="/cobol/">Open COBOL Hub &rarr;</a></div>
+        </div>
+        <div class="tab-panel" data-ide-panel="6">
+          <img src="/assets/can/canprism-showcase.gif" alt="CanPrism DBC ARXML Viewer 64-bit Motorola and Intel bit matrix, overlap validator, candump decoder, and C99 codegen" loading="lazy">
+          <div class="tab-caption"><span><strong>CanPrism (#36115):</strong> 64-bit CAN / CAN FD bit-packing matrix, overlap detection, <code>candump</code>/<code>.asc</code> decoder, and <code>C99</code> codegen.</span><a href="/can/">Open CAN Hub &rarr;</a></div>
+        </div>
+        <div class="tab-panel" data-ide-panel="7">
+          <img src="/assets/sbe/sbeprism-showcase.gif" alt="SbePrism SBE ITCH Viewer wire byte-offset pills, 64-bit word matrix, nanosecond PCAP decoder, and C++20/Rust codegen" loading="lazy">
+          <div class="tab-caption"><span><strong>SbePrism (#36273):</strong> Zero-hijack SBE XML wire pills, 64-bit word matrix, pure-JVM nanosecond <code>.pcap</code> &amp; <code>ITCH 5.0</code> decoder.</span><a href="/sbe/">Open SBE Hub &rarr;</a></div>
+        </div>
+      </div>
+    </section>
 
-    <h2>Explore the EDI Engineering Knowledge Base</h2>
-    <div class="grid">
-      <a class="card card-link" href="/x12/">
-        <span class="card-tag">13 Transaction Guides</span>
-        <h3>ASC X12 Healthcare &amp; Supply Chain Hub &rarr;</h3>
-        <p>Loop hierarchies, segment tables, and balancing math for <code>837P/I/D</code>, <code>835</code>, <code>270/271</code>, <code>276/277</code>, <code>278</code>, <code>834</code>, <code>820</code>, <code>850</code>, <code>856</code>, and <code>810</code>.</p>
-      </a>
-      <a class="card card-link" href="/edifact/">
-        <span class="card-tag">7 Message Guides</span>
-        <h3>UN/EDIFACT Global Logistics Hub &rarr;</h3>
-        <p><code>UNA</code>/<code>UNB</code> envelope syntax, <code>?'</code> release escaping, and segment groups for <code>ORDERS</code>, <code>DESADV</code>, <code>INVOIC</code>, <code>ORDRSP</code>, and <code>CONTRL</code>.</p>
-      </a>
-      <a class="card card-link" href="/docs/">
-        <span class="card-tag">Interactive Lookups &amp; IDEs</span>
-        <h3>Error Lookups, Calculators &amp; IDE Workflows &rarr;</h3>
-        <p>Searchable <code>999 IK3/IK4</code>, <code>835 CAS/CARC</code>, <code>271 AAA</code>, live <code>80840</code> NPI Luhn calculator, and workflows for PyCharm, DataGrip, IntelliJ &amp; Rider.</p>
-      </a>
-      <a class="card card-link" href="/cobol/">
-        <span class="card-tag">Mainframe Sister Plugin</span>
-        <h3>EbcdicPrism: COBOL Copybook &amp; EBCDIC Hub &rarr;</h3>
-        <p>100% offline <code>.cpy</code> byte offsets, <code>COMP-3</code> packed decimal decoding, <code>S0C7</code> validator, semantic binary diff, and Luhn-valid PCI PAN scrubbing.</p>
-      </a>
-      <a class="card card-link" href="/can/">
-        <span class="card-tag">Automotive Sister Plugin</span>
-        <h3>CanPrism: CAN DBC, J1939 &amp; AUTOSAR Hub &rarr;</h3>
-        <p>100% offline 64-bit Motorola/Intel bit matrix, bit-overlap validator, semantic <code>.dbc</code>/<code>.arxml</code> diff, <code>candump</code>/<code>.asc</code> decoder, <code>C99</code> codegen &amp; NDA scrubber.</p>
-      </a>
-      <a class="card card-link" href="/sbe/">
-        <span class="card-tag">Quant / HFT Sister Plugin</span>
-        <h3>SbePrism: FIX SBE, Nasdaq ITCH 5.0 &amp; PCAP Hub &rarr;</h3>
-        <p>100% offline <code>&lt;sbe:messageSchema&gt;</code> byte-offset pills, 64-bit word matrix, nanosecond <code>.pcap</code> &amp; <code>MoldUDP64</code> decoder, zero-copy <code>C++20</code>/<code>Rust</code> codegen &amp; alpha scrubber.</p>
-      </a>
-    </div>
+    <!-- BAND 4: INTERACTIVE CLIENT-SIDE 837P COORDINATE EXPLORER -->
+    <section class="band">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">03 &middot; Interactive Sample</div>
+          <h2 class="section-title">Live <code>837P</code> Coordinate &amp; Loop Resolution</h2>
+          <p class="section-desc">Click any synthetic segment line below to see how EdiPrism resolves loop context, composite element indices, <code>BigDecimal</code> balancing, and <code>80840</code> Luhn NPI checks locally.</p>
+        </div>
+      </div>
 
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>Does EdiPrism transmit any EDI payloads, schemas, or telemetry over the network?</summary>
-        <p>Never. EdiPrism contains zero HTTP clients, zero cloud/LLM calls, zero analytics SDKs, and zero external telemetry sockets. All parsing, diffing, validation, and HMAC-SHA256 scrubbing execute strictly in-memory inside your local JetBrains IDE process.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Which JetBrains IDEs and versions are supported?</summary>
-        <p>Because EdiPrism is built cleanly against the core IntelliJ Platform API (<code>com.intellij.modules.platform</code>) without Java-only plugin dependencies, a single install works across IntelliJ IDEA, PyCharm, DataGrip, Rider, GoLand, WebStorm, PhpStorm, and RubyMine (2025.1 and newer).</p>
-      </details>
-      <details class="faq-item">
-        <summary>How is licensing handled for corporate and air-gapped teams?</summary>
-        <p>Licensing is handled natively by JetBrains Marketplace (Merchant of Record) with offline RSA certificate verification inside the IDE, supporting individual subscriptions, organization floating/assigned seats, 14-day free trials, and corporate purchase orders.</p>
-      </details>
-    </div>
+      <div class="ide-frame">
+        <div class="ide-titlebar">
+          <span class="ide-crumb"><strong>synthetic_837p_demo.x12</strong> <span>&middot; Click any line to inspect</span></span>
+          <span class="ide-crumb-badge">Client-Side Synthetic Fixture</span>
+        </div>
+        <div class="explorer-grid">
+          <div class="explorer-code">
+            <div class="edi-line" onclick="inspectDemoSeg('st', this)"><span class="edi-ln">01</span><span><span class="tok-seg">ST</span>*<span class="tok-qual">837</span>*0001*<span class="tok-qual">005010X222A1</span>~ <span class="tok-dim">// Pos #1</span></span></div>
+            <div class="edi-line" onclick="inspectDemoSeg('hl1', this)"><span class="edi-ln">02</span><span><span class="tok-seg">HL</span>*1**<span class="tok-qual">20</span>*1~ <span class="tok-dim">// Loop 2000A Root</span></span></div>
+            <div class="edi-line" onclick="inspectDemoSeg('nm1', this)"><span class="edi-ln">03</span><span><span class="tok-seg">NM1</span>*<span class="tok-qual">85</span>*2*NORTHSTAR CLINIC*****<span class="tok-qual">XX</span>*<span class="tok-amt">1234567893</span>~</span></div>
+            <div class="edi-line active" onclick="inspectDemoSeg('clm', this)"><span class="edi-ln">04</span><span><span class="tok-seg">CLM</span>*PAT88410*<span class="tok-amt">340.50</span>***<span class="tok-qual">11:B:1</span>*Y*A*Y*Y~</span></div>
+            <div class="edi-line" onclick="inspectDemoSeg('sv1a', this)"><span class="edi-ln">05</span><span><span class="tok-seg">SV1</span>*<span class="tok-qual">HC:99214</span>*<span class="tok-amt">190.50</span>*UN*1***1~</span></div>
+            <div class="edi-line" onclick="inspectDemoSeg('sv1b', this)"><span class="edi-ln">06</span><span><span class="tok-seg">SV1</span>*<span class="tok-qual">HC:36415</span>*<span class="tok-amt">150.00</span>*UN*1***1~</span></div>
+          </div>
+          <div class="explorer-inspector" id="demoInspectorBody">
+            <div>
+              <div class="insp-loop">Loop 2300 &middot; Claim Information (ST Pos #7)</div>
+              <div class="insp-title">CLM &mdash; Health Care Claim &amp; Composite Place of Service</div>
+              <table class="insp-table">
+                <tbody>
+                  <tr><td><code>CLM-01</code></td><td><strong>PAT88410</strong></td><td>Patient Control Number (echoed in 835 CLP-01)</td></tr>
+                  <tr><td><code>CLM-02</code></td><td><strong>340.50</strong></td><td>Total Claim Charge == sum(SV1-02): 190.50 + 150.00</td></tr>
+                  <tr><td><code>CLM-05-1</code></td><td><strong>11</strong></td><td>Place of Service: Office</td></tr>
+                  <tr><td><code>CLM-05-3</code></td><td><strong>1</strong></td><td>Claim Frequency: Original Submission</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="insp-note">BigDecimal Balancing Validator checks CLM-02 == sum(SV1-02 / SV2-03 / SV3-02) with zero float drift.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 5: ENGINEERING CAPABILITY LEDGER & FREE VS PRO MATRIX -->
+    <section class="band">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">04 &middot; Engineering Architecture</div>
+          <h2 class="section-title">Why Regulated Teams Standardize on EdiPrism</h2>
+        </div>
+      </div>
+
+      <div class="ledger-grid">
+        <div class="ledger-item">
+          <div class="ledger-num"><span>01</span><span class="ledger-tag">Free Tier</span></div>
+          <h3>1-Click Slack/Jira Broken <code>ISA</code> Rescue</h3>
+          <p>Infers delimiters even when chat/ticket tools collapse fixed-width <code>ISA</code> spaces below 106 bytes, restoring exact <code>0..105</code> byte offsets in one click.</p>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-num"><span>02</span><span class="ledger-tag">Loop Navigation</span></div>
+          <h3>Hierarchical <code>HL</code> &amp; Business Loop Tree</h3>
+          <p>Reconstructs nested <code>1000A/B &rarr; 2000A/B/C &rarr; 2300 &rarr; 2400</code>, <code>835 CLP/SVC</code>, <code>856 S/O/T/P/I</code>, and <code>EDIFACT SG2/SG25</code> with native code folding.</p>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-num"><span>03</span><span class="ledger-tag">Git &amp; PR Review</span></div>
+          <h3>Semantic Diff (<code>Ctrl+D</code> / <code>Alt+Shift+D</code>)</h3>
+          <p>Masks volatile <code>ISA</code>/<code>GS</code>/<code>ST</code>/<code>UNB</code> control numbers &amp; batch timestamps while unwrapping single-line files so real clinical or pricing diffs jump out.</p>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-num"><span>04</span><span class="ledger-tag">Pre-Clearinghouse QA</span></div>
+          <h3><code>999</code> Pinpointer &amp; <code>BigDecimal</code> Math</h3>
+          <p>Jumps directly from an inbound <code>999 IK3/IK4</code> rejection to the exact offending outbound <code>837</code> element, and verifies <code>CLM-02</code> &amp; <code>BPR-02</code> totals.</p>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-num"><span>05</span><span class="ledger-tag">Test Fixtures</span></div>
+          <h3>HIPAA / PCI Scrubber &amp; Batch Slicer</h3>
+          <p>Extracts one failing claim + parent <code>HL</code> chain from a <code>50 MB</code> batch and scrubs <code>NM1</code>/<code>N3</code>/<code>N4</code>/<code>DMG</code>/<code>REF</code> while keeping valid <code>80840</code> Luhn NPIs.</p>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-num"><span>06</span><span class="ledger-tag">Extensibility</span></div>
+          <h3><code>BYOS</code> Schemas &amp; Local Export</h3>
+          <p>Load trading-partner <code>StAEDI</code> XML or JSON companion schemas and export structured payloads, SQL DDL, or C99/C++20/Rust wire codecs strictly locally.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:42px;margin-bottom:14px;">EdiPrism Forever-Free Tier vs. <code>[Pro]</code> Capability Matrix</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Free Tier (Forever Free)</th>
+              <th><code>[Pro]</code> (14-Day Free Trial)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Lenient <code>ISA</code> (<code>&lt;106</code>-byte) &amp; <code>UNA</code> Pre-Normalizer + 1-Click Header Padding Fix</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td><code>20&ndash;50+ MB</code> Incremental Lexer, Syntax Highlighting &amp; Hover Coordinates (<code>SV1-01-2</code>)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>1-Click Single-Line Stream Wrap / Unwrap (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, EDIFACT <code>?'</code> escape-safe)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+            <tr><td>Hierarchical <code>HL</code> &amp; Loop Tree ToolWindow, Code Folding &amp; Inline Loop Hints</td><td>&mdash;</td><td class="yes">Included</td></tr>
+            <tr><td>Semantic EDI Diff (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> &amp; Native <kbd>Ctrl</kbd>+<kbd>D</kbd> Diff Viewer Integration)</td><td>&mdash;</td><td class="yes">Included</td></tr>
+            <tr><td>Inbound <code>999</code> Rejection Pinpointer (<code>IK3-02</code> / <code>IK4-01</code> &rarr; Exact Outbound Element)</td><td>&mdash;</td><td class="yes">Included</td></tr>
+            <tr><td>Offline Trailer (<code>SE01</code>/<code>GE01</code>/<code>UNT</code>), Orphan <code>HL</code> &amp; <code>BigDecimal</code> Balancing Validator</td><td>&mdash;</td><td class="yes">Included</td></tr>
+            <tr><td>1-Click Test-Fixture Claim/Order Slicer + Deterministic HIPAA Safe Harbor Scrubber</td><td>&mdash;</td><td class="yes">Included</td></tr>
+            <tr><td>Bring-Your-Own-Schema (<code>StAEDI</code> XML &amp; JSON) + Trading Partner Profiles + JSON/CSV Export</td><td>&mdash;</td><td class="yes">Included</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pricing-strip">
+        <div class="pricing-nums">
+          <span><strong>Free Core</strong> &mdash; $0 forever</span>
+          <span><strong>Individual</strong> &mdash; $5/mo or $50/yr</span>
+          <span><strong>Organization</strong> &mdash; $10/mo or $100/yr</span>
+        </div>
+        <span>14-day free trial &middot; Corporate POs &amp; invoices via <strong>JetBrains s.r.o.</strong></span>
+      </div>
+    </section>
+
+    <!-- BAND 6: KNOWLEDGE BASE & FAQ -->
+    <section class="band">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">05 &middot; Clean-Room Reference Portal</div>
+          <h2 class="section-title">64 Offline Engineering Guides &amp; Interactive Lookups</h2>
+          <p class="section-desc">Authored clean-room from public US Federal CMS specifications, UNECE UN/EDIFACT directories, ISO/INCITS COBOL, SAE J1939, and FIX SBE standards.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" onclick="openCmdPalette()">Search All 64 Guides (Ctrl+K)</button>
+      </div>
+
+      <div class="grid">
+        <a class="card card-link" href="/x12/">
+          <span class="card-tag">13 Transaction Guides</span>
+          <h3>ASC X12 Healthcare &amp; Supply Chain &rarr;</h3>
+          <p>Loop hierarchies, segment tables, and balancing math for <code>837P/I/D</code>, <code>835</code>, <code>270/271</code>, <code>276/277</code>, <code>278</code>, <code>834</code>, <code>820</code>, <code>850</code>, <code>856</code>, and <code>810</code>.</p>
+        </a>
+        <a class="card card-link" href="/edifact/">
+          <span class="card-tag">7 Message Guides</span>
+          <h3>UN/EDIFACT Global Logistics &rarr;</h3>
+          <p><code>UNA</code>/<code>UNB</code> envelope syntax, <code>?'</code> release escaping, and segment groups for <code>ORDERS</code>, <code>DESADV</code>, <code>INVOIC</code>, <code>ORDRSP</code>, and <code>CONTRL</code>.</p>
+        </a>
+        <a class="card card-link" href="/docs/">
+          <span class="card-tag">Interactive Lookups &amp; IDEs</span>
+          <h3>Error Lookups, Calculators &amp; IDE Guides &rarr;</h3>
+          <p>Searchable <code>999 IK3/IK4</code>, <code>835 CAS/CARC</code>, <code>271 AAA</code>, live <code>80840</code> NPI Luhn calculator, and workflows for PyCharm, DataGrip, IntelliJ &amp; Rider.</p>
+        </a>
+        <a class="card card-link" href="/cobol/">
+          <span class="card-tag">Mainframe Reference</span>
+          <h3>COBOL Copybooks, COMP-3 &amp; S0C7 &rarr;</h3>
+          <p>Exact <code>COMP-3</code> byte-width formulas, <code>IBM037</code> vs. <code>IBM1047</code> signed zoned overpunch tables, <code>REDEFINES</code> unions, and binary PCI PAN scrubbing.</p>
+        </a>
+        <a class="card card-link" href="/can/">
+          <span class="card-tag">Automotive Reference</span>
+          <h3>CAN DBC, SAE J1939 &amp; AUTOSAR &rarr;</h3>
+          <p>Motorola <code>@0</code> sawtooth vs. Intel <code>@1</code> bit math, 29-bit <code>J1939 PGN</code> extraction, and offline <code>AUTOSAR .arxml</code> to <code>C99</code> codec generation.</p>
+        </a>
+        <a class="card card-link" href="/sbe/">
+          <span class="card-tag">Quant Wire Reference</span>
+          <h3>FIX SBE, Nasdaq ITCH 5.0 &amp; PCAP &rarr;</h3>
+          <p>8-byte <code>messageHeader</code> layout, <code>actingBlockLength</code> evolution, <code>MoldUDP64</code> &amp; <code>uint48</code> nanosecond timestamps, and zero-copy <code>C++20</code>/<code>Rust</code> readers.</p>
+        </a>
+      </div>
+
+      <h3 style="margin-top:46px;margin-bottom:8px;">Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Do EdiPrism plugins transmit any payloads, schemas, or telemetry over the network?</summary>
+          <p>Never. Every plugin in the EdiPrism suite contains zero HTTP clients, zero cloud/LLM calls, zero analytics SDKs, and zero external telemetry sockets. All parsing, diffing, validation, and HMAC-SHA256 scrubbing execute strictly in-memory inside your local JetBrains IDE process.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which JetBrains IDEs and versions are supported?</summary>
+          <p>Every plugin depends strictly on the core IntelliJ Platform API (<code>com.intellij.modules.platform</code>) without Java-only plugin dependencies, so a single install works natively across IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, WebStorm, PhpStorm, and RubyMine (2025.1 and newer).</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is licensing handled for corporate and air-gapped teams?</summary>
+          <p>Licensing is handled natively by JetBrains Marketplace (<code>JetBrains s.r.o.</code>, Merchant of Record) with offline RSA certificate verification inside the IDE, supporting Individual and Organization subscriptions, 14-day free trials, multi-seat admin assignment, and corporate purchase orders with zero startup nag modals.</p>
+        </details>
+      </div>
+    </section>
+
   </main>
   <div id="cmdModal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Search EdiPrism Documentation">
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
-        <span style="color:#38bdf8;font-weight:700;padding-right:6px;">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 45+ X12, EDIFACT, error code &amp; IDE guides (e.g. 837P, CLP, IK4, ORDERS, NPI, PyCharm)..." autocomplete="off">
+        <span class="cmd-prefix">&gt;</span>
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 64 guides (e.g. 837P, COMP-3, S0C7, Motorola @0, ITCH, PCAP, NPI)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate &middot; <kbd>Enter</kbd> open</span>
+        <span>100% Client-Side Index</span>
+      </div>
     </div>
   </div>
 
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
-        <a class="brand" href="/" style="margin-bottom:10px;">
-          <img src="/favicon.svg" width="24" height="24" alt="EdiPrism">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" width="22" height="22" alt="EdiPrism">
           <span>EdiPrism</span>
         </a>
-        <p style="font-size:0.85rem;color:#94a3b8;margin:8px 0 14px;">
-          Deterministic, 100% offline ASC X12 &amp; UN/EDIFACT inspector, semantic diff, financial balancing validator, and HIPAA Safe Harbor test-fixture scrubber for JetBrains IDEs.
+        <p class="footer-blurb">
+          Deterministic, 100% air-gapped protocol and binary data inspectors, semantic diffs, and test-fixture scrubbers for JetBrains IDEs. Zero servers, zero telemetry.
         </p>
-        <a class="btn btn-sm" href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">JetBrains Marketplace &rarr;</a>
+        <a class="btn btn-sm" href="https://plugins.jetbrains.com/vendor/EdiPrism">JetBrains Marketplace &rarr;</a>
       </div>
       <div class="footer-col">
-        <h4>Healthcare X12</h4>
+        <h4>Plugin Suite</h4>
         <ul>
-          <li><a href="/x12/837p-professional-claim-loop-structure.html">837P Professional Claim</a></li>
-          <li><a href="/x12/837i-institutional-claim-ub04-loops.html">837I Institutional Claim</a></li>
-          <li><a href="/x12/835-electronic-remittance-advice-loops.html">835 ERA Remittance</a></li>
-          <li><a href="/x12/270-271-eligibility-benefit-inquiry-response.html">270 / 271 Eligibility</a></li>
-          <li><a href="/x12/276-277-claim-status-stc-codes.html">276 / 277 Claim Status</a></li>
-          <li><a href="/x12/834-benefit-enrollment-maintenance-ins-hd.html">834 Benefit Enrollment</a></li>
+          <li><a href="/x12/">EdiPrism (X12 &amp; EDIFACT)</a></li>
+          <li><a href="/cobol/">EbcdicPrism (COBOL &amp; EBCDIC)</a></li>
+          <li><a href="/can/">CanPrism (CAN &amp; AUTOSAR)</a></li>
+          <li><a href="/sbe/">SbePrism (FIX SBE &amp; ITCH)</a></li>
+          <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Supply Chain &amp; EDIFACT</h4>
+        <h4>Healthcare &amp; Supply X12</h4>
         <ul>
-          <li><a href="/x12/850-purchase-order-po1-ctt-structure.html">X12 850 Purchase Order</a></li>
-          <li><a href="/x12/856-advance-ship-notice-hl-shipment-pack-item.html">X12 856 Advance Ship Notice</a></li>
-          <li><a href="/x12/810-invoice-big-it1-tds-balancing.html">X12 810 Invoice Balancing</a></li>
-          <li><a href="/edifact/orders-purchase-order-bgm-lin-uns.html">EDIFACT ORDERS</a></li>
-          <li><a href="/edifact/desadv-despatch-advice-cps-pac-lin.html">EDIFACT DESADV</a></li>
-          <li><a href="/edifact/invoic-commercial-invoice-moa-tax-alc.html">EDIFACT INVOIC</a></li>
+          <li><a href="/x12/837p-professional-claim-loop-structure.html">837P Professional Claim</a></li>
+          <li><a href="/x12/835-electronic-remittance-advice-loops.html">835 ERA Remittance</a></li>
+          <li><a href="/x12/270-271-eligibility-benefit-inquiry-response.html">270 / 271 Eligibility</a></li>
+          <li><a href="/x12/850-purchase-order-po1-ctt-structure.html">850 Purchase Order</a></li>
+          <li><a href="/x12/856-advance-ship-notice-hl-shipment-pack-item.html">856 Advance Ship Notice</a></li>
+          <li><a href="/edifact/orders-purchase-order-bgm-lin-uns.html">EDIFACT ORDERS &amp; INVOIC</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -358,46 +698,40 @@
         <ul>
           <li><a href="/x12-999-ik3-ik4-error-codes.html">999 IK3 / IK4 Error Lookup</a></li>
           <li><a href="/guides/carc-rarc-835-cas-group-codes-lookup.html">835 CAS &amp; CARC Lookup</a></li>
-          <li><a href="/guides/x12-271-aaa-reject-reason-codes-lookup.html">271 AAA Reject Codes</a></li>
           <li><a href="/guides/npi-luhn-80840-check-digit-validation.html">NPI 80840 Luhn Calculator</a></li>
-          <li><a href="/fix-x12-isa-106-characters.html">106-Byte ISA Header Fix</a></li>
-          <li><a href="/hipaa-scrub-837-835-test-fixtures.html">HIPAA Fixture Scrubber</a></li>
+          <li><a href="/cobol/comp-3-packed-decimal-byte-length.html">COMP-3 Byte Calculator</a></li>
+          <li><a href="/can/motorola-big-endian-vs-intel-little-endian-can-bit-numbering.html">CAN Motorola @0 vs Intel @1</a></li>
+          <li><a href="/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html">FIX SBE Wire Alignment</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>IDEs &amp; Trust</h4>
+        <h4>Security &amp; Legal</h4>
         <ul>
-          <li><a href="/cobol/">EbcdicPrism (COBOL &amp; EBCDIC)</a></li>
-          <li><a href="/can/">CanPrism (CAN &amp; AUTOSAR)</a></li>
-          <li><a href="/sbe/">SbePrism (FIX SBE &amp; ITCH)</a></li>
-          <li><a href="/ide/intellij-idea-java-kotlin-edi-staedi-workflow.html">IntelliJ IDEA &amp; PyCharm</a></li>
-          <li><a href="/security-air-gap.html">Air-Gap Security Architecture</a></li>
-          <li><a href="/privacy.html">Privacy Policy</a> &bull; <a href="/eula.html">EULA</a></li>
-          <li><a href="/support.html">Support &amp; Issue Tracker</a></li>
+          <li><a href="/security-air-gap.html">Air-Gap Architecture</a></li>
+          <li><a href="/hipaa-scrub-837-835-test-fixtures.html">HIPAA Safe Harbor Scrubbing</a></li>
+          <li><a href="/ide/intellij-idea-java-kotlin-edi-staedi-workflow.html">JetBrains IDE Workflows</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/eula.html">EULA</a></li>
+          <li><a href="/support.html">Support &amp; Issue Trackers</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-legal">
-      <p style="margin:0 0 6px;">
-        <a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">EdiPrism (#35990)</a> &bull;
-        <a href="https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer">EbcdicPrism (#36104)</a> &bull;
-        <a href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">CanPrism (#36115)</a> &bull;
-        <a href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">SbePrism (#36273)</a> &bull;
-        <a href="https://github.com/EdiPrism/ediprism">EdiPrism Docs</a> &bull;
-        <a href="https://github.com/EdiPrism/ebcdicprism">EbcdicPrism Docs</a> &bull;
-        <a href="https://github.com/EdiPrism/canprism">CanPrism Docs</a> &bull;
-        <a href="https://github.com/EdiPrism/sbeprism">SbePrism Docs</a> &bull;
-        <a href="/support.html">Support</a> &bull;
-        <a href="/eula.html">EULA</a> &bull;
-        <a href="/privacy.html">Privacy</a> &bull;
-        <a href="/sitemap.xml">XML Sitemap</a>
-      </p>
+      <div class="footer-legal-links">
+        <a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">EdiPrism #35990</a>
+        <a href="https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer">EbcdicPrism #36104</a>
+        <a href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">CanPrism #36115</a>
+        <a href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">SbePrism #36273</a>
+        <a href="https://github.com/EdiPrism">GitHub Org</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
       <p style="margin:0;">
         X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, and SbePrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., or JetBrains s.r.o.
       </p>
     </div>
   </footer>
   <script src="/assets/search-index.js"></script>
-  <script src="/assets/site.js"></script>
+  <script src="/assets/site.js?v=2"></script>
 </body>
 </html>
