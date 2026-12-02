@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XptPrism CDISC XPT Viewer — 100% Offline SAS XPORT (.xpt), Dataset-JSON v1.1 &amp; Define-XML Plugin for JetBrains IDEs</title>
+  <meta name="description" content="100% air-gapped SAS V5/V8 XPORT (.xpt), CDISC Dataset-JSON v1.1, and Define-XML v2.0/v2.1 inspector featuring exact IBM 360 hex-float &amp; special missing (.A-.Z) decoding, offline FDA TCG validator, USUBJID semantic Ctrl+D diff, and HIPAA interval-preserving date-shift scrubber for PyCharm, DataGrip, IntelliJ IDEA, and Rider.">
+  <link rel="canonical" href="https://ediprism.github.io/xpt/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EdiPrism">
+  <meta property="og:title" content="XptPrism CDISC XPT Viewer — 100% Offline SAS XPORT (.xpt), Dataset-JSON v1.1 &amp; Define-XML Plugin for JetBrains IDEs">
+  <meta property="og:description" content="100% air-gapped SAS V5/V8 XPORT (.xpt), CDISC Dataset-JSON v1.1, and Define-XML v2.0/v2.1 inspector featuring exact IBM 360 hex-float &amp; special missing (.A-.Z) decoding, offline FDA TCG validator, USUBJID semantic Ctrl+D diff, and HIPAA interval-preserving date-shift scrubber for PyCharm, DataGrip, IntelliJ IDEA, and Rider.">
+  <meta property="og:url" content="https://ediprism.github.io/xpt/">
+  <meta property="og:image" content="https://ediprism.github.io/assets/og-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="XptPrism CDISC XPT Viewer — 100% Offline SAS XPORT (.xpt), Dataset-JSON v1.1 &amp; Define-XML Plugin for JetBrains IDEs">
+  <meta name="twitter:description" content="100% air-gapped SAS V5/V8 XPORT (.xpt), CDISC Dataset-JSON v1.1, and Define-XML v2.0/v2.1 inspector featuring exact IBM 360 hex-float &amp; special missing (.A-.Z) decoding, offline FDA TCG validator, USUBJID semantic Ctrl+D diff, and HIPAA interval-preserving date-shift scrubber for PyCharm, DataGrip, IntelliJ IDEA, and Rider.">
+  <meta name="twitter:image" content="https://ediprism.github.io/assets/og-banner.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('ediprism-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"XptPrism CDISC XPT Viewer — 100% Offline SAS XPORT (.xpt), Dataset-JSON v1.1 & Define-XML Plugin for JetBrains IDEs","description":"100% air-gapped SAS V5/V8 XPORT (.xpt), CDISC Dataset-JSON v1.1, and Define-XML v2.0/v2.1 inspector featuring exact IBM 360 hex-float & special missing (.A-.Z) decoding, offline FDA TCG validator, USUBJID semantic Ctrl+D diff, and HIPAA interval-preserving date-shift scrubber for PyCharm, DataGrip, IntelliJ IDEA, and Rider.","url":"https://ediprism.github.io/xpt/","author":{"@type":"Organization","name":"EdiPrism","url":"https://ediprism.github.io/"},"publisher":{"@type":"Organization","name":"EdiPrism"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EdiPrism","item":"https://ediprism.github.io/"},{"@type":"ListItem","position":2,"name":"Docs Hub","item":"https://ediprism.github.io/docs/"},{"@type":"ListItem","position":3,"name":"XptPrism CDISC XPT Viewer — 100% Offline SAS XPORT (.xpt), Dataset-JSON v1.1 & Define-XML Plugin for JetBrains IDEs","item":"https://ediprism.github.io/xpt/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does XptPrism hijack regular pom.xml, logback.xml, or package.json files?","acceptedAnswer":{"@type":"Answer","text":"Never. XptPrism sniffs only the first 4 KB of .xml and .json files for CDISC Define-XML (<ODM + DefineVersion) or Dataset-JSON (datasetJSONVersion) markers, leaving all standard project XML and JSON files 100% untouched."}},{"@type":"Question","name":"Does XptPrism require SAS, R haven, or Python pyreadstat installed locally?","acceptedAnswer":{"@type":"Answer","text":"No. XptPrism implements a 100% pure-JVM TS-140 binary XPT codec, Dataset-JSON v1.1 parser/writer, and XXE-hardened StAX Define-XML reader with zero native dependencies and zero network calls."}}]}]}
+  </script>
+</head>
+<body data-vertical="xpt">
+  <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="26" height="26" alt="EdiPrism mark">
+        <span>EdiPrism</span>
+        <span class="brand-sub">OFFLINE IDE SUITE</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary Navigation">
+        <div class="nav-dropdown" id="suiteDropdown">
+          <button type="button" class="nav-link" id="suiteDropdownBtn" aria-expanded="false" aria-haspopup="true">
+            <span>Plugins</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-panel" role="menu">
+            <a class="nav-dropdown-item" href="/x12/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-x12);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EdiPrism X12 EDIFACT <span class="nav-dropdown-id">#35990</span></span>
+                <span class="nav-dropdown-desc">ASC X12 (837/835/850) &amp; UN/EDIFACT loops, diff &amp; HIPAA scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/cobol/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-cobol);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EbcdicPrism Copybook <span class="nav-dropdown-id">#36104</span></span>
+                <span class="nav-dropdown-desc">COBOL .cpy offsets, EBCDIC/COMP-3 overlays, S0C7 &amp; PCI PAN scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/can/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-can);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">CanPrism DBC ARXML <span class="nav-dropdown-id">#36115</span></span>
+                <span class="nav-dropdown-desc">CAN/CAN FD 64-bit Motorola/Intel matrix, J1939, ARXML &amp; C99 codegen</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/sbe/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-sbe);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">SbePrism SBE ITCH <span class="nav-dropdown-id">#36273</span></span>
+                <span class="nav-dropdown-desc">FIX SBE XML offsets, ITCH 5.0/OUCH, nanosecond PCAP &amp; C++20/Rust</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/xpt/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-xpt);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">XptPrism CDISC XPT <span class="nav-dropdown-id">v1.0</span></span>
+                <span class="nav-dropdown-desc">SAS V5/V8 .xpt IBM floats, Dataset-JSON v1.1, Define-XML &amp; FDA TCG</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/docs/">Docs Hub</a>
+        <a class="nav-link" href="/edifact/">UN/EDIFACT</a>
+        <a class="nav-link" href="/security-air-gap.html">Air-Gap Security</a>
+        <a class="nav-link" href="/support.html">Support</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="cmd-trigger" onclick="openCmdPalette()" aria-label="Search documentation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search&hellip;</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle color theme"></button>
+        <a class="btn btn-sm nav-cta" href="https://plugins.jetbrains.com/vendor/EdiPrism">Marketplace</a>
+        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">JetBrains Plugin Suite</div>
+        <a href="/x12/"><span class="nav-dropdown-dot" style="background:var(--v-x12);margin-top:0;"></span>EdiPrism &mdash; ASC X12 &amp; UN/EDIFACT (#35990)</a>
+        <a href="/cobol/"><span class="nav-dropdown-dot" style="background:var(--v-cobol);margin-top:0;"></span>EbcdicPrism &mdash; COBOL &amp; EBCDIC (#36104)</a>
+        <a href="/can/"><span class="nav-dropdown-dot" style="background:var(--v-can);margin-top:0;"></span>CanPrism &mdash; CAN DBC &amp; AUTOSAR (#36115)</a>
+        <a href="/sbe/"><span class="nav-dropdown-dot" style="background:var(--v-sbe);margin-top:0;"></span>SbePrism &mdash; FIX SBE, ITCH &amp; PCAP (#36273)</a>
+        <a href="/xpt/"><span class="nav-dropdown-dot" style="background:var(--v-xpt);margin-top:0;"></span>XptPrism &mdash; CDISC XPT, Dataset-JSON &amp; Define-XML</a>
+      </div>
+      <div class="mobile-drawer-group" style="margin-bottom:0;">
+        <div class="mobile-drawer-label">Reference &amp; Trust</div>
+        <a href="/docs/">Documentation Hub (69 Guides)</a>
+        <a href="/edifact/">UN/EDIFACT Reference</a>
+        <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
+        <a href="/support.html">Support &amp; Enterprise Procurement</a>
+      </div>
+    </div>
+  </header>
+  <div class="doc-shell">
+    <main class="doc-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span>
+        <a href="/docs/">Docs Hub</a> <span>/</span>
+        <span>XptPrism Product Hub</span>
+      </nav>
+      <div class="pill-row">
+        <span class="pill">Offline Clean-Room Spec</span>
+        <span class="pill pill-accent">XptPrism Product Hub</span>
+      </div>
+      <h1>Inspect, Validate, Diff, Convert &amp; Scrub <code>SAS XPT</code>, <code>Dataset-JSON v1.1</code> &amp; <code>Define-XML</code> Offline</h1>
+      <p class="lead"><strong>XptPrism CDISC XPT Viewer</strong> brings deterministic, 100% local clinical trial data inspection to <strong>PyCharm, DataGrip, IntelliJ IDEA, Rider, GoLand, WebStorm, CLion, and RustRover</strong> &mdash; built for biostatisticians, statistical programmers (<code>SAS</code> / <code>R</code> / <code>Python</code>), CRO teams, and FDA / EMA regulatory engineers barred by HIPAA, 21 CFR Part 11, GDPR, and blinded-study security policies from uploading live <code>SDTM</code> or <code>ADaM</code> datasets into web viewers or cloud LLMs.</p>
+
+      <h2 id="install">Install Inside Any JetBrains IDE (<code>2025.1+</code>)</h2>
+<div class="callout callout-sec">
+  <strong>Zero Restart Dynamic Plugin &bull; 100% Air-Gapped JVM Execution &bull; Zero Native SAS / C++ DLLs</strong>
+  Browse the <a href="https://plugins.jetbrains.com/vendor/EdiPrism">EdiPrism Vendor Suite on JetBrains Marketplace</a> or open <strong>Settings / Preferences</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> / <kbd>Cmd</kbd>+<kbd>,</kbd>) &rarr; <strong>Plugins</strong> &rarr; <strong>Marketplace</strong> &rarr; search <strong><code>XptPrism CDISC XPT Viewer</code></strong> &rarr; click <strong>Install</strong>.
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 24px;">
+  <a class="btn btn-sm" href="https://plugins.jetbrains.com/vendor/EdiPrism">Browse EdiPrism on Marketplace &rarr;</a>
+  <a class="btn btn-sm btn-outline" href="https://github.com/EdiPrism/xptprism">GitHub Documentation &amp; Quickstart</a>
+  <a class="btn btn-sm btn-outline" href="https://github.com/EdiPrism/xptprism/issues">Issue Tracker &amp; Feature Requests</a>
+  <a class="btn btn-sm btn-outline" href="/privacy.html">Air-Gapped HIPAA Privacy Attestation</a>
+  <a class="btn btn-sm btn-outline" href="/eula.html">End-User License Agreement</a>
+</div>
+      <h2 id="free-vs-pro">Free Tier vs. <code>[Pro]</code> Clinical CDISC &amp; Regulatory Submission Workbench</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Clinical &amp; Regulatory Engineering Capability</th><th>Free Tier</th><th><code>[Pro]</code> (14-Day Trial)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Native Binary <code>SAS V5 / V8 XPORT</code> (<code>.xpt</code>, <code>.xport</code>) Editor</strong> with exact <code>IBM 360</code> hex-float conversion, SAS special missing fidelity (<code>.</code>, <code>._</code>, <code>.A&ndash;.Z</code>), and <code>1960-01-01</code> <code>DATE9.</code> / <code>DATETIME</code> decoding</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+      <tr><td><strong>Variable Dictionary (<code>140</code>-Byte <code>NAMESTR</code> Byte Offsets), Missing/Range Stats &amp; Built-In <code>11</code>-Domain <code>SDTM</code>/<code>ADaM</code> Catalog</strong></td><td class="yes">Included</td><td class="yes">Included</td></tr>
+      <tr><td><strong>Zero-Hijack <code>Define-XML v2.0 / v2.1</code> &amp; <code>CDISC Dataset-JSON v1.1</code> Auto-Pairing</strong> (CodeList decoded labels, Origins &amp; Derivations without touching <code>pom.xml</code> / <code>package.json</code>)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+      <tr><td><strong>Offline <code>FDA TCG</code> + <code>Define-XML</code> + Cross-Domain <code>DM</code> Validator</strong> (<code>&gt;8</code>-char names, <code>&gt;40</code>-char labels, <code>&gt;200</code>-char truncation, non-ASCII, partial <code>ISO-8601</code>, orphan <code>USUBJID</code>)</td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+      <tr><td><strong>Semantic <code>USUBJID</code>-Keyed Clinical Diff (<code>Alt+Shift+B</code> &amp; Native <code>Ctrl+D</code>)</strong> across <code>.xpt</code> and <code>Dataset-JSON v1.1</code> cuts (ignores volatile export timestamps &amp; row shuffling)</td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+      <tr><td><strong>Deterministic <code>HmacSHA256</code> HIPAA / Clinical PHI Scrubber (<code>Alt+Shift+R</code>)</strong> with cross-domain <code>USUBJID</code> stability &amp; interval-preserving per-subject date shifts</td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+      <tr><td><strong>1-Click <code>.xpt</code> &harr; <code>CDISC Dataset-JSON v1.1</code> Bi-Directional Converter + RFC 4180 <code>CSV</code>, <code>SQL DDL</code> &amp; <code>Python pandas</code> Loader Export</strong></td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="xpt-guides">Clinical Trial Data &amp; Regulatory Submission Engineering Guides</h2>
+<div class="grid">
+  <a class="card card-link" href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html"><span class="card-tag">Binary TS-140 Spec</span><h3>SAS V5 XPORT IBM 360 Hex Float &amp; Special Missing (.A&ndash;.Z) &rarr;</h3><p>80-byte fixed record framing, exact base-16 hexadecimal float decoding via Math.scalb, 28 SAS missing values, and 1960-01-01 dates.</p></a>
+  <a class="card card-link" href="/xpt/fda-tcg-sdtm-adam-xpt-validation-checklist.html"><span class="card-tag">FDA TCG QA</span><h3>Offline FDA TCG, SDTM/ADaM &amp; Define-XML Validation Checklist &rarr;</h3><p>Catching &gt;8-char variable names, &gt;40-char labels, non-ASCII bytes, bad ISO-8601 dates, CodeList drift, and orphan DM USUBJIDs locally.</p></a>
+  <a class="card card-link" href="/xpt/cdisc-dataset-json-v11-and-define-xml-v21-guide.html"><span class="card-tag">Modernization Bridge</span><h3>CDISC Dataset-JSON v1.1 &amp; Define-XML v2.1 Migration Guide &rarr;</h3><p>Lossless .xpt to Dataset-JSON v1.1 conversion, zero-hijack XXE-safe Define-XML pairing, and cross-format Ctrl+D parity verification.</p></a>
+  <a class="card card-link" href="/xpt/hipaa-usubjid-and-date-shift-clinical-scrubber.html"><span class="card-tag">HIPAA &amp; 21 CFR 11</span><h3>Deterministic HmacSHA256 USUBJID &amp; Interval-Preserving Date Shifting &rarr;</h3><p>Building Git-safe clinical unit-test fixtures that preserve cross-domain DM/AE/LB joins and exact AESTDTC &minus; RFSTDTC study-day intervals.</p></a>
+</div>
+      <div class="ide-frame" style="margin-top:32px;"><div class="ide-titlebar"><span class="ide-crumb"><strong>XptPrism</strong> <span>&middot; JetBrains IDE Workspace</span></span><span class="ide-crumb-badge">0 Bytes Network Egress</span></div><img src="/assets/xpt/xptprism-showcase.gif" alt="XptPrism CDISC XPT Viewer — 100% Offline SAS XPORT (.xpt), Dataset-JSON v1.1 &amp; Define-XML Plugin for JetBrains IDEs inside JetBrains IDE with XptPrism" style="display:block;width:100%;height:auto;" loading="lazy"></div>
+      <h2 id="faq">Frequently Asked Engineering Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Does XptPrism hijack regular pom.xml, logback.xml, or package.json files?</summary><p>Never. XptPrism sniffs only the first 4 KB of .xml and .json files for CDISC Define-XML (&lt;ODM + DefineVersion) or Dataset-JSON (datasetJSONVersion) markers, leaving all standard project XML and JSON files 100% untouched.</p></details>
+        <details class="faq-item"><summary>Does XptPrism require SAS, R haven, or Python pyreadstat installed locally?</summary><p>No. XptPrism implements a 100% pure-JVM TS-140 binary XPT codec, Dataset-JSON v1.1 parser/writer, and XXE-hardened StAX Define-XML reader with zero native dependencies and zero network calls.</p></details>
+      </div>
+
+
+      <div class="cta-box">
+        <h3>Inspect, Validate, Diff, Convert &amp; Scrub Clinical CDISC XPT Offline</h3>
+        <p>
+          Never upload live <code>SDTM</code> / <code>ADaM</code> <code>.xpt</code> extracts, <code>Dataset-JSON v1.1</code> files, or blinded <code>define.xml</code> packages into browser viewers. <strong>XptPrism CDISC XPT Viewer</strong> runs 100% air-gapped inside <strong>PyCharm, DataGrip, IntelliJ IDEA, Rider, GoLand, WebStorm, CLion, and RustRover</strong> with a forever-free core tier and a 14-day <code>[Pro]</code> trial.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="https://plugins.jetbrains.com/vendor/EdiPrism">Browse EdiPrism on Marketplace &rarr;</a>
+          <a class="btn btn-outline" href="https://github.com/EdiPrism/xptprism">GitHub Docs &amp; Issues</a>
+        </div>
+      </div>
+    </main>
+
+    <aside class="doc-sidebar" aria-label="Article Navigation">
+      <div class="side-box">
+        <h4>On This Page</h4>
+        <ul class="side-list">
+          <li><a href="#install">Install Inside Any JetBrains IDE (2025.1+)</a></li>
+          <li><a href="#free-vs-pro">Free Tier vs. [Pro] Clinical CDISC &amp; Regulatory Submission Workbench</a></li>
+          <li><a href="#xpt-guides">Clinical Trial Data &amp; Regulatory Submission Engineering Guides</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+
+        </ul>
+      </div>
+      <div class="side-box">
+        <h4>Related Reference Guides</h4>
+        <ul class="side-list">
+          <li><a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">IBM 360 Hex Float & Special Missing</a></li>
+          <li><a href="/xpt/fda-tcg-sdtm-adam-xpt-validation-checklist.html">FDA TCG Pre-Submission Checklist</a></li>
+          <li><a href="/security-air-gap.html">Air-Gap Security Architecture</a></li>
+
+        </ul>
+      </div>
+      <div class="side-box side-cta">
+        <h4>XptPrism &middot; Air-Gapped CDISC</h4>
+        <p>
+          Decode <code>IBM 360</code> hex floats &amp; <code>.A&ndash;.Z</code> special missing values, pair <code>Define-XML</code>, run offline <code>FDA TCG</code> QA, and scrub <code>USUBJID</code> fixtures locally.
+        </p>
+        <a class="btn btn-sm" style="width:100%;" href="https://github.com/EdiPrism/xptprism">XptPrism Docs &rarr;</a>
+      </div>
+    </aside>
+  </div>
+  <div id="cmdModal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Search EdiPrism Documentation">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span class="cmd-prefix">&gt;</span>
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 69 guides (e.g. 837P, COMP-3, S0C7, Motorola @0, ITCH, XPT, Define-XML)..." autocomplete="off">
+        <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate &middot; <kbd>Enter</kbd> open</span>
+        <span>100% Client-Side Index</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" width="22" height="22" alt="EdiPrism">
+          <span>EdiPrism</span>
+        </a>
+        <p class="footer-blurb">
+          Deterministic, 100% air-gapped protocol and binary data inspectors, semantic diffs, and test-fixture scrubbers for JetBrains IDEs. Zero servers, zero telemetry.
+        </p>
+        <a class="btn btn-sm" href="https://plugins.jetbrains.com/vendor/EdiPrism">JetBrains Marketplace &rarr;</a>
+      </div>
+      <div class="footer-col">
+        <h4>Plugin Suite</h4>
+        <ul>
+          <li><a href="/x12/">EdiPrism (X12 &amp; EDIFACT)</a></li>
+          <li><a href="/cobol/">EbcdicPrism (COBOL &amp; EBCDIC)</a></li>
+          <li><a href="/can/">CanPrism (CAN &amp; AUTOSAR)</a></li>
+          <li><a href="/sbe/">SbePrism (FIX SBE &amp; ITCH)</a></li>
+          <li><a href="/xpt/">XptPrism (CDISC XPT &amp; Define-XML)</a></li>
+          <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Healthcare &amp; Supply X12</h4>
+        <ul>
+          <li><a href="/x12/837p-professional-claim-loop-structure.html">837P Professional Claim</a></li>
+          <li><a href="/x12/835-electronic-remittance-advice-loops.html">835 ERA Remittance</a></li>
+          <li><a href="/x12/270-271-eligibility-benefit-inquiry-response.html">270 / 271 Eligibility</a></li>
+          <li><a href="/x12/850-purchase-order-po1-ctt-structure.html">850 Purchase Order</a></li>
+          <li><a href="/x12/856-advance-ship-notice-hl-shipment-pack-item.html">856 Advance Ship Notice</a></li>
+          <li><a href="/edifact/orders-purchase-order-bgm-lin-uns.html">EDIFACT ORDERS &amp; INVOIC</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Lookups &amp; Tools</h4>
+        <ul>
+          <li><a href="/x12-999-ik3-ik4-error-codes.html">999 IK3 / IK4 Error Lookup</a></li>
+          <li><a href="/guides/carc-rarc-835-cas-group-codes-lookup.html">835 CAS &amp; CARC Lookup</a></li>
+          <li><a href="/guides/npi-luhn-80840-check-digit-validation.html">NPI 80840 Luhn Calculator</a></li>
+          <li><a href="/cobol/comp-3-packed-decimal-byte-length.html">COMP-3 Byte Calculator</a></li>
+          <li><a href="/can/motorola-big-endian-vs-intel-little-endian-can-bit-numbering.html">CAN Motorola @0 vs Intel @1</a></li>
+          <li><a href="/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html">FIX SBE Wire Alignment</a></li>
+          <li><a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">SAS XPT IBM 360 Float</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Security &amp; Legal</h4>
+        <ul>
+          <li><a href="/security-air-gap.html">Air-Gap Architecture</a></li>
+          <li><a href="/hipaa-scrub-837-835-test-fixtures.html">HIPAA Safe Harbor Scrubbing</a></li>
+          <li><a href="/ide/intellij-idea-java-kotlin-edi-staedi-workflow.html">JetBrains IDE Workflows</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/eula.html">EULA</a></li>
+          <li><a href="/support.html">Support &amp; Issue Trackers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div class="footer-legal-links">
+        <a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">EdiPrism #35990</a>
+        <a href="https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer">EbcdicPrism #36104</a>
+        <a href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">CanPrism #36115</a>
+        <a href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">SbePrism #36273</a>
+        <a href="/xpt/">XptPrism CDISC XPT</a>
+        <a href="https://github.com/EdiPrism">GitHub Org</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+      <p style="margin:0;">
+        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, and XptPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, or JetBrains s.r.o.
+      </p>
+    </div>
+  </footer>
+  <script src="/assets/search-index.js"></script>
+  <script src="/assets/site.js?v=2"></script>
+</body>
+</html>

@@ -36,6 +36,7 @@
   --v-cobol: #f59e0b;
   --v-can: #fb7185;
   --v-sbe: #60a5fa;
+  --v-xpt: #34d399;
 
   /* Semantic statuses */
   --ok: #34d399;
@@ -77,6 +78,12 @@ body[data-vertical="sbe"] {
   --accent-soft: rgba(96, 165, 250, 0.11);
   --accent-border: rgba(96, 165, 250, 0.30);
 }
+body[data-vertical="xpt"] {
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.11);
+  --accent-border: rgba(52, 211, 153, 0.30);
+}
 
 [data-theme="light"] {
   --bg: #f6f5f0;
@@ -107,6 +114,7 @@ body[data-vertical="sbe"] {
   --v-cobol: #b45309;
   --v-can: #be123c;
   --v-sbe: #1d4ed8;
+  --v-xpt: #047857;
 
   --ok: #047857;
   --ok-soft: rgba(4, 120, 87, 0.08);
@@ -145,6 +153,12 @@ body[data-vertical="sbe"] {
   --accent-hover: #1e40af;
   --accent-soft: rgba(29, 78, 216, 0.085);
   --accent-border: rgba(29, 78, 216, 0.26);
+}
+[data-theme="light"] body[data-vertical="xpt"] {
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-soft: rgba(4, 120, 87, 0.085);
+  --accent-border: rgba(4, 120, 87, 0.26);
 }
 
 /* Base Reset & Architectural Drafting Surface */
@@ -831,6 +845,7 @@ h1 {
 .tw-hi-amber { background: rgba(245, 158, 11, 0.14); }
 .tw-hi-rose { background: rgba(251, 113, 133, 0.14); }
 .tw-hi-blue { background: rgba(96, 165, 250, 0.14); }
+.tw-hi-emerald { background: rgba(52, 211, 153, 0.14); }
 
 .telemetry-readout {
   padding: 14px 18px;
@@ -939,6 +954,7 @@ h1 {
   transition: background-color 0.16s ease;
 }
 .suite-card:hover { background: var(--surface-alt); }
+.suite-card-wide { grid-column: 1 / -1; }
 .suite-card::before {
   content: "";
   position: absolute;

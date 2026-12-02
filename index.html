@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('ediprism-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/styles.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -106,6 +106,13 @@
                 <span class="nav-dropdown-desc">FIX SBE XML offsets, ITCH 5.0/OUCH, nanosecond PCAP &amp; C++20/Rust</span>
               </span>
             </a>
+            <a class="nav-dropdown-item" href="/xpt/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-xpt);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">XptPrism CDISC XPT <span class="nav-dropdown-id">v1.0</span></span>
+                <span class="nav-dropdown-desc">SAS V5/V8 .xpt IBM floats, Dataset-JSON v1.1, Define-XML &amp; FDA TCG</span>
+              </span>
+            </a>
           </div>
         </div>
         <a class="nav-link" href="/docs/">Docs Hub</a>
@@ -135,10 +142,11 @@
         <a href="/cobol/"><span class="nav-dropdown-dot" style="background:var(--v-cobol);margin-top:0;"></span>EbcdicPrism &mdash; COBOL &amp; EBCDIC (#36104)</a>
         <a href="/can/"><span class="nav-dropdown-dot" style="background:var(--v-can);margin-top:0;"></span>CanPrism &mdash; CAN DBC &amp; AUTOSAR (#36115)</a>
         <a href="/sbe/"><span class="nav-dropdown-dot" style="background:var(--v-sbe);margin-top:0;"></span>SbePrism &mdash; FIX SBE, ITCH &amp; PCAP (#36273)</a>
+        <a href="/xpt/"><span class="nav-dropdown-dot" style="background:var(--v-xpt);margin-top:0;"></span>XptPrism &mdash; CDISC XPT, Dataset-JSON &amp; Define-XML</a>
       </div>
       <div class="mobile-drawer-group" style="margin-bottom:0;">
         <div class="mobile-drawer-label">Reference &amp; Trust</div>
-        <a href="/docs/">Documentation Hub (64 Guides)</a>
+        <a href="/docs/">Documentation Hub (69 Guides)</a>
         <a href="/edifact/">UN/EDIFACT Reference</a>
         <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
         <a href="/support.html">Support &amp; Enterprise Procurement</a>
@@ -153,15 +161,15 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Air-Gapped JetBrains Suite &middot; 4 Live Plugins &middot; Zero Egress
+            Air-Gapped JetBrains Suite &middot; 5 Specialized Plugins &middot; Zero Egress
           </div>
           <h1>Inspect, Diff &amp; Scrub Regulated Data Formats Strictly Offline.</h1>
           <p class="hero-lead">
-            Deterministic native JetBrains plugins for <strong>ASC X12 &amp; UN/EDIFACT</strong>, <strong>COBOL Copybooks &amp; EBCDIC</strong>, <strong>CAN DBC / AUTOSAR</strong>, and <strong>FIX SBE / ITCH / PCAP</strong> &mdash; engineered for healthcare, banking, automotive, and quant teams barred from pasting production payloads into web parsers or cloud LLMs.
+            Deterministic native JetBrains plugins for <strong>ASC X12 &amp; UN/EDIFACT</strong>, <strong>COBOL Copybooks &amp; EBCDIC</strong>, <strong>CAN DBC / AUTOSAR</strong>, <strong>FIX SBE / ITCH / PCAP</strong>, and <strong>CDISC SAS XPT / Define-XML</strong> &mdash; engineered for healthcare, banking, automotive, quant, and biopharma teams barred from pasting production payloads into web parsers or cloud LLMs.
           </p>
           <div class="hero-actions">
             <a class="btn" href="https://plugins.jetbrains.com/vendor/EdiPrism">Browse Suite on JetBrains Marketplace &rarr;</a>
-            <a class="btn btn-outline" href="/docs/">Explore 64 Engineering Guides</a>
+            <a class="btn btn-outline" href="/docs/">Explore 69 Engineering Guides</a>
           </div>
           <div class="install-bar">
             <span>IDE &rarr; Plugins &rarr; Marketplace &rarr; <strong>EdiPrism</strong></span>
@@ -183,6 +191,9 @@
               </button>
               <button type="button" class="tel-tab" data-tel-tab="sbe" role="tab" aria-selected="false" onclick="switchTelemetry('sbe')">
                 <span class="tel-dot" style="background:var(--v-sbe);"></span>FIX SBE
+              </button>
+              <button type="button" class="tel-tab" data-tel-tab="xpt" role="tab" aria-selected="false" onclick="switchTelemetry('xpt')">
+                <span class="tel-dot" style="background:var(--v-xpt);"></span>CDISC .xpt
               </button>
             </div>
             <span class="telemetry-tag">LOCAL JVM</span>
@@ -271,6 +282,27 @@
               <a href="/sbe/">Product Hub &rarr;</a>
             </div>
           </div>
+
+          <!-- CDISC XPT Preview -->
+          <div class="telemetry-panel" data-tel-panel="xpt">
+            <div class="telemetry-wire">
+              <div class="tw-row"><span class="tw-ln">01</span><span><span class="tok-seg">DM</span> &middot; ONCO-2026-SYNTH &middot; 14 vars &times; 5 rows (SAS V5 XPORT)</span></div>
+              <div class="tw-row"><span class="tw-ln">02</span><span class="tw-hi tw-hi-emerald">USUBJID=SYN01-102-0003 &middot; AGE=<span class="tok-qual">.A</span> &middot; SEX=<span class="tok-amt">F (Female)</span></span></div>
+              <div class="tw-row"><span class="tw-ln">03</span><span>TRTSDT=24121 (<span class="tok-seg">2026-01-15</span>, DATE9.) &middot; Row 5=<span class="tok-qual">.M</span></span></div>
+              <div class="tw-row"><span class="tw-ln">04</span><span><span class="tok-dim">IBM 360 HEX:</span> <span class="tok-amt">41 00 00 00 00 00 00 00</span> (Special Missing .A)</span></div>
+              <div class="tw-row"><span class="tw-ln">05</span><span><span class="tok-dim">PAIRED:</span> Define-XML v2.1.0 &middot; Dataset-JSON v1.1 Ready</span></div>
+            </div>
+            <div class="telemetry-readout">
+              <div class="tr-cell" style="border-left-color:var(--v-xpt);"><div class="tr-k">Numeric Engine</div><div class="tr-v">IBM 360 Float + .A&ndash;.Z</div></div>
+              <div class="tr-cell" style="border-left-color:var(--ok);"><div class="tr-k">FDA TCG QA</div><div class="tr-v">8B/40B + ISO-8601 &check;</div></div>
+              <div class="tr-cell"><div class="tr-k">Semantic Diff</div><div class="tr-v">USUBJID Key Aligned</div></div>
+              <div class="tr-cell"><div class="tr-k">HIPAA Scrubber</div><div class="tr-v">HMAC + Date Shift</div></div>
+            </div>
+            <div class="telemetry-foot">
+              <span>XptPrism CDISC XPT Viewer &middot; v1.0.0</span>
+              <a href="/xpt/">Product Hub &rarr;</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -294,15 +326,15 @@
       </div>
     </section>
 
-    <!-- BAND 2: 4-PLUGIN AIR-GAPPED SUITE BENTO -->
+    <!-- BAND 2: 5-PLUGIN AIR-GAPPED SUITE BENTO -->
     <section class="band">
       <div class="section-header">
         <div>
           <div class="section-kicker">01 &middot; The Air-Gapped Plugin Suite</div>
-          <h2 class="section-title">Four Specialized Inspectors. One Zero-Egress Standard.</h2>
+          <h2 class="section-title">Five Specialized Inspectors. One Zero-Egress Standard.</h2>
           <p class="section-desc">Each plugin targets a single regulated wire or file specification with clean-room parsers, semantic <code>Ctrl+D</code> diffs, and deterministic test-fixture scrubbers.</p>
         </div>
-        <a class="btn btn-sm btn-outline" href="https://plugins.jetbrains.com/vendor/EdiPrism">All 4 on Marketplace &rarr;</a>
+        <a class="btn btn-sm btn-outline" href="https://plugins.jetbrains.com/vendor/EdiPrism">Browse Suite on Marketplace &rarr;</a>
       </div>
 
       <div class="suite-grid">
@@ -310,7 +342,7 @@
           <div>
             <div class="suite-top">
               <span class="suite-badge"><span class="tel-dot" style="background:var(--v-x12);"></span>Healthcare &amp; Supply Chain</span>
-              <span class="suite-id">#35990 &middot; v1.1.0</span>
+              <span class="suite-id">#35990 &middot; v1.1.1</span>
             </div>
             <h3>EdiPrism X12 EDIFACT</h3>
             <p>Lenient <code>&lt;106</code>-byte Slack/Jira <code>ISA</code> rescue, hierarchical <code>HL</code> &amp; loop tree (<code>837</code>/<code>835</code>/<code>270</code>/<code>850</code>/<code>ORDERS</code>), semantic <code>Ctrl+D</code> diff, <code>BigDecimal</code> claim/ERA balancing, <code>999</code> rejection pinpointer, and <code>80840</code> Luhn HIPAA scrubber.</p>
@@ -331,7 +363,7 @@
           <div>
             <div class="suite-top">
               <span class="suite-badge"><span class="tel-dot" style="background:var(--v-cobol);"></span>Mainframe &amp; Core Banking</span>
-              <span class="suite-id">#36104 &middot; v1.0.1</span>
+              <span class="suite-id">#36104 &middot; v1.0.2</span>
             </div>
             <h3>EbcdicPrism Copybook Viewer</h3>
             <p>Instant 1-based &amp; 0-based COBOL <code>.cpy</code> byte offsets, <code>REDEFINES</code> &amp; <code>RDW</code> framing, 7-codepage <code>EBCDIC</code> + <code>COMP-3</code> record overlays, batch <code>S0C7</code> nibble pinpointer, semantic binary diff, and Luhn-valid PCI-DSS PAN scrubber.</p>
@@ -352,7 +384,7 @@
           <div>
             <div class="suite-top">
               <span class="suite-badge"><span class="tel-dot" style="background:var(--v-can);"></span>Automotive &amp; Embedded</span>
-              <span class="suite-id">#36115 &middot; v1.0.1</span>
+              <span class="suite-id">#36115 &middot; v1.0.2</span>
             </div>
             <h3>CanPrism DBC ARXML Viewer</h3>
             <p>Interactive 64-bit CAN &amp; 512-bit CAN FD Motorola (<code>@0</code>) vs. Intel (<code>@1</code>) bit-packing matrix, bit-overlap &amp; <code>DLC</code> validator, 29-bit <code>SAE J1939 PGN</code> decoder, <code>AUTOSAR 4.x .arxml</code> flattener, <code>candump</code>/<code>.asc</code> replay, and <code>C99</code> codegen.</p>
@@ -373,7 +405,7 @@
           <div>
             <div class="suite-top">
               <span class="suite-badge"><span class="tel-dot" style="background:var(--v-sbe);"></span>Quant, HFT &amp; Exchanges</span>
-              <span class="suite-id">#36273 &middot; v1.0.0</span>
+              <span class="suite-id">#36273 &middot; v1.0.1</span>
             </div>
             <h3>SbePrism SBE ITCH Viewer</h3>
             <p>Zero-hijack <code>&lt;sbe:messageSchema&gt;</code> byte-offset pills, 64-bit CPU word matrix, built-in <code>Nasdaq ITCH 5.0</code> &amp; <code>OUCH 5.0</code> catalogs, pure-JVM nanosecond <code>.pcap</code> &amp; <code>CME MDP 3.0</code> decoder, schema evolution diff, and zero-copy <code>C++20</code>/<code>Rust</code> codegen.</p>
@@ -387,6 +419,28 @@
           <div class="suite-actions">
             <a class="suite-link" href="/sbe/">Explore FIX SBE &amp; PCAP Hub &rarr;</a>
             <a class="suite-link-muted" href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">Install #36273 &#8599;</a>
+          </div>
+        </article>
+
+        <article class="suite-card suite-card-wide" style="--card-accent:var(--v-xpt);">
+          <div>
+            <div class="suite-top">
+              <span class="suite-badge"><span class="tel-dot" style="background:var(--v-xpt);"></span>Clinical Trials, Biopharma &amp; FDA Regulatory</span>
+              <span class="suite-id">New &middot; v1.0.0</span>
+            </div>
+            <h3>XptPrism CDISC XPT Viewer</h3>
+            <p>Pure-JVM <code>SAS V5/V8 XPORT</code> (<code>.xpt</code>) binary viewer with exact <code>IBM 360</code> hex-float &amp; special missing (<code>.A&ndash;.Z</code>) fidelity, zero-hijack <code>Define-XML v2.0/v2.1</code> CodeList overlays &amp; <code>CDISC Dataset-JSON v1.1</code> bi-directional conversion, offline <code>FDA TCG</code> + cross-domain <code>DM</code> QA validator, <code>USUBJID</code>-keyed semantic <code>Ctrl+D</code> diff, and interval-preserving HIPAA date-shift scrubber.</p>
+            <div class="suite-specs">
+              <span class="suite-chip">SAS V5/V8 .xpt</span>
+              <span class="suite-chip">Dataset-JSON v1.1</span>
+              <span class="suite-chip">Define-XML v2.1</span>
+              <span class="suite-chip">FDA TCG Validator</span>
+              <span class="suite-chip">HIPAA Date-Shift Scrubber</span>
+            </div>
+          </div>
+          <div class="suite-actions">
+            <a class="suite-link" href="/xpt/">Explore Clinical CDISC XPT Hub &rarr;</a>
+            <a class="suite-link-muted" href="https://github.com/EdiPrism/xptprism">GitHub Docs &#8599;</a>
           </div>
         </article>
       </div>
@@ -428,6 +482,7 @@
             <button type="button" class="tab-btn" data-ide-tab="5" role="tab" aria-selected="false" onclick="switchIdeTab(5)">EbcdicPrism</button>
             <button type="button" class="tab-btn" data-ide-tab="6" role="tab" aria-selected="false" onclick="switchIdeTab(6)">CanPrism</button>
             <button type="button" class="tab-btn" data-ide-tab="7" role="tab" aria-selected="false" onclick="switchIdeTab(7)">SbePrism</button>
+            <button type="button" class="tab-btn" data-ide-tab="8" role="tab" aria-selected="false" onclick="switchIdeTab(8)">XptPrism</button>
           </div>
         </div>
         <div class="tab-panel active" data-ide-panel="0">
@@ -461,6 +516,10 @@
         <div class="tab-panel" data-ide-panel="7">
           <img src="/assets/sbe/sbeprism-showcase.gif" alt="SbePrism SBE ITCH Viewer wire byte-offset pills, 64-bit word matrix, nanosecond PCAP decoder, and C++20/Rust codegen" loading="lazy">
           <div class="tab-caption"><span><strong>SbePrism (#36273):</strong> Zero-hijack SBE XML wire pills, 64-bit word matrix, pure-JVM nanosecond <code>.pcap</code> &amp; <code>ITCH 5.0</code> decoder.</span><a href="/sbe/">Open SBE Hub &rarr;</a></div>
+        </div>
+        <div class="tab-panel" data-ide-panel="8">
+          <img src="/assets/xpt/xptprism-showcase.gif" alt="XptPrism CDISC XPT Viewer SAS V5/V8 XPORT table, IBM 360 float & special missing, Define-XML overlay, FDA TCG validator, USUBJID diff, and HIPAA scrubber" loading="lazy">
+          <div class="tab-caption"><span><strong>XptPrism (v1.0.0):</strong> Pure-JVM <code>SAS XPT</code> IBM 360 float &amp; <code>.A&ndash;.Z</code> decoding, <code>Define-XML v2.1</code> overlay, offline <code>FDA TCG</code> QA, and <code>USUBJID</code> diff.</span><a href="/xpt/">Open CDISC XPT Hub &rarr;</a></div>
         </div>
       </div>
     </section>
@@ -588,10 +647,10 @@
       <div class="section-header">
         <div>
           <div class="section-kicker">05 &middot; Clean-Room Reference Portal</div>
-          <h2 class="section-title">64 Offline Engineering Guides &amp; Interactive Lookups</h2>
-          <p class="section-desc">Authored clean-room from public US Federal CMS specifications, UNECE UN/EDIFACT directories, ISO/INCITS COBOL, SAE J1939, and FIX SBE standards.</p>
+          <h2 class="section-title">69 Offline Engineering Guides &amp; Interactive Lookups</h2>
+          <p class="section-desc">Authored clean-room from public US Federal CMS specifications, UNECE UN/EDIFACT directories, ISO/INCITS COBOL, SAE J1939, FIX SBE, SAS TS-140, and FDA TCG / CDISC standards.</p>
         </div>
-        <button type="button" class="btn btn-sm btn-outline" onclick="openCmdPalette()">Search All 64 Guides (Ctrl+K)</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="openCmdPalette()">Search All 69 Guides (Ctrl+K)</button>
       </div>
 
       <div class="grid">
@@ -625,6 +684,11 @@
           <h3>FIX SBE, Nasdaq ITCH 5.0 &amp; PCAP &rarr;</h3>
           <p>8-byte <code>messageHeader</code> layout, <code>actingBlockLength</code> evolution, <code>MoldUDP64</code> &amp; <code>uint48</code> nanosecond timestamps, and zero-copy <code>C++20</code>/<code>Rust</code> readers.</p>
         </a>
+        <a class="card card-link" href="/xpt/">
+          <span class="card-tag">Clinical &amp; Biopharma</span>
+          <h3>SAS XPT, Dataset-JSON v1.1 &amp; Define-XML &rarr;</h3>
+          <p>Exact <code>IBM 360</code> hex-float &amp; <code>.A&ndash;.Z</code> special missing decoding, offline <code>FDA TCG</code> pre-submission QA, and interval-preserving HIPAA date-shift scrubbing.</p>
+        </a>
       </div>
 
       <h3 style="margin-top:46px;margin-bottom:8px;">Frequently Asked Questions</h3>
@@ -649,7 +713,7 @@
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <span class="cmd-prefix">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 64 guides (e.g. 837P, COMP-3, S0C7, Motorola @0, ITCH, PCAP, NPI)..." autocomplete="off">
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 69 guides (e.g. 837P, COMP-3, S0C7, Motorola @0, ITCH, XPT, Define-XML)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>
@@ -679,6 +743,7 @@
           <li><a href="/cobol/">EbcdicPrism (COBOL &amp; EBCDIC)</a></li>
           <li><a href="/can/">CanPrism (CAN &amp; AUTOSAR)</a></li>
           <li><a href="/sbe/">SbePrism (FIX SBE &amp; ITCH)</a></li>
+          <li><a href="/xpt/">XptPrism (CDISC XPT &amp; Define-XML)</a></li>
           <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
         </ul>
       </div>
@@ -702,6 +767,7 @@
           <li><a href="/cobol/comp-3-packed-decimal-byte-length.html">COMP-3 Byte Calculator</a></li>
           <li><a href="/can/motorola-big-endian-vs-intel-little-endian-can-bit-numbering.html">CAN Motorola @0 vs Intel @1</a></li>
           <li><a href="/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html">FIX SBE Wire Alignment</a></li>
+          <li><a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">SAS XPT IBM 360 Float</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -722,12 +788,13 @@
         <a href="https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer">EbcdicPrism #36104</a>
         <a href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">CanPrism #36115</a>
         <a href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">SbePrism #36273</a>
+        <a href="/xpt/">XptPrism CDISC XPT</a>
         <a href="https://github.com/EdiPrism">GitHub Org</a>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
       <p style="margin:0;">
-        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, and SbePrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., or JetBrains s.r.o.
+        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, and XptPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, or JetBrains s.r.o.
       </p>
     </div>
   </footer>

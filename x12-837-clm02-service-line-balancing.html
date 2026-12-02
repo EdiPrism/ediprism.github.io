@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script>(function(){try{var t=localStorage.getItem('ediprism-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/styles.css?v=4">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ASC X12 837 Claim Balancing (CLM-02 == SV1 / SV2 / SV3) & Orphan HL Guide — EdiPrism","description":"Prevent clearinghouse and 277CA front-end rejections by validating CLM-02 == sum(SV1-02 / SV2-03 / SV3-02) with exact BigDecimal math and verifying 2000A/2000B/2000C HL parent pointers.","url":"https://ediprism.github.io/x12-837-clm02-service-line-balancing.html","author":{"@type":"Organization","name":"EdiPrism","url":"https://ediprism.github.io/"},"publisher":{"@type":"Organization","name":"EdiPrism"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EdiPrism","item":"https://ediprism.github.io/"},{"@type":"ListItem","position":2,"name":"ASC X12 Hub","item":"https://ediprism.github.io/x12/"},{"@type":"ListItem","position":3,"name":"ASC X12 837 Claim Balancing (CLM-02 == SV1 / SV2 / SV3) & Orphan HL Guide — EdiPrism","item":"https://ediprism.github.io/x12-837-clm02-service-line-balancing.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is Institutional 837I line charge in SV2-03 instead of SV2-02?","acceptedAnswer":{"@type":"Answer","text":"In 837I Institutional claims, SV2-01 carries the NUBC Revenue Code (e.g. 0450 Emergency Room) and SV2-02 carries the optional HCPCS procedure composite, shifting the Monetary Line Item Charge Amount to SV2-03."}},{"@type":"Question","name":"Does COB (Loop 2320 / 2430 SVD) change the CLM-02 balancing rule?","acceptedAnswer":{"@type":"Answer","text":"CLM-02 still equals the sum of Loop 2400 submitted line charges (SV1-02/SV2-03/SV3-02). Secondary payer coordination-of-benefits balancing is validated separately across Loop 2320 AMT and Loop 2430 SVD/CAS/DTP."}}]}]}
   </script>
@@ -71,6 +71,13 @@
                 <span class="nav-dropdown-desc">FIX SBE XML offsets, ITCH 5.0/OUCH, nanosecond PCAP &amp; C++20/Rust</span>
               </span>
             </a>
+            <a class="nav-dropdown-item" href="/xpt/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-xpt);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">XptPrism CDISC XPT <span class="nav-dropdown-id">v1.0</span></span>
+                <span class="nav-dropdown-desc">SAS V5/V8 .xpt IBM floats, Dataset-JSON v1.1, Define-XML &amp; FDA TCG</span>
+              </span>
+            </a>
           </div>
         </div>
         <a class="nav-link" href="/docs/">Docs Hub</a>
@@ -100,10 +107,11 @@
         <a href="/cobol/"><span class="nav-dropdown-dot" style="background:var(--v-cobol);margin-top:0;"></span>EbcdicPrism &mdash; COBOL &amp; EBCDIC (#36104)</a>
         <a href="/can/"><span class="nav-dropdown-dot" style="background:var(--v-can);margin-top:0;"></span>CanPrism &mdash; CAN DBC &amp; AUTOSAR (#36115)</a>
         <a href="/sbe/"><span class="nav-dropdown-dot" style="background:var(--v-sbe);margin-top:0;"></span>SbePrism &mdash; FIX SBE, ITCH &amp; PCAP (#36273)</a>
+        <a href="/xpt/"><span class="nav-dropdown-dot" style="background:var(--v-xpt);margin-top:0;"></span>XptPrism &mdash; CDISC XPT, Dataset-JSON &amp; Define-XML</a>
       </div>
       <div class="mobile-drawer-group" style="margin-bottom:0;">
         <div class="mobile-drawer-label">Reference &amp; Trust</div>
-        <a href="/docs/">Documentation Hub (64 Guides)</a>
+        <a href="/docs/">Documentation Hub (69 Guides)</a>
         <a href="/edifact/">UN/EDIFACT Reference</a>
         <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
         <a href="/support.html">Support &amp; Enterprise Procurement</a>
@@ -198,7 +206,7 @@ HL*3*2*23*0~        &lt;-- Patient (HL-01 = 3, Parent = 2, no subordinate HL = 0
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <span class="cmd-prefix">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 64 guides (e.g. 837P, COMP-3, S0C7, Motorola @0, ITCH, PCAP, NPI)..." autocomplete="off">
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 69 guides (e.g. 837P, COMP-3, S0C7, Motorola @0, ITCH, XPT, Define-XML)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>
@@ -228,6 +236,7 @@ HL*3*2*23*0~        &lt;-- Patient (HL-01 = 3, Parent = 2, no subordinate HL = 0
           <li><a href="/cobol/">EbcdicPrism (COBOL &amp; EBCDIC)</a></li>
           <li><a href="/can/">CanPrism (CAN &amp; AUTOSAR)</a></li>
           <li><a href="/sbe/">SbePrism (FIX SBE &amp; ITCH)</a></li>
+          <li><a href="/xpt/">XptPrism (CDISC XPT &amp; Define-XML)</a></li>
           <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
         </ul>
       </div>
@@ -251,6 +260,7 @@ HL*3*2*23*0~        &lt;-- Patient (HL-01 = 3, Parent = 2, no subordinate HL = 0
           <li><a href="/cobol/comp-3-packed-decimal-byte-length.html">COMP-3 Byte Calculator</a></li>
           <li><a href="/can/motorola-big-endian-vs-intel-little-endian-can-bit-numbering.html">CAN Motorola @0 vs Intel @1</a></li>
           <li><a href="/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html">FIX SBE Wire Alignment</a></li>
+          <li><a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">SAS XPT IBM 360 Float</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -271,12 +281,13 @@ HL*3*2*23*0~        &lt;-- Patient (HL-01 = 3, Parent = 2, no subordinate HL = 0
         <a href="https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer">EbcdicPrism #36104</a>
         <a href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">CanPrism #36115</a>
         <a href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">SbePrism #36273</a>
+        <a href="/xpt/">XptPrism CDISC XPT</a>
         <a href="https://github.com/EdiPrism">GitHub Org</a>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
       <p style="margin:0;">
-        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, and SbePrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., or JetBrains s.r.o.
+        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, and XptPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, or JetBrains s.r.o.
       </p>
     </div>
   </footer>

@@ -62,3 +62,8 @@ https://ediprism.github.io/x12/
 https://ediprism.github.io/x12-835-bpr02-clp04-plb-balancing.html
 https://ediprism.github.io/x12-837-clm02-service-line-balancing.html
 https://ediprism.github.io/x12-999-ik3-ik4-error-codes.html
+https://ediprism.github.io/xpt/cdisc-dataset-json-v11-and-define-xml-v21-guide.html
+https://ediprism.github.io/xpt/fda-tcg-sdtm-adam-xpt-validation-checklist.html
+https://ediprism.github.io/xpt/hipaa-usubjid-and-date-shift-clinical-scrubber.html
+https://ediprism.github.io/xpt/
+https://ediprism.github.io/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html
