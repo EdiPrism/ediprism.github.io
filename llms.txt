@@ -5,7 +5,7 @@
 > 2. **EbcdicPrism Copybook Viewer** (JetBrains Marketplace #36104: https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer) — Mainframe COBOL Copybook (.cpy) byte-offset calculator, multi-codepage EBCDIC & COMP-3 Packed Decimal record decoder, S0C7 validator, semantic binary diff, and offline PCI-DSS Luhn PAN scrubber.
 > 3. **CanPrism DBC ARXML Viewer** (JetBrains Marketplace #36115: https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer) — Automotive & embedded CAN / CAN FD (.dbc), AUTOSAR 4.x (.arxml), and SAE J1939 64-bit Motorola/Intel bit-packing matrix, bit-overlap validator, semantic Ctrl+D diff, candump/.asc physical decoder, C99 header generator, and NDA scrubber.
 > 4. **SbePrism SBE ITCH Viewer** (JetBrains Marketplace #36273: https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer) — Quant & HFT FIX Simple Binary Encoding (<sbe:messageSchema> XML), Nasdaq TotalView-ITCH 5.0 / OUCH 5.0, CME MDP 3.0, and nanosecond PCAP wire inspector, schema evolution Ctrl+D diff, zero-copy C++20/Rust codec generator, and HmacSHA256 alpha scrubber.
-> 5. **XptPrism CDISC XPT Viewer** (https://ediprism.github.io/xpt/ • GitHub: https://github.com/EdiPrism/xptprism) — Clinical & Biopharma SAS V5/V8 XPORT (.xpt), CDISC Dataset-JSON v1.1, and Define-XML v2.0/v2.1 inspector with exact IBM 360 hex-float & special missing (.A-.Z) decoding, offline FDA TCG validator, USUBJID semantic Ctrl+D diff, and HIPAA interval-preserving date-shift scrubber.
+> 5. **XptPrism CDISC XPT Viewer** (JetBrains Marketplace #36702: https://plugins.jetbrains.com/plugin/36702-xptprism-cdisc-xpt-viewer) — Clinical & Biopharma SAS V5/V8 XPORT (.xpt), CDISC Dataset-JSON v1.1, and Define-XML v2.0/v2.1 inspector with exact IBM 360 hex-float & special missing (.A-.Z) decoding, offline FDA TCG validator, USUBJID semantic Ctrl+D diff, and HIPAA interval-preserving date-shift scrubber.
 
 ## Official Links
 - [EdiPrism Portal & Overview](https://ediprism.github.io/): Features, Free vs Pro matrix, and interactive synthetic 837P coordinate demo.
@@ -13,6 +13,7 @@
 - [EbcdicPrism Copybook Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer): Install Free Tier or 14-day Pro trial.
 - [CanPrism DBC ARXML Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer): Install Free Tier or 14-day Pro trial.
 - [SbePrism SBE ITCH Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer): Install Free Tier or 14-day Pro trial.
+- [XptPrism CDISC XPT Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36702-xptprism-cdisc-xpt-viewer): Install Free Tier or 14-day Pro trial.
 - [EbcdicPrism COBOL & EBCDIC Hub](https://ediprism.github.io/cobol/): Mainframe Copybook, COMP-3, S0C7, and PCI-DSS scrubber reference.
 - [CanPrism CAN DBC, J1939 & AUTOSAR Hub](https://ediprism.github.io/can/): Automotive 64-bit CAN/CAN FD bit matrix, J1939 PGN decoding, ARXML flattening, and C99 codegen.
 - [SbePrism FIX SBE, ITCH & PCAP Hub](https://ediprism.github.io/sbe/): Quant & HFT FIX SBE byte offsets, 64-bit wire matrix, Nasdaq ITCH 5.0 / OUCH 5.0, CME MDP 3.0 nanosecond PCAP decoding, and C++20/Rust codegen.
