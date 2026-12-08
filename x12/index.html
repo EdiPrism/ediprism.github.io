@@ -47,7 +47,7 @@
               <span class="nav-dropdown-dot" style="background:var(--v-x12);"></span>
               <span class="nav-dropdown-meta">
                 <span class="nav-dropdown-title">EdiPrism X12 EDIFACT <span class="nav-dropdown-id">#35990</span></span>
-                <span class="nav-dropdown-desc">ASC X12 (837/835/850) &amp; UN/EDIFACT loops, diff &amp; HIPAA scrubber</span>
+                <span class="nav-dropdown-desc">ASC X12 (837/835/278/850), CMS-0057 FHIR PAS &amp; UN/EDIFACT scrubber</span>
               </span>
             </a>
             <a class="nav-dropdown-item" href="/cobol/" role="menuitem">
@@ -143,7 +143,7 @@
       </div>
       <div class="mobile-drawer-group" style="margin-bottom:0;">
         <div class="mobile-drawer-label">Reference &amp; Trust</div>
-        <a href="/docs/">Documentation Hub (85 Guides)</a>
+        <a href="/docs/">Documentation Hub (86 Guides)</a>
         <a href="/edifact/">UN/EDIFACT Reference</a>
         <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
         <a href="/support.html">Support &amp; Enterprise Procurement</a>
@@ -182,6 +182,7 @@ IEA*1*000000901~       &lt;-- IEA-01 (1) counts GS/GE groups; IEA-02 matches ISA
   <a class="card card-link" href="/x12/270-271-eligibility-benefit-inquiry-response.html"><span class="card-tag">005010X279A1</span><h3>270 / 271 Eligibility &amp; Benefits &rarr;</h3><p>Real-time coverage inquiries, EQ service types, 2110C/D EB benefit loops, and AAA errors.</p></a>
   <a class="card card-link" href="/x12/276-277-claim-status-stc-codes.html"><span class="card-tag">005010X212 / X214</span><h3>276 / 277 &amp; 277CA Claim Status &rarr;</h3><p>Payer front-end claim acknowledgments, TRN correlation, and STC status tuples.</p></a>
   <a class="card card-link" href="/x12/278-prior-authorization-um-hierarchy.html"><span class="card-tag">005010X217</span><h3>278 Prior Authorization &rarr;</h3><p>Utilization management referrals, UM request codes, HCR dispositions, and 6-tier HL trees.</p></a>
+  <a class="card card-link" href="/x12/cms-0057-f-x12-278-fhir-r4-da-vinci-pas-guide.html"><span class="card-tag">CMS-0057-F &bull; v1.2.0</span><h3>X12 278 &harr; FHIR R4 Da Vinci PAS &rarr;</h3><p>Offline PAS $submit/$inquire explorer, 278 &harr; PAS semantic diff, Bundle/NPI QA, and paired HIPAA scrubber.</p></a>
   <a class="card card-link" href="/x12/834-benefit-enrollment-maintenance-ins-hd.html"><span class="card-tag">005010X220A1</span><h3>834 Benefit Enrollment &rarr;</h3><p>Sponsor-to-payer member roster sync, INS subscriber/dependent flags, and 2300 HD plans.</p></a>
   <a class="card card-link" href="/x12/820-payroll-deducted-premium-payment-rmr.html"><span class="card-tag">005010X218 / X306</span><h3>820 Premium Payment Order &rarr;</h3><p>Group and HIX individual premium remittance via BPR, ENT, and RMR loops.</p></a>
 </div>
@@ -243,7 +244,7 @@ IEA*1*000000901~       &lt;-- IEA-01 (1) counts GS/GE groups; IEA-02 matches ISA
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <span class="cmd-prefix">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 85 guides (e.g. 837P, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 86 guides (e.g. 837P, CMS-0057 PAS, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>

@@ -47,7 +47,7 @@
               <span class="nav-dropdown-dot" style="background:var(--v-x12);"></span>
               <span class="nav-dropdown-meta">
                 <span class="nav-dropdown-title">EdiPrism X12 EDIFACT <span class="nav-dropdown-id">#35990</span></span>
-                <span class="nav-dropdown-desc">ASC X12 (837/835/850) &amp; UN/EDIFACT loops, diff &amp; HIPAA scrubber</span>
+                <span class="nav-dropdown-desc">ASC X12 (837/835/278/850), CMS-0057 FHIR PAS &amp; UN/EDIFACT scrubber</span>
               </span>
             </a>
             <a class="nav-dropdown-item" href="/cobol/" role="menuitem">
@@ -143,7 +143,7 @@
       </div>
       <div class="mobile-drawer-group" style="margin-bottom:0;">
         <div class="mobile-drawer-label">Reference &amp; Trust</div>
-        <a href="/docs/">Documentation Hub (85 Guides)</a>
+        <a href="/docs/">Documentation Hub (86 Guides)</a>
         <a href="/edifact/">UN/EDIFACT Reference</a>
         <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
         <a href="/support.html">Support &amp; Enterprise Procurement</a>
@@ -172,6 +172,8 @@
       <tr><td><strong>Wrap / Unwrap Single-Line EDI</strong></td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td><td class="yes">Free</td><td>Toggles between raw 1-line production stream and 1-segment-per-line view (respects EDIFACT <code>?'</code> escapes).</td></tr>
       <tr><td><strong>Repair Collapsed <code>&lt;106</code>-Byte ISA</strong></td><td>Editor Banner 1-Click</td><td class="yes">Free</td><td>Restores fixed-width padding across <code>ISA-01..ISA-16</code> after Slack/Jira/Teams copy-paste truncation.</td></tr>
       <tr><td><strong>Semantic EDI Diff</strong></td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd></td><td><code>[Pro]</code></td><td>Compares two EDI files while masking volatile envelope control numbers &amp; dates.</td></tr>
+      <tr><td><strong>Semantic <code>X12 278 &harr; FHIR PAS</code> Diff</strong></td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd></td><td><code>[Pro]</code></td><td>Compares <code>X12 278</code> against <code>FHIR R4 Da Vinci PAS</code> JSON (or two PAS bundles) masking UUIDs &amp; envelope noise.</td></tr>
+      <tr><td><strong>Paired <code>278 + PAS</code> HIPAA Scrubber</strong></td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></td><td><code>[Pro]</code></td><td>Deterministically scrubs paired <code>X12 278</code> &amp; <code>FHIR PAS</code> fixtures under one local <code>HmacSHA256</code> seed.</td></tr>
       <tr><td><strong>Slice Minimal Claim / Order Fixture</strong></td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd></td><td><code>[Pro]</code></td><td>Extracts the claim/order under caret + ancestor <code>HL</code> chain + recalculated <code>SE-01</code>/<code>GE-01</code>/<code>IEA-01</code> trailers.</td></tr>
       <tr><td><strong>Toggle Inline Loop &amp; Qualifier Hints</strong></td><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td><td><code>[Pro]</code></td><td>Shows non-intrusive loop context &amp; qualifier summaries inline inside the editor.</td></tr>
       <tr><td><strong>Pinpoint Inbound <code>999</code> Rejection</strong></td><td>Editor Context Menu</td><td><code>[Pro]</code></td><td>Correlates <code>AK2-02</code> + <code>IK3-02</code> + <code>IK4-01</code> in a <code>999</code> file directly to the offending outbound segment/element.</td></tr>
@@ -180,6 +182,11 @@
   </table>
 </div>
       <h2 id="releases">Version History</h2>
+<h3>EdiPrism X12 EDIFACT v1.2.0 &mdash; Offline <code>CMS-0057-F</code> (<code>X12 278 &harr; FHIR R4 Da Vinci PAS</code>) Release (<code>#35990</code>)</h3>
+<ul>
+  <li><strong>Zero-Hijack <code>FHIR R4 Da Vinci PAS</code> &amp; 6-Level <code>X12 278</code> Explorer (Free):</strong> Automatically detects PAS <code>$submit</code>/<code>$inquire</code> <code>Bundle</code>/<code>Claim</code>/<code>ClaimResponse</code>/<code>Parameters</code> JSON (leaving regular <code>package.json</code> &amp; project JSON untouched) with a click-to-line tree of <code>Patient</code>, <code>Coverage</code>, <code>Insurer</code>, <code>Claim.item</code>, decoded <code>reviewAction</code> (<code>A1</code>/<code>A2</code>/<code>A3</code>/<code>A4</code>), and <code>278</code> <code>EV</code>/<code>SS</code>/<code>UM</code>/<code>HCR</code> hierarchy.</li>
+  <li><strong><code>[Pro]</code> Side-by-Side <code>X12 278 &harr; FHIR PAS</code> Conceptual Inspector, Semantic <code>Ctrl+D</code> Diff (<code>Alt+Shift+P</code>), Offline <code>CMS-0057-F</code> Validator &amp; Paired <code>HmacSHA256</code> HIPAA Scrubber (<code>Alt+Shift+H</code>):</strong> Masks UUID/envelope noise to surface real authorization drift, validates PAS Bundle refs &amp; <code>80840</code> Luhn NPIs, and scrubs paired <code>278</code> + <code>PAS</code> CI fixtures with identical synthetic IDs (<a href="/x12/cms-0057-f-x12-278-fhir-r4-da-vinci-pas-guide.html">CMS-0057-F Guide</a> &bull; <a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">Marketplace #35990</a>).</li>
+</ul>
 <h3>NodeSetPrism OPC UA Viewer v1.0.0 &mdash; Industrial OPC UA NodeSet2, Multi-Language Codegen &amp; Factory NDA Release (<code>#37172</code>)</h3>
 <ul>
   <li><strong>Zero-Hijack <code>&lt;UANodeSet&gt;</code> AddressSpace &amp; Reference Explorer (Free):</strong> Explores all 8 OPC UA NodeClasses, resolves <code>NamespaceUri</code>, <code>&lt;Aliases&gt;</code>, Namespace 0 DataTypes, <code>ValueRank</code>, <code>AccessLevel</code>, and struct/enum <code>&lt;Definition&gt;</code> fields while keeping standard <code>pom.xml</code> untouched.</li>
@@ -284,7 +291,7 @@
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <span class="cmd-prefix">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 85 guides (e.g. 837P, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 86 guides (e.g. 837P, CMS-0057 PAS, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>

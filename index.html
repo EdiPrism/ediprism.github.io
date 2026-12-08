@@ -35,7 +35,7 @@
         "description": "Deterministic, 100% offline ASC X12 and UN/EDIFACT loop inspector, semantic diff, BigDecimal balancing validator, 999 rejection pinpointer, and HIPAA Safe Harbor test-fixture scrubber for JetBrains IDEs.",
         "url": "https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact",
         "downloadUrl": "https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact",
-        "softwareVersion": "1.1",
+        "softwareVersion": "1.2",
         "author": { "@type": "Organization", "name": "EdiPrism", "url": "https://ediprism.github.io/" }
       },
       {
@@ -82,7 +82,7 @@
               <span class="nav-dropdown-dot" style="background:var(--v-x12);"></span>
               <span class="nav-dropdown-meta">
                 <span class="nav-dropdown-title">EdiPrism X12 EDIFACT <span class="nav-dropdown-id">#35990</span></span>
-                <span class="nav-dropdown-desc">ASC X12 (837/835/850) &amp; UN/EDIFACT loops, diff &amp; HIPAA scrubber</span>
+                <span class="nav-dropdown-desc">ASC X12 (837/835/278/850), CMS-0057 FHIR PAS &amp; UN/EDIFACT scrubber</span>
               </span>
             </a>
             <a class="nav-dropdown-item" href="/cobol/" role="menuitem">
@@ -178,7 +178,7 @@
       </div>
       <div class="mobile-drawer-group" style="margin-bottom:0;">
         <div class="mobile-drawer-label">Reference &amp; Trust</div>
-        <a href="/docs/">Documentation Hub (85 Guides)</a>
+        <a href="/docs/">Documentation Hub (86 Guides)</a>
         <a href="/edifact/">UN/EDIFACT Reference</a>
         <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
         <a href="/support.html">Support &amp; Enterprise Procurement</a>
@@ -201,7 +201,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn" href="https://plugins.jetbrains.com/vendor/EdiPrism">Browse Suite on JetBrains Marketplace &rarr;</a>
-            <a class="btn btn-outline" href="/docs/">Explore 85 Engineering Guides</a>
+            <a class="btn btn-outline" href="/docs/">Explore 86 Engineering Guides</a>
           </div>
           <div class="install-bar">
             <span>IDE &rarr; Plugins &rarr; Marketplace &rarr; <strong>EdiPrism</strong></span>
@@ -422,13 +422,13 @@
           <div>
             <div class="suite-top">
               <span class="suite-badge"><span class="tel-dot" style="background:var(--v-x12);"></span>Healthcare &amp; Supply Chain</span>
-              <span class="suite-id">#35990 &middot; v1.1.1</span>
+              <span class="suite-id">#35990 &middot; v1.2.0</span>
             </div>
             <h3>EdiPrism X12 EDIFACT</h3>
-            <p>Lenient <code>&lt;106</code>-byte Slack/Jira <code>ISA</code> rescue, hierarchical <code>HL</code> &amp; loop tree (<code>837</code>/<code>835</code>/<code>270</code>/<code>850</code>/<code>ORDERS</code>), semantic <code>Ctrl+D</code> diff, <code>BigDecimal</code> claim/ERA balancing, <code>999</code> rejection pinpointer, and <code>80840</code> Luhn HIPAA scrubber.</p>
+            <p>Lenient <code>&lt;106</code>-byte Slack/Jira <code>ISA</code> rescue, hierarchical <code>HL</code> &amp; loop tree (<code>837</code>/<code>835</code>/<code>278</code>/<code>270</code>/<code>850</code>/<code>ORDERS</code>), <strong>CMS-0057-F <code>X12 278 &harr; FHIR PAS</code></strong> diff &amp; paired HIPAA scrubber, <code>BigDecimal</code> balancing, and <code>999</code> pinpointer.</p>
             <div class="suite-specs">
-              <span class="suite-chip">ASC X12 5010/4010</span>
-              <span class="suite-chip">UN/EDIFACT</span>
+              <span class="suite-chip">ASC X12 &amp; EDIFACT</span>
+              <span class="suite-chip">CMS-0057 278 &harr; PAS</span>
               <span class="suite-chip">999 Pinpointer</span>
               <span class="suite-chip">HIPAA Safe Harbor</span>
             </div>
@@ -830,17 +830,17 @@
       <div class="section-header">
         <div>
           <div class="section-kicker">05 &middot; Clean-Room Reference Portal</div>
-          <h2 class="section-title">85 Offline Engineering Guides &amp; Interactive Lookups</h2>
-          <p class="section-desc">Authored clean-room from public US Federal CMS specifications, UNECE UN/EDIFACT directories, ISO/INCITS COBOL, SAE J1939, ASAM ODX / ISO 14229, IEC 61850 SCL, OPC Foundation IEC 62541, FIX SBE, SAS TS-140, FDA TCG / CDISC, and ONC HL7 C-CDA / USCDI standards.</p>
+          <h2 class="section-title">86 Offline Engineering Guides &amp; Interactive Lookups</h2>
+          <p class="section-desc">Authored clean-room from public US Federal CMS specifications, HL7 Da Vinci PAS IG, UNECE UN/EDIFACT directories, ISO/INCITS COBOL, SAE J1939, ASAM ODX / ISO 14229, IEC 61850 SCL, OPC Foundation IEC 62541, FIX SBE, SAS TS-140, FDA TCG / CDISC, and ONC HL7 C-CDA / USCDI standards.</p>
         </div>
-        <button type="button" class="btn btn-sm btn-outline" onclick="openCmdPalette()">Search All 85 Guides (Ctrl+K)</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="openCmdPalette()">Search All 86 Guides (Ctrl+K)</button>
       </div>
 
       <div class="grid">
         <a class="card card-link" href="/x12/">
-          <span class="card-tag">13 Transaction Guides</span>
-          <h3>ASC X12 Healthcare &amp; Supply Chain &rarr;</h3>
-          <p>Loop hierarchies, segment tables, and balancing math for <code>837P/I/D</code>, <code>835</code>, <code>270/271</code>, <code>276/277</code>, <code>278</code>, <code>834</code>, <code>820</code>, <code>850</code>, <code>856</code>, and <code>810</code>.</p>
+          <span class="card-tag">14 Transaction &amp; CMS-0057 Guides</span>
+          <h3>ASC X12 Healthcare, CMS-0057 PAS &amp; Supply Chain &rarr;</h3>
+          <p>Loop hierarchies, segment tables, and balancing math for <code>837P/I/D</code>, <code>835</code>, <code>270/271</code>, <code>276/277</code>, <code>278 &harr; FHIR PAS</code>, <code>834</code>, <code>820</code>, <code>850</code>, <code>856</code>, and <code>810</code>.</p>
         </a>
         <a class="card card-link" href="/edifact/">
           <span class="card-tag">7 Message Guides</span>
@@ -916,7 +916,7 @@
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <span class="cmd-prefix">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 85 guides (e.g. 837P, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 86 guides (e.g. 837P, CMS-0057 PAS, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>

@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ASC X12 278 Prior Authorization &amp; Health Care Services Review Guide — EdiPrism</title>
-  <meta name="description" content="Developer guide to ASC X12 278 Prior Authorization Request and Response (005010X217): 6-level HL tree (20, 21, 22, 23, EV Patient Event, SS Service), UM request segments, and HCR certification actions.">
+  <meta name="description" content="Developer guide to ASC X12 278 Prior Authorization Request and Response (005010X217): 6-level HL tree (20, 21, 22, 23, EV Patient Event, SS Service), UM request segments, HCR certification actions, and CMS-0057-F FHIR R4 Da Vinci PAS mapping.">
   <link rel="canonical" href="https://ediprism.github.io/x12/278-prior-authorization-um-hierarchy.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="EdiPrism">
   <meta property="og:title" content="ASC X12 278 Prior Authorization &amp; Health Care Services Review Guide — EdiPrism">
-  <meta property="og:description" content="Developer guide to ASC X12 278 Prior Authorization Request and Response (005010X217): 6-level HL tree (20, 21, 22, 23, EV Patient Event, SS Service), UM request segments, and HCR certification actions.">
+  <meta property="og:description" content="Developer guide to ASC X12 278 Prior Authorization Request and Response (005010X217): 6-level HL tree (20, 21, 22, 23, EV Patient Event, SS Service), UM request segments, HCR certification actions, and CMS-0057-F FHIR R4 Da Vinci PAS mapping.">
   <meta property="og:url" content="https://ediprism.github.io/x12/278-prior-authorization-um-hierarchy.html">
   <meta property="og:image" content="https://ediprism.github.io/assets/og-banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ASC X12 278 Prior Authorization &amp; Health Care Services Review Guide — EdiPrism">
-  <meta name="twitter:description" content="Developer guide to ASC X12 278 Prior Authorization Request and Response (005010X217): 6-level HL tree (20, 21, 22, 23, EV Patient Event, SS Service), UM request segments, and HCR certification actions.">
+  <meta name="twitter:description" content="Developer guide to ASC X12 278 Prior Authorization Request and Response (005010X217): 6-level HL tree (20, 21, 22, 23, EV Patient Event, SS Service), UM request segments, HCR certification actions, and CMS-0057-F FHIR R4 Da Vinci PAS mapping.">
   <meta name="twitter:image" content="https://ediprism.github.io/assets/og-banner.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
   <script>(function(){try{var t=localStorage.getItem('ediprism-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="stylesheet" href="/styles.css?v=4">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ASC X12 278 Prior Authorization & Health Care Services Review Guide — EdiPrism","description":"Developer guide to ASC X12 278 Prior Authorization Request and Response (005010X217): 6-level HL tree (20, 21, 22, 23, EV Patient Event, SS Service), UM request segments, and HCR certification actions.","url":"https://ediprism.github.io/x12/278-prior-authorization-um-hierarchy.html","author":{"@type":"Organization","name":"EdiPrism","url":"https://ediprism.github.io/"},"publisher":{"@type":"Organization","name":"EdiPrism"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EdiPrism","item":"https://ediprism.github.io/"},{"@type":"ListItem","position":2,"name":"ASC X12 Hub","item":"https://ediprism.github.io/x12/"},{"@type":"ListItem","position":3,"name":"ASC X12 278 Prior Authorization & Health Care Services Review Guide — EdiPrism","item":"https://ediprism.github.io/x12/278-prior-authorization-um-hierarchy.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is the approved Prior Authorization Reference Number returned in a 278 response?","acceptedAnswer":{"@type":"Answer","text":"When HCR-01 indicates certification (such as A1 Certified in total), HCR-02 carries the Review Identification Number (Prior Auth Number), which is subsequently submitted on the outbound 837 claim in Loop 2300 REF*G1."}}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ASC X12 278 Prior Authorization & Health Care Services Review Guide — EdiPrism","description":"Developer guide to ASC X12 278 Prior Authorization Request and Response (005010X217): 6-level HL tree (20, 21, 22, 23, EV Patient Event, SS Service), UM request segments, HCR certification actions, and CMS-0057-F FHIR R4 Da Vinci PAS mapping.","url":"https://ediprism.github.io/x12/278-prior-authorization-um-hierarchy.html","author":{"@type":"Organization","name":"EdiPrism","url":"https://ediprism.github.io/"},"publisher":{"@type":"Organization","name":"EdiPrism"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EdiPrism","item":"https://ediprism.github.io/"},{"@type":"ListItem","position":2,"name":"ASC X12 Hub","item":"https://ediprism.github.io/x12/"},{"@type":"ListItem","position":3,"name":"ASC X12 278 Prior Authorization & Health Care Services Review Guide — EdiPrism","item":"https://ediprism.github.io/x12/278-prior-authorization-um-hierarchy.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where is the approved Prior Authorization Reference Number returned in a 278 response?","acceptedAnswer":{"@type":"Answer","text":"When HCR-01 indicates certification (such as A1 Certified in total), HCR-02 (and optional REF*BB) carries the Review Identification Number (Prior Auth Number), which is subsequently submitted on the outbound 837 claim in Loop 2300 REF*G1 and mapped to ClaimResponse.preAuthRef / reviewAction.number in FHIR R4 Da Vinci PAS."}}]}]}
   </script>
 </head>
 <body data-vertical="x12">
@@ -47,7 +47,7 @@
               <span class="nav-dropdown-dot" style="background:var(--v-x12);"></span>
               <span class="nav-dropdown-meta">
                 <span class="nav-dropdown-title">EdiPrism X12 EDIFACT <span class="nav-dropdown-id">#35990</span></span>
-                <span class="nav-dropdown-desc">ASC X12 (837/835/850) &amp; UN/EDIFACT loops, diff &amp; HIPAA scrubber</span>
+                <span class="nav-dropdown-desc">ASC X12 (837/835/278/850), CMS-0057 FHIR PAS &amp; UN/EDIFACT scrubber</span>
               </span>
             </a>
             <a class="nav-dropdown-item" href="/cobol/" role="menuitem">
@@ -143,7 +143,7 @@
       </div>
       <div class="mobile-drawer-group" style="margin-bottom:0;">
         <div class="mobile-drawer-label">Reference &amp; Trust</div>
-        <a href="/docs/">Documentation Hub (85 Guides)</a>
+        <a href="/docs/">Documentation Hub (86 Guides)</a>
         <a href="/edifact/">UN/EDIFACT Reference</a>
         <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
         <a href="/support.html">Support &amp; Enterprise Procurement</a>
@@ -162,23 +162,27 @@
         <span class="pill pill-accent">278 (005010X217)</span>
       </div>
       <h1>ASC X12 <code>278</code> Prior Authorization &amp; Utilization Management Hierarchy (<code>005010X217</code>)</h1>
-      <p class="lead">With CMS Interoperability and Prior Authorization automation mandates accelerating <code>278</code> adoption, understanding its deep 6-level <code>HL</code> tree (<code>20 &rarr; 21 &rarr; 22 &rarr; 23 &rarr; EV &rarr; SS</code>) is critical for EHR and payer engineers.</p>
+      <p class="lead">With <strong>CMS-0057-F</strong> Interoperability and Prior Authorization automation mandates pairing <code>X12 278</code> with <code>FHIR R4 Da Vinci PAS</code>, understanding the 6-level <code>HL</code> tree (<code>20 &rarr; 21 &rarr; 22 &rarr; 23 &rarr; EV &rarr; SS</code>) is critical for EHR and payer engineers.</p>
 
       <h2 id="278-hl">Six-Level <code>278</code> <code>HL</code> Tree &amp; <code>UM</code> / <code>HCR</code> Segments</h2>
 <div class="table-wrap">
   <table>
     <thead><tr><th>Loop</th><th><code>HL-03</code> Code</th><th>Role &amp; Key Segments</th></tr></thead>
     <tbody>
-      <tr><td><code>2000A</code> / <code>2000B</code></td><td><code>20</code> / <code>21</code></td><td>Utilization Management Organization (UMO) &amp; Requester (Provider).</td></tr>
-      <tr><td><code>2000C</code> / <code>2000D</code></td><td><code>22</code> / <code>23</code></td><td>Subscriber &amp; Dependent Patient.</td></tr>
-      <tr><td><code>2000E</code></td><td><code>EV</code> (Patient Event)</td><td><code>UM</code> (Health Care Services Review: <code>HS</code>/<code>AR</code>/<code>SC</code>), <code>HCR</code> (Action: <code>A1</code> Certified in Total, <code>A2</code> Partial, <code>A3</code> Not Certified, <code>A4</code> Pended + Prior Auth Number in <code>REF*BB</code>), <code>HI</code> Diagnoses.</td></tr>
-      <tr><td><code>2000F</code></td><td><code>SS</code> (Service)</td><td><code>SV1</code>/<code>SV2</code>/<code>SV3</code> requested procedure/revenue lines with service-level <code>HCR</code> approvals.</td></tr>
+      <tr><td><code>2000A</code> / <code>2000B</code></td><td><code>20</code> / <code>21</code></td><td>Utilization Management Organization (UMO, <code>NM1*X3</code>) &amp; Requester Provider (<code>NM1*1P</code>, <code>80840</code> Luhn NPI).</td></tr>
+      <tr><td><code>2000C</code> / <code>2000D</code></td><td><code>22</code> / <code>23</code></td><td>Subscriber (<code>NM1*IL</code>) &amp; Dependent Patient (<code>NM1*QC</code>, <code>DMG</code>).</td></tr>
+      <tr><td><code>2000E</code></td><td><code>EV</code> (Patient Event)</td><td><code>UM</code> (Health Care Services Review: <code>HS</code>/<code>AR</code>/<code>SC</code>), <code>HCR</code> (Action: <code>A1</code> Certified in Total, <code>A2</code> Partial, <code>A3</code> Not Certified, <code>A4</code> Pended + Prior Auth Number in <code>HCR-02</code> / <code>REF*BB</code>), <code>HI</code> Diagnoses.</td></tr>
+      <tr><td><code>2000F</code></td><td><code>SS</code> (Service)</td><td><code>SV1</code>/<code>SV2</code>/<code>SV3</code> requested procedure/revenue lines, <code>HSD</code> quantities, <code>DTP*472</code> dates, and service-level <code>HCR</code> approvals.</td></tr>
     </tbody>
   </table>
 </div>
+<div class="callout callout-sec">
+  <strong>New in EdiPrism v1.2.0:</strong> Open any <code>278</code> file alongside its <code>FHIR R4 Da Vinci PAS</code> JSON bundle to inspect both trees side-by-side, diff authorization drift with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd>, and run paired HIPAA scrubbing (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>). See our full <a href="/x12/cms-0057-f-x12-278-fhir-r4-da-vinci-pas-guide.html">CMS-0057-F X12 278 &harr; FHIR R4 PAS Engineering Guide &rarr;</a>
+</div>
+      <div class="ide-frame" style="margin-top:32px;"><div class="ide-titlebar"><span class="ide-crumb"><strong>EdiPrism</strong> <span>&middot; JetBrains IDE Workspace</span></span><span class="ide-crumb-badge">0 Bytes Network Egress</span></div><img src="/assets/05-cms0057-x12-278-fhir-pas-crosswalk.png" alt="ASC X12 278 Prior Authorization &amp; Health Care Services Review Guide — EdiPrism inside JetBrains IDE with EdiPrism" style="display:block;width:100%;height:auto;" loading="lazy"></div>
       <h2 id="faq">Frequently Asked Engineering Questions</h2>
       <div class="faq-list">
-        <details class="faq-item"><summary>Where is the approved Prior Authorization Reference Number returned in a 278 response?</summary><p>When HCR-01 indicates certification (such as A1 Certified in total), HCR-02 carries the Review Identification Number (Prior Auth Number), which is subsequently submitted on the outbound 837 claim in Loop 2300 REF*G1.</p></details>
+        <details class="faq-item"><summary>Where is the approved Prior Authorization Reference Number returned in a 278 response?</summary><p>When HCR-01 indicates certification (such as A1 Certified in total), HCR-02 (and optional REF*BB) carries the Review Identification Number (Prior Auth Number), which is subsequently submitted on the outbound 837 claim in Loop 2300 REF*G1 and mapped to ClaimResponse.preAuthRef / reviewAction.number in FHIR R4 Da Vinci PAS.</p></details>
       </div>
 
 
@@ -206,9 +210,9 @@
       <div class="side-box">
         <h4>Related Reference Guides</h4>
         <ul class="side-list">
+          <li><a href="/x12/cms-0057-f-x12-278-fhir-r4-da-vinci-pas-guide.html">CMS-0057-F X12 278 ↔ FHIR PAS Guide</a></li>
           <li><a href="/x12/270-271-eligibility-benefit-inquiry-response.html">270 / 271 Eligibility Guide</a></li>
           <li><a href="/x12/837p-professional-claim-loop-structure.html">837P Professional Claim Loops</a></li>
-          <li><a href="/guides/x12-271-aaa-reject-reason-codes-lookup.html">271 AAA Reject Reason Codes</a></li>
 
         </ul>
       </div>
@@ -225,7 +229,7 @@
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <span class="cmd-prefix">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 85 guides (e.g. 837P, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 86 guides (e.g. 837P, CMS-0057 PAS, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>

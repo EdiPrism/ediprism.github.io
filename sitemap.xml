@@ -76,6 +76,7 @@
   <url><loc>https://ediprism.github.io/x12/850-purchase-order-po1-ctt-structure.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/x12/855-997-po-acknowledgment-bak-ack.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/x12/856-advance-ship-notice-hl-shipment-pack-item.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ediprism.github.io/x12/cms-0057-f-x12-278-fhir-r4-da-vinci-pas-guide.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/x12/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/x12-835-bpr02-clp04-plb-balancing.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/x12-837-clm02-service-line-balancing.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
