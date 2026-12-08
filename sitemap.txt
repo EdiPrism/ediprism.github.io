@@ -51,6 +51,10 @@ https://ediprism.github.io/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-gu
 https://ediprism.github.io/sbe/
 https://ediprism.github.io/sbe/nasdaq-itch-50-moldudp64-48bit-nanosecond-timestamp-decoding.html
 https://ediprism.github.io/sbe/zero-copy-cpp20-and-no-std-rust-sbe-wire-codecs.html
+https://ediprism.github.io/scl/goose-0x88b8-and-sv-0x88ba-layer2-pcap-asn1-ber-decoding.html
+https://ediprism.github.io/scl/iec-61850-scd-ip-mac-appid-collision-and-extref-validation.html
+https://ediprism.github.io/scl/
+https://ediprism.github.io/scl/nerc-cip-substation-scl-anonymizer-rfc-5737.html
 https://ediprism.github.io/security-air-gap.html
 https://ediprism.github.io/support.html
 https://ediprism.github.io/x12/270-271-eligibility-benefit-inquiry-response.html

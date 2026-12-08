@@ -92,6 +92,13 @@
                 <span class="nav-dropdown-desc">ASAM ODX 2.2.0 / .pdx, ISO 14229 UDS hex/NRC/DTC, C99 &amp; NDA scrubber</span>
               </span>
             </a>
+            <a class="nav-dropdown-item" href="/scl/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-scl);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">SclPrism IEC 61850 <span class="nav-dropdown-id">#37169</span></span>
+                <span class="nav-dropdown-desc">Power-grid .scd/.icd/.cid, GOOSE/SV PCAP, collision QA &amp; NERC-CIP</span>
+              </span>
+            </a>
           </div>
         </div>
         <a class="nav-link" href="/docs/">Docs Hub</a>
@@ -124,10 +131,11 @@
         <a href="/xpt/"><span class="nav-dropdown-dot" style="background:var(--v-xpt);margin-top:0;"></span>XptPrism &mdash; CDISC XPT, Dataset-JSON &amp; Define-XML (#36702)</a>
         <a href="/cda/"><span class="nav-dropdown-dot" style="background:var(--v-cda);margin-top:0;"></span>CdaPrism &mdash; HL7 C-CDA R2.1, USCDI &amp; FHIR R4 (#37167)</a>
         <a href="/odx/"><span class="nav-dropdown-dot" style="background:var(--v-odx);margin-top:0;"></span>OdxPrism &mdash; ASAM ODX, PDX &amp; ISO 14229 UDS (#37168)</a>
+        <a href="/scl/"><span class="nav-dropdown-dot" style="background:var(--v-scl);margin-top:0;"></span>SclPrism &mdash; IEC 61850 SCL, GOOSE/SV &amp; NERC-CIP (#37169)</a>
       </div>
       <div class="mobile-drawer-group" style="margin-bottom:0;">
         <div class="mobile-drawer-label">Reference &amp; Trust</div>
-        <a href="/docs/">Documentation Hub (77 Guides)</a>
+        <a href="/docs/">Documentation Hub (81 Guides)</a>
         <a href="/edifact/">UN/EDIFACT Reference</a>
         <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
         <a href="/support.html">Support &amp; Enterprise Procurement</a>
@@ -227,7 +235,7 @@ SE*16*0001~</code></pre>
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <span class="cmd-prefix">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 77 guides (e.g. 837P, COMP-3, Motorola @0, ITCH, XPT, C-CDA, ODX, UDS)..." autocomplete="off">
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 81 guides (e.g. 837P, COMP-3, ITCH, XPT, C-CDA, ODX, UDS, IEC 61850, GOOSE)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>
@@ -260,6 +268,7 @@ SE*16*0001~</code></pre>
           <li><a href="/xpt/">XptPrism (CDISC XPT &amp; Define-XML)</a></li>
           <li><a href="/cda/">CdaPrism (HL7 C-CDA &amp; FHIR R4)</a></li>
           <li><a href="/odx/">OdxPrism (ASAM ODX &amp; UDS)</a></li>
+          <li><a href="/scl/">SclPrism (IEC 61850 SCL &amp; GOOSE)</a></li>
           <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
         </ul>
       </div>
@@ -286,6 +295,7 @@ SE*16*0001~</code></pre>
           <li><a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">SAS XPT IBM 360 Float</a></li>
           <li><a href="/cda/ccda-to-fhir-r4-bundle-mapping-offline.html">C-CDA &rarr; FHIR R4 Mapping</a></li>
           <li><a href="/odx/iso-14229-uds-hex-nrc-0x7f-and-dtc-0x59-decoding.html">ISO 14229 UDS &amp; 0x7F NRC</a></li>
+          <li><a href="/scl/goose-0x88b8-and-sv-0x88ba-layer2-pcap-asn1-ber-decoding.html">IEC 61850 GOOSE / SV Wire</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -309,12 +319,13 @@ SE*16*0001~</code></pre>
         <a href="https://plugins.jetbrains.com/plugin/36702-xptprism-cdisc-xpt-viewer">XptPrism #36702</a>
         <a href="https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer">CdaPrism #37167</a>
         <a href="https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer">OdxPrism #37168</a>
+        <a href="https://plugins.jetbrains.com/plugin/37169-sclprism-iec-61850-viewer">SclPrism #37169</a>
         <a href="https://github.com/EdiPrism">GitHub Org</a>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
       <p style="margin:0;">
-        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. ASAM and ODX are standards of ASAM e.V. (ISO 22901-1); UDS is standardized under ISO 14229. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. HL7, CDA, C-CDA, and FHIR are registered trademarks of Health Level Seven International. LOINC is a registered trademark of Regenstrief Institute, Inc. SNOMED CT is a registered trademark of SNOMED International. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, XptPrism, CdaPrism, and OdxPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, ASAM e.V., ISO, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, HL7 International, or JetBrains s.r.o.
+        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. ASAM and ODX are standards of ASAM e.V. (ISO 22901-1); UDS is standardized under ISO 14229. IEC 61850 is an international standard of the IEC; NERC CIP is a reliability standard of NERC. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. HL7, CDA, C-CDA, and FHIR are registered trademarks of Health Level Seven International. LOINC is a registered trademark of Regenstrief Institute, Inc. SNOMED CT is a registered trademark of SNOMED International. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, XptPrism, CdaPrism, OdxPrism, and SclPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, ASAM e.V., ISO, IEC, NERC, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, HL7 International, or JetBrains s.r.o.
       </p>
     </div>
   </footer>
