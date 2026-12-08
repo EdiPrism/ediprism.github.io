@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NodeSetPrism OPC UA Viewer — 100% Offline OPC UA NodeSet2 (UANodeSet), Codegen &amp; Factory NDA Plugin for JetBrains IDEs</title>
+  <meta name="description" content="100% air-gapped industrial automation workbench for OPC UA NodeSet2 (UANodeSet XML, .uanodeset, .nodeset2) inside CLion, RustRover, IntelliJ IDEA, Rider &amp; PyCharm — with zero-hijack AddressSpace exploration, dangling reference QA, semantic Ctrl+D diff, C99/Rust/Java/Python codegen &amp; Factory NDA scrubbing.">
+  <link rel="canonical" href="https://ediprism.github.io/nodeset/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EdiPrism">
+  <meta property="og:title" content="NodeSetPrism OPC UA Viewer — 100% Offline OPC UA NodeSet2 (UANodeSet), Codegen &amp; Factory NDA Plugin for JetBrains IDEs">
+  <meta property="og:description" content="100% air-gapped industrial automation workbench for OPC UA NodeSet2 (UANodeSet XML, .uanodeset, .nodeset2) inside CLion, RustRover, IntelliJ IDEA, Rider &amp; PyCharm — with zero-hijack AddressSpace exploration, dangling reference QA, semantic Ctrl+D diff, C99/Rust/Java/Python codegen &amp; Factory NDA scrubbing.">
+  <meta property="og:url" content="https://ediprism.github.io/nodeset/">
+  <meta property="og:image" content="https://ediprism.github.io/assets/og-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NodeSetPrism OPC UA Viewer — 100% Offline OPC UA NodeSet2 (UANodeSet), Codegen &amp; Factory NDA Plugin for JetBrains IDEs">
+  <meta name="twitter:description" content="100% air-gapped industrial automation workbench for OPC UA NodeSet2 (UANodeSet XML, .uanodeset, .nodeset2) inside CLion, RustRover, IntelliJ IDEA, Rider &amp; PyCharm — with zero-hijack AddressSpace exploration, dangling reference QA, semantic Ctrl+D diff, C99/Rust/Java/Python codegen &amp; Factory NDA scrubbing.">
+  <meta name="twitter:image" content="https://ediprism.github.io/assets/og-banner.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('ediprism-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"NodeSetPrism OPC UA Viewer — 100% Offline OPC UA NodeSet2 (UANodeSet), Codegen & Factory NDA Plugin for JetBrains IDEs","description":"100% air-gapped industrial automation workbench for OPC UA NodeSet2 (UANodeSet XML, .uanodeset, .nodeset2) inside CLion, RustRover, IntelliJ IDEA, Rider & PyCharm — with zero-hijack AddressSpace exploration, dangling reference QA, semantic Ctrl+D diff, C99/Rust/Java/Python codegen & Factory NDA scrubbing.","url":"https://ediprism.github.io/nodeset/","author":{"@type":"Organization","name":"EdiPrism","url":"https://ediprism.github.io/"},"publisher":{"@type":"Organization","name":"EdiPrism"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EdiPrism","item":"https://ediprism.github.io/"},{"@type":"ListItem","position":2,"name":"Docs Hub","item":"https://ediprism.github.io/docs/"},{"@type":"ListItem","position":3,"name":"NodeSetPrism OPC UA Viewer — 100% Offline OPC UA NodeSet2 (UANodeSet), Codegen & Factory NDA Plugin for JetBrains IDEs","item":"https://ediprism.github.io/nodeset/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will NodeSetPrism interfere with Maven pom.xml, Spring XML, or Android XML files in my workspace?","acceptedAnswer":{"@type":"Answer","text":"No. NodeSetPrism sniffs only the opening bytes of .xml files for the OPC Foundation UANodeSet root tag/namespace before activating its banner or AddressSpace explorer, leaving standard project XML 100% untouched."}},{"@type":"Question","name":"Does NodeSetPrism need a live OPC UA server connection to inspect or generate code?","acceptedAnswer":{"@type":"Answer","text":"No. NodeSetPrism operates 100% offline directly on static NodeSet2 XML (.xml, .uanodeset, .nodeset2) files with zero network sockets."}}]}]}
+  </script>
+</head>
+<body data-vertical="nodeset">
+  <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="26" height="26" alt="EdiPrism mark">
+        <span>EdiPrism</span>
+        <span class="brand-sub">OFFLINE IDE SUITE</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary Navigation">
+        <div class="nav-dropdown" id="suiteDropdown">
+          <button type="button" class="nav-link" id="suiteDropdownBtn" aria-expanded="false" aria-haspopup="true">
+            <span>Plugins</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-panel" role="menu">
+            <a class="nav-dropdown-item" href="/x12/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-x12);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EdiPrism X12 EDIFACT <span class="nav-dropdown-id">#35990</span></span>
+                <span class="nav-dropdown-desc">ASC X12 (837/835/850) &amp; UN/EDIFACT loops, diff &amp; HIPAA scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/cobol/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-cobol);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EbcdicPrism Copybook <span class="nav-dropdown-id">#36104</span></span>
+                <span class="nav-dropdown-desc">COBOL .cpy offsets, EBCDIC/COMP-3 overlays, S0C7 &amp; PCI PAN scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/can/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-can);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">CanPrism DBC ARXML <span class="nav-dropdown-id">#36115</span></span>
+                <span class="nav-dropdown-desc">CAN/CAN FD 64-bit Motorola/Intel matrix, J1939, ARXML &amp; C99 codegen</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/sbe/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-sbe);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">SbePrism SBE ITCH <span class="nav-dropdown-id">#36273</span></span>
+                <span class="nav-dropdown-desc">FIX SBE XML offsets, ITCH 5.0/OUCH, nanosecond PCAP &amp; C++20/Rust</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/xpt/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-xpt);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">XptPrism CDISC XPT <span class="nav-dropdown-id">#36702</span></span>
+                <span class="nav-dropdown-desc">SAS V5/V8 .xpt IBM floats, Dataset-JSON v1.1, Define-XML &amp; FDA TCG</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/cda/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-cda);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">CdaPrism HL7 C-CDA <span class="nav-dropdown-id">#37167</span></span>
+                <span class="nav-dropdown-desc">HL7 CDA R2 / C-CDA R2.1 charts, USCDI QA, FHIR R4 &amp; HIPAA scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/odx/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-odx);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">OdxPrism ODX UDS <span class="nav-dropdown-id">#37168</span></span>
+                <span class="nav-dropdown-desc">ASAM ODX 2.2.0 / .pdx, ISO 14229 UDS hex/NRC/DTC, C99 &amp; NDA scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/scl/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-scl);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">SclPrism IEC 61850 <span class="nav-dropdown-id">#37169</span></span>
+                <span class="nav-dropdown-desc">Power-grid .scd/.icd/.cid, GOOSE/SV PCAP, collision QA &amp; NERC-CIP</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/nodeset/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-nodeset);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">NodeSetPrism OPC UA <span class="nav-dropdown-id">#37172</span></span>
+                <span class="nav-dropdown-desc">OPC UA NodeSet2 XML, AddressSpace QA, C99/Rust/Milo codegen &amp; NDA</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/docs/">Docs Hub</a>
+        <a class="nav-link" href="/edifact/">UN/EDIFACT</a>
+        <a class="nav-link" href="/security-air-gap.html">Air-Gap Security</a>
+        <a class="nav-link" href="/support.html">Support</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="cmd-trigger" onclick="openCmdPalette()" aria-label="Search documentation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search&hellip;</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle color theme"></button>
+        <a class="btn btn-sm nav-cta" href="https://plugins.jetbrains.com/vendor/EdiPrism">Marketplace</a>
+        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">JetBrains Plugin Suite</div>
+        <a href="/x12/"><span class="nav-dropdown-dot" style="background:var(--v-x12);margin-top:0;"></span>EdiPrism &mdash; ASC X12 &amp; UN/EDIFACT (#35990)</a>
+        <a href="/cobol/"><span class="nav-dropdown-dot" style="background:var(--v-cobol);margin-top:0;"></span>EbcdicPrism &mdash; COBOL &amp; EBCDIC (#36104)</a>
+        <a href="/can/"><span class="nav-dropdown-dot" style="background:var(--v-can);margin-top:0;"></span>CanPrism &mdash; CAN DBC &amp; AUTOSAR (#36115)</a>
+        <a href="/sbe/"><span class="nav-dropdown-dot" style="background:var(--v-sbe);margin-top:0;"></span>SbePrism &mdash; FIX SBE, ITCH &amp; PCAP (#36273)</a>
+        <a href="/xpt/"><span class="nav-dropdown-dot" style="background:var(--v-xpt);margin-top:0;"></span>XptPrism &mdash; CDISC XPT, Dataset-JSON &amp; Define-XML (#36702)</a>
+        <a href="/cda/"><span class="nav-dropdown-dot" style="background:var(--v-cda);margin-top:0;"></span>CdaPrism &mdash; HL7 C-CDA R2.1, USCDI &amp; FHIR R4 (#37167)</a>
+        <a href="/odx/"><span class="nav-dropdown-dot" style="background:var(--v-odx);margin-top:0;"></span>OdxPrism &mdash; ASAM ODX, PDX &amp; ISO 14229 UDS (#37168)</a>
+        <a href="/scl/"><span class="nav-dropdown-dot" style="background:var(--v-scl);margin-top:0;"></span>SclPrism &mdash; IEC 61850 SCL, GOOSE/SV &amp; NERC-CIP (#37169)</a>
+        <a href="/nodeset/"><span class="nav-dropdown-dot" style="background:var(--v-nodeset);margin-top:0;"></span>NodeSetPrism &mdash; OPC UA NodeSet2, Codegen &amp; Factory NDA (#37172)</a>
+      </div>
+      <div class="mobile-drawer-group" style="margin-bottom:0;">
+        <div class="mobile-drawer-label">Reference &amp; Trust</div>
+        <a href="/docs/">Documentation Hub (85 Guides)</a>
+        <a href="/edifact/">UN/EDIFACT Reference</a>
+        <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
+        <a href="/support.html">Support &amp; Enterprise Procurement</a>
+      </div>
+    </div>
+  </header>
+  <div class="doc-shell">
+    <main class="doc-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span>
+        <a href="/docs/">Docs Hub</a> <span>/</span>
+        <span>NodeSetPrism Product Hub</span>
+      </nav>
+      <div class="pill-row">
+        <span class="pill">Offline Clean-Room Spec</span>
+        <span class="pill pill-accent">NodeSetPrism Product Hub</span>
+      </div>
+      <h1>Inspect, Validate, Diff, Generate <code>NodeId</code> Code &amp; NDA-Scrub <code>OPC UA NodeSet2</code> Offline</h1>
+      <p class="lead"><strong>NodeSetPrism OPC UA Viewer</strong> brings deterministic, 100% offline OPC UA information-model inspection and code generation to <strong>CLion, RustRover, IntelliJ IDEA, Rider, PyCharm, DataGrip, GoLand, and WebStorm</strong> &mdash; engineered for PLC, robotics, semiconductor fab, and IIoT teams bound by factory OT air-gaps and OEM NDAs.</p>
+
+      <h2 id="install">Install Inside Any JetBrains IDE (<code>2025.1+</code>)</h2>
+<div class="callout callout-sec">
+  <strong>Zero Restart Dynamic Plugin &bull; 100% Air-Gapped JVM Execution &bull; Zero-Hijack XML Detection</strong>
+  Install directly from <a href="https://plugins.jetbrains.com/plugin/37172-nodesetprism-opc-ua-viewer">JetBrains Marketplace (<code>#37172</code>)</a> or open <strong>Settings / Preferences</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> / <kbd>Cmd</kbd>+<kbd>,</kbd>) &rarr; <strong>Plugins</strong> &rarr; <strong>Marketplace</strong> &rarr; search <strong><code>NodeSetPrism OPC UA Viewer</code></strong> &rarr; click <strong>Install</strong>.
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 24px;">
+  <a class="btn btn-sm" href="https://plugins.jetbrains.com/plugin/37172-nodesetprism-opc-ua-viewer">Install NodeSetPrism (#37172) on Marketplace &rarr;</a>
+  <a class="btn btn-sm btn-outline" href="https://github.com/EdiPrism/nodesetprism">GitHub Documentation &amp; Quickstart</a>
+  <a class="btn btn-sm btn-outline" href="https://github.com/EdiPrism/nodesetprism/issues">Issue Tracker &amp; Feature Requests</a>
+  <a class="btn btn-sm btn-outline" href="/privacy.html">Air-Gapped OT Privacy Attestation</a>
+  <a class="btn btn-sm btn-outline" href="/eula.html">End-User License Agreement</a>
+</div>
+      <h2 id="free-vs-pro">Free Tier vs. <code>[Pro]</code> OPC UA NodeSet2 Workbench</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>OPC UA Modeling Capability</th><th>Free Tier</th><th><code>[Pro]</code> (14-Day Trial)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Zero-Hijack <code>&lt;UANodeSet&gt;</code> Detection &amp; All 8 OPC UA NodeClasses</strong> (<code>UAObject</code>, <code>UAVariable</code>, <code>UAMethod</code>, <code>UAObjectType</code>, <code>UAVariableType</code>, <code>UADataType</code>, <code>UAReferenceType</code>, <code>UAView</code>)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+      <tr><td><strong>Automatic <code>NamespaceUri</code>, <code>&lt;Aliases&gt;</code>, Namespace 0 DataType, <code>ValueRank</code>, <code>AccessLevel</code> &amp; Struct/Enum <code>&lt;Definition&gt;</code> Inspector</strong> with forward/inverse references &amp; click-to-line jump</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+      <tr><td><strong>Offline <code>NodeSet2</code> Structural &amp; Reference Validator</strong> (<code>UA-ID-001</code> duplicate NodeId, <code>UA-NS-001</code> out-of-range <code>ns=X</code>, <code>UA-REF-001</code> dangling reference, <code>UA-TYPE-001</code> unresolved DataType, <code>UA-VAR-001</code> write-only AccessLevel)</td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+      <tr><td><strong>Semantic <code>UANodeSet</code> Revision Diff (<code>Alt+Shift+B</code> &amp; Native <code>Ctrl+D</code>)</strong> masking <code>LastModified</code> timestamps &amp; alias ordering churn</td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+      <tr><td><strong>1-Click <code>C99 (open62541)</code>, <code>Rust</code>, <code>Java (Eclipse Milo)</code>, <code>Python (asyncua)</code> <code>NodeId</code> Codegen &amp; CSV Export</strong></td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+      <tr><td><strong>Deterministic <code>HmacSHA256</code> Factory / OEM NDA Scrubber (<code>Alt+Shift+R</code>)</strong> anonymizing custom <code>NamespaceUris</code>, <code>BrowseName</code>s &amp; descriptions while keeping every <code>NodeId</code> reference graph valid</td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="nodeset-guides">OPC UA NodeSet2 (IEC 62541), Codegen &amp; Factory NDA Engineering Guides</h2>
+<div class="grid">
+  <a class="card card-link" href="/nodeset/opc-ua-nodeset2-nodeid-namespace-and-reference-validation.html"><span class="card-tag">NodeSet2 QA</span><h3>Validating NodeIds, Namespace Indices &amp; Dangling References &rarr;</h3><p>Catching duplicate NodeIds (UA-ID-001), out-of-range ns=X indices (UA-NS-001), and broken References (UA-REF-001) before compiler builds.</p></a>
+  <a class="card card-link" href="/nodeset/opc-ua-open62541-c99-rust-milo-asyncua-nodeid-codegen.html"><span class="card-tag">Multi-Lang Codegen</span><h3>Generating C99 (open62541), Rust, Eclipse Milo &amp; Python NodeIds &rarr;</h3><p>Turn UANodeSet2 XML models into zero-dependency compile-time NodeId constants across embedded C/C++, Rust, JVM, and Python stacks.</p></a>
+  <a class="card card-link" href="/nodeset/factory-oem-nda-opc-ua-nodeset2-scrubber.html"><span class="card-tag">Factory OT NDA</span><h3>Deterministic HmacSHA256 Factory NDA NodeSet2 Scrubbing &rarr;</h3><p>Anonymize proprietary machine NamespaceUris, BrowseNames, and DisplayNames offline while keeping NodeIds, DataTypes, and References intact.</p></a>
+</div>
+      <div class="ide-frame" style="margin-top:32px;"><div class="ide-titlebar"><span class="ide-crumb"><strong>NodeSetPrism</strong> <span>&middot; JetBrains IDE Workspace</span></span><span class="ide-crumb-badge">0 Bytes Network Egress</span></div><img src="/assets/nodeset/nodesetprism-showcase.gif" alt="NodeSetPrism OPC UA Viewer — 100% Offline OPC UA NodeSet2 (UANodeSet), Codegen &amp; Factory NDA Plugin for JetBrains IDEs inside JetBrains IDE with NodeSetPrism" style="display:block;width:100%;height:auto;" loading="lazy"></div>
+      <h2 id="faq">Frequently Asked Engineering Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Will NodeSetPrism interfere with Maven pom.xml, Spring XML, or Android XML files in my workspace?</summary><p>No. NodeSetPrism sniffs only the opening bytes of .xml files for the OPC Foundation UANodeSet root tag/namespace before activating its banner or AddressSpace explorer, leaving standard project XML 100% untouched.</p></details>
+        <details class="faq-item"><summary>Does NodeSetPrism need a live OPC UA server connection to inspect or generate code?</summary><p>No. NodeSetPrism operates 100% offline directly on static NodeSet2 XML (.xml, .uanodeset, .nodeset2) files with zero network sockets.</p></details>
+      </div>
+
+
+      <div class="cta-box">
+        <h3>Inspect, Validate, Diff, Generate C99/Rust/Java/Python &amp; NDA-Scrub OPC UA Offline</h3>
+        <p>
+          Never upload OEM-NDA <code>OPC UA NodeSet2</code> (<code>UANodeSet</code>) XML machine models into web tools. <strong>NodeSetPrism OPC UA Viewer</strong> runs 100% air-gapped inside <strong>CLion, RustRover, IntelliJ IDEA, Rider, PyCharm, DataGrip, GoLand, and WebStorm</strong> with a forever-free core tier and a 14-day <code>[Pro]</code> trial.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="https://plugins.jetbrains.com/plugin/37172-nodesetprism-opc-ua-viewer">Install NodeSetPrism (#37172) &rarr;</a>
+          <a class="btn btn-outline" href="https://github.com/EdiPrism/nodesetprism">GitHub Docs &amp; Issues</a>
+        </div>
+      </div>
+    </main>
+
+    <aside class="doc-sidebar" aria-label="Article Navigation">
+      <div class="side-box">
+        <h4>On This Page</h4>
+        <ul class="side-list">
+          <li><a href="#install">Install Inside Any JetBrains IDE (2025.1+)</a></li>
+          <li><a href="#free-vs-pro">Free Tier vs. [Pro] OPC UA NodeSet2 Workbench</a></li>
+          <li><a href="#nodeset-guides">OPC UA NodeSet2 (IEC 62541), Codegen &amp; Factory NDA Engineering Guides</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+
+        </ul>
+      </div>
+      <div class="side-box">
+        <h4>Related Reference Guides</h4>
+        <ul class="side-list">
+          <li><a href="/nodeset/opc-ua-nodeset2-nodeid-namespace-and-reference-validation.html">NodeSet2 Structural QA Rules</a></li>
+          <li><a href="/nodeset/opc-ua-open62541-c99-rust-milo-asyncua-nodeid-codegen.html">C99 / Rust / Milo / Python Codegen</a></li>
+          <li><a href="/security-air-gap.html">Air-Gap Security Architecture</a></li>
+
+        </ul>
+      </div>
+      <div class="side-box side-cta">
+        <h4>NodeSetPrism &middot; Air-Gapped OPC UA</h4>
+        <p>
+          Explore all 8 <code>UANodeSet2</code> NodeClasses &amp; References, catch duplicate <code>NodeId</code>/<code>ns=X</code> errors, generate <code>C99</code>/<code>Rust</code>/<code>Milo</code>/<code>Python</code>, and NDA-scrub locally.
+        </p>
+        <a class="btn btn-sm" style="width:100%;" href="https://plugins.jetbrains.com/plugin/37172-nodesetprism-opc-ua-viewer">Install #37172 &rarr;</a>
+      </div>
+    </aside>
+  </div>
+  <div id="cmdModal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Search EdiPrism Documentation">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span class="cmd-prefix">&gt;</span>
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 85 guides (e.g. 837P, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
+        <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate &middot; <kbd>Enter</kbd> open</span>
+        <span>100% Client-Side Index</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" width="22" height="22" alt="EdiPrism">
+          <span>EdiPrism</span>
+        </a>
+        <p class="footer-blurb">
+          Deterministic, 100% air-gapped protocol and binary data inspectors, semantic diffs, and test-fixture scrubbers for JetBrains IDEs. Zero servers, zero telemetry.
+        </p>
+        <a class="btn btn-sm" href="https://plugins.jetbrains.com/vendor/EdiPrism">JetBrains Marketplace &rarr;</a>
+      </div>
+      <div class="footer-col">
+        <h4>Plugin Suite</h4>
+        <ul>
+          <li><a href="/x12/">EdiPrism (X12 &amp; EDIFACT)</a></li>
+          <li><a href="/cobol/">EbcdicPrism (COBOL &amp; EBCDIC)</a></li>
+          <li><a href="/can/">CanPrism (CAN &amp; AUTOSAR)</a></li>
+          <li><a href="/sbe/">SbePrism (FIX SBE &amp; ITCH)</a></li>
+          <li><a href="/xpt/">XptPrism (CDISC XPT &amp; Define-XML)</a></li>
+          <li><a href="/cda/">CdaPrism (HL7 C-CDA &amp; FHIR R4)</a></li>
+          <li><a href="/odx/">OdxPrism (ASAM ODX &amp; UDS)</a></li>
+          <li><a href="/scl/">SclPrism (IEC 61850 SCL &amp; GOOSE)</a></li>
+          <li><a href="/nodeset/">NodeSetPrism (OPC UA NodeSet2)</a></li>
+          <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Healthcare &amp; Supply X12</h4>
+        <ul>
+          <li><a href="/x12/837p-professional-claim-loop-structure.html">837P Professional Claim</a></li>
+          <li><a href="/x12/835-electronic-remittance-advice-loops.html">835 ERA Remittance</a></li>
+          <li><a href="/x12/270-271-eligibility-benefit-inquiry-response.html">270 / 271 Eligibility</a></li>
+          <li><a href="/x12/850-purchase-order-po1-ctt-structure.html">850 Purchase Order</a></li>
+          <li><a href="/x12/856-advance-ship-notice-hl-shipment-pack-item.html">856 Advance Ship Notice</a></li>
+          <li><a href="/edifact/orders-purchase-order-bgm-lin-uns.html">EDIFACT ORDERS &amp; INVOIC</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Lookups &amp; Tools</h4>
+        <ul>
+          <li><a href="/x12-999-ik3-ik4-error-codes.html">999 IK3 / IK4 Error Lookup</a></li>
+          <li><a href="/guides/carc-rarc-835-cas-group-codes-lookup.html">835 CAS &amp; CARC Lookup</a></li>
+          <li><a href="/guides/npi-luhn-80840-check-digit-validation.html">NPI 80840 Luhn Calculator</a></li>
+          <li><a href="/cobol/comp-3-packed-decimal-byte-length.html">COMP-3 Byte Calculator</a></li>
+          <li><a href="/can/motorola-big-endian-vs-intel-little-endian-can-bit-numbering.html">CAN Motorola @0 vs Intel @1</a></li>
+          <li><a href="/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html">FIX SBE Wire Alignment</a></li>
+          <li><a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">SAS XPT IBM 360 Float</a></li>
+          <li><a href="/cda/ccda-to-fhir-r4-bundle-mapping-offline.html">C-CDA &rarr; FHIR R4 Mapping</a></li>
+          <li><a href="/odx/iso-14229-uds-hex-nrc-0x7f-and-dtc-0x59-decoding.html">ISO 14229 UDS &amp; 0x7F NRC</a></li>
+          <li><a href="/scl/goose-0x88b8-and-sv-0x88ba-layer2-pcap-asn1-ber-decoding.html">IEC 61850 GOOSE / SV Wire</a></li>
+          <li><a href="/nodeset/opc-ua-open62541-c99-rust-milo-asyncua-nodeid-codegen.html">OPC UA NodeId Codegen</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Security &amp; Legal</h4>
+        <ul>
+          <li><a href="/security-air-gap.html">Air-Gap Architecture</a></li>
+          <li><a href="/hipaa-scrub-837-835-test-fixtures.html">HIPAA Safe Harbor Scrubbing</a></li>
+          <li><a href="/ide/intellij-idea-java-kotlin-edi-staedi-workflow.html">JetBrains IDE Workflows</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/eula.html">EULA</a></li>
+          <li><a href="/support.html">Support &amp; Issue Trackers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div class="footer-legal-links">
+        <a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">EdiPrism #35990</a>
+        <a href="https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer">EbcdicPrism #36104</a>
+        <a href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">CanPrism #36115</a>
+        <a href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">SbePrism #36273</a>
+        <a href="https://plugins.jetbrains.com/plugin/36702-xptprism-cdisc-xpt-viewer">XptPrism #36702</a>
+        <a href="https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer">CdaPrism #37167</a>
+        <a href="https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer">OdxPrism #37168</a>
+        <a href="https://plugins.jetbrains.com/plugin/37169-sclprism-iec-61850-viewer">SclPrism #37169</a>
+        <a href="https://plugins.jetbrains.com/plugin/37172-nodesetprism-opc-ua-viewer">NodeSetPrism #37172</a>
+        <a href="https://github.com/EdiPrism">GitHub Org</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+      <p style="margin:0;">
+        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. ASAM and ODX are standards of ASAM e.V. (ISO 22901-1); UDS is standardized under ISO 14229. IEC 61850 is an international standard of the IEC; NERC CIP is a reliability standard of NERC. OPC UA and UANodeSet are specifications and trademarks of the OPC Foundation (IEC 62541). COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. HL7, CDA, C-CDA, and FHIR are registered trademarks of Health Level Seven International. LOINC is a registered trademark of Regenstrief Institute, Inc. SNOMED CT is a registered trademark of SNOMED International. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, XptPrism, CdaPrism, OdxPrism, SclPrism, and NodeSetPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, ASAM e.V., ISO, IEC, NERC, OPC Foundation, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, HL7 International, or JetBrains s.r.o.
+      </p>
+    </div>
+  </footer>
+  <script src="/assets/search-index.js"></script>
+  <script src="/assets/site.js?v=2"></script>
+</body>
+</html>

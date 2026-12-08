@@ -43,6 +43,10 @@
   <url><loc>https://ediprism.github.io/ide/pycharm-python-x12-edifact-pytest-fixtures.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/ide/rider-dotnet-csharp-x12-hipaa-clearinghouse.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/ide/vs-online-edi-parsers-hipaa-baa-risk.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ediprism.github.io/nodeset/factory-oem-nda-opc-ua-nodeset2-scrubber.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ediprism.github.io/nodeset/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ediprism.github.io/nodeset/opc-ua-nodeset2-nodeid-namespace-and-reference-validation.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ediprism.github.io/nodeset/opc-ua-open62541-c99-rust-milo-asyncua-nodeid-codegen.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/odx/asam-odx-220-idref-validation-and-bit-overlap-checks.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/odx/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/odx/iso-14229-uds-hex-nrc-0x7f-and-dtc-0x59-decoding.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>

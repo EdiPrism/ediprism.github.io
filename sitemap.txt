@@ -41,6 +41,10 @@ https://ediprism.github.io/ide/intellij-idea-java-kotlin-edi-staedi-workflow.htm
 https://ediprism.github.io/ide/pycharm-python-x12-edifact-pytest-fixtures.html
 https://ediprism.github.io/ide/rider-dotnet-csharp-x12-hipaa-clearinghouse.html
 https://ediprism.github.io/ide/vs-online-edi-parsers-hipaa-baa-risk.html
+https://ediprism.github.io/nodeset/factory-oem-nda-opc-ua-nodeset2-scrubber.html
+https://ediprism.github.io/nodeset/
+https://ediprism.github.io/nodeset/opc-ua-nodeset2-nodeid-namespace-and-reference-validation.html
+https://ediprism.github.io/nodeset/opc-ua-open62541-c99-rust-milo-asyncua-nodeid-codegen.html
 https://ediprism.github.io/odx/asam-odx-220-idref-validation-and-bit-overlap-checks.html
 https://ediprism.github.io/odx/
 https://ediprism.github.io/odx/iso-14229-uds-hex-nrc-0x7f-and-dtc-0x59-decoding.html

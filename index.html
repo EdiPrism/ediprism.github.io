@@ -134,6 +134,13 @@
                 <span class="nav-dropdown-desc">Power-grid .scd/.icd/.cid, GOOSE/SV PCAP, collision QA &amp; NERC-CIP</span>
               </span>
             </a>
+            <a class="nav-dropdown-item" href="/nodeset/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-nodeset);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">NodeSetPrism OPC UA <span class="nav-dropdown-id">#37172</span></span>
+                <span class="nav-dropdown-desc">OPC UA NodeSet2 XML, AddressSpace QA, C99/Rust/Milo codegen &amp; NDA</span>
+              </span>
+            </a>
           </div>
         </div>
         <a class="nav-link" href="/docs/">Docs Hub</a>
@@ -167,10 +174,11 @@
         <a href="/cda/"><span class="nav-dropdown-dot" style="background:var(--v-cda);margin-top:0;"></span>CdaPrism &mdash; HL7 C-CDA R2.1, USCDI &amp; FHIR R4 (#37167)</a>
         <a href="/odx/"><span class="nav-dropdown-dot" style="background:var(--v-odx);margin-top:0;"></span>OdxPrism &mdash; ASAM ODX, PDX &amp; ISO 14229 UDS (#37168)</a>
         <a href="/scl/"><span class="nav-dropdown-dot" style="background:var(--v-scl);margin-top:0;"></span>SclPrism &mdash; IEC 61850 SCL, GOOSE/SV &amp; NERC-CIP (#37169)</a>
+        <a href="/nodeset/"><span class="nav-dropdown-dot" style="background:var(--v-nodeset);margin-top:0;"></span>NodeSetPrism &mdash; OPC UA NodeSet2, Codegen &amp; Factory NDA (#37172)</a>
       </div>
       <div class="mobile-drawer-group" style="margin-bottom:0;">
         <div class="mobile-drawer-label">Reference &amp; Trust</div>
-        <a href="/docs/">Documentation Hub (81 Guides)</a>
+        <a href="/docs/">Documentation Hub (85 Guides)</a>
         <a href="/edifact/">UN/EDIFACT Reference</a>
         <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
         <a href="/support.html">Support &amp; Enterprise Procurement</a>
@@ -185,15 +193,15 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Air-Gapped JetBrains Suite &middot; 8 Specialized Plugins &middot; Zero Egress
+            Air-Gapped JetBrains Suite &middot; 9 Specialized Plugins &middot; Zero Egress
           </div>
           <h1>Inspect, Diff &amp; Scrub Regulated Data Formats Strictly Offline.</h1>
           <p class="hero-lead">
-            Deterministic native JetBrains plugins for <strong>ASC X12 &amp; UN/EDIFACT</strong>, <strong>COBOL Copybooks &amp; EBCDIC</strong>, <strong>CAN DBC / AUTOSAR</strong>, <strong>ASAM ODX / UDS</strong>, <strong>FIX SBE / ITCH / PCAP</strong>, <strong>CDISC SAS XPT</strong>, <strong>HL7 C-CDA / FHIR R4</strong>, and <strong>IEC 61850 SCL / GOOSE</strong> &mdash; engineered for regulated teams barred from pasting production payloads into web parsers or cloud LLMs.
+            Deterministic native JetBrains plugins for <strong>ASC X12 &amp; UN/EDIFACT</strong>, <strong>COBOL Copybooks &amp; EBCDIC</strong>, <strong>CAN DBC / AUTOSAR</strong>, <strong>ASAM ODX / UDS</strong>, <strong>FIX SBE / ITCH / PCAP</strong>, <strong>CDISC SAS XPT</strong>, <strong>HL7 C-CDA / FHIR R4</strong>, <strong>IEC 61850 SCL / GOOSE</strong>, and <strong>OPC UA NodeSet2</strong> &mdash; engineered for regulated teams barred from pasting production payloads into web parsers or cloud LLMs.
           </p>
           <div class="hero-actions">
             <a class="btn" href="https://plugins.jetbrains.com/vendor/EdiPrism">Browse Suite on JetBrains Marketplace &rarr;</a>
-            <a class="btn btn-outline" href="/docs/">Explore 81 Engineering Guides</a>
+            <a class="btn btn-outline" href="/docs/">Explore 85 Engineering Guides</a>
           </div>
           <div class="install-bar">
             <span>IDE &rarr; Plugins &rarr; Marketplace &rarr; <strong>EdiPrism</strong></span>
@@ -398,12 +406,12 @@
       </div>
     </section>
 
-    <!-- BAND 2: 8-PLUGIN AIR-GAPPED SUITE BENTO -->
+    <!-- BAND 2: 9-PLUGIN AIR-GAPPED SUITE BENTO -->
     <section class="band">
       <div class="section-header">
         <div>
           <div class="section-kicker">01 &middot; The Air-Gapped Plugin Suite</div>
-          <h2 class="section-title">Eight Specialized Inspectors. One Zero-Egress Standard.</h2>
+          <h2 class="section-title">Nine Specialized Inspectors. One Zero-Egress Standard.</h2>
           <p class="section-desc">Each plugin targets a single regulated wire or file specification with clean-room parsers, semantic <code>Ctrl+D</code> diffs, and deterministic test-fixture scrubbers.</p>
         </div>
         <a class="btn btn-sm btn-outline" href="https://plugins.jetbrains.com/vendor/EdiPrism">Browse Suite on Marketplace &rarr;</a>
@@ -577,6 +585,27 @@
             <a class="suite-link-muted" href="https://plugins.jetbrains.com/plugin/37169-sclprism-iec-61850-viewer">Install #37169 &#8599;</a>
           </div>
         </article>
+
+        <article class="suite-card" style="--card-accent:var(--v-nodeset);">
+          <div>
+            <div class="suite-top">
+              <span class="suite-badge"><span class="tel-dot" style="background:var(--v-nodeset);"></span>Industrial Automation &amp; IIoT</span>
+              <span class="suite-id">#37172 &middot; v1.0.0</span>
+            </div>
+            <h3>NodeSetPrism OPC UA Viewer</h3>
+            <p>Zero-hijack <code>OPC UA NodeSet2</code> (<code>UANodeSet</code> XML) AddressSpace &amp; Reference explorer across all 8 NodeClasses, duplicate <code>NodeId</code>/<code>ns=X</code>/dangling Reference QA, semantic <code>Ctrl+D</code> diff, <code>C99</code>/<code>Rust</code>/<code>Milo</code>/<code>Python</code> codegen &amp; Factory NDA scrubber.</p>
+            <div class="suite-specs">
+              <span class="suite-chip">OPC UA NodeSet2</span>
+              <span class="suite-chip">open62541 / Rust</span>
+              <span class="suite-chip">Ref Graph QA</span>
+              <span class="suite-chip">Factory NDA Scrub</span>
+            </div>
+          </div>
+          <div class="suite-actions">
+            <a class="suite-link" href="/nodeset/">Explore OPC UA NodeSet2 Hub &rarr;</a>
+            <a class="suite-link-muted" href="https://plugins.jetbrains.com/plugin/37172-nodesetprism-opc-ua-viewer">Install #37172 &#8599;</a>
+          </div>
+        </article>
       </div>
 
       <div class="ide-rail" aria-label="Supported JetBrains IDEs">
@@ -600,7 +629,7 @@
         <div>
           <div class="section-kicker">02 &middot; Live IDE Captures</div>
           <h2 class="section-title">Built Directly Into the JetBrains Editor &amp; ToolWindow</h2>
-          <p class="section-desc">Real unretouched captures across all eight plugins &mdash; native caret sync, gutter folding, <code>Ctrl+D</code> semantic diff viewers, and zero startup nag modals.</p>
+          <p class="section-desc">Real unretouched captures across all nine plugins &mdash; native caret sync, gutter folding, <code>Ctrl+D</code> semantic diff viewers, and zero startup nag modals.</p>
         </div>
       </div>
 
@@ -620,6 +649,7 @@
             <button type="button" class="tab-btn" data-ide-tab="9" role="tab" aria-selected="false" onclick="switchIdeTab(9)">CdaPrism</button>
             <button type="button" class="tab-btn" data-ide-tab="10" role="tab" aria-selected="false" onclick="switchIdeTab(10)">OdxPrism</button>
             <button type="button" class="tab-btn" data-ide-tab="11" role="tab" aria-selected="false" onclick="switchIdeTab(11)">SclPrism</button>
+            <button type="button" class="tab-btn" data-ide-tab="12" role="tab" aria-selected="false" onclick="switchIdeTab(12)">NodeSetPrism</button>
           </div>
         </div>
         <div class="tab-panel active" data-ide-panel="0">
@@ -669,6 +699,10 @@
         <div class="tab-panel" data-ide-panel="11">
           <img src="/assets/scl/sclprism-showcase.gif" alt="SclPrism IEC 61850 Viewer substation IEDs and Logical Nodes, IP MAC APPID collision validator, GOOSE SV PCAP decoder, semantic substation diff, CSV export, and NERC-CIP anonymizer" loading="lazy">
           <div class="tab-caption"><span><strong>SclPrism (#37169):</strong> Offline <code>IEC 61850-6 SCL</code> Comm Matrix &amp; IEDs, collision validator, pure-JVM <code>GOOSE/SV</code> PCAP decoder, semantic <code>Ctrl+D</code> diff &amp; NERC-CIP anonymizer.</span><a href="/scl/">Open IEC 61850 Hub &rarr;</a></div>
+        </div>
+        <div class="tab-panel" data-ide-panel="12">
+          <img src="/assets/nodeset/nodesetprism-showcase.gif" alt="NodeSetPrism OPC UA Viewer AddressSpace and References, UADataType Struct Fields, NodeSet2 validator, semantic model diff, C99 Rust Java Python codegen, and Factory NDA scrubber" loading="lazy">
+          <div class="tab-caption"><span><strong>NodeSetPrism (#37172):</strong> Zero-hijack <code>OPC UA NodeSet2</code> AddressSpace &amp; References, structural QA, semantic <code>Ctrl+D</code> diff, <code>C99</code>/<code>Rust</code>/<code>Milo</code>/<code>Python</code> codegen &amp; Factory NDA scrubber.</span><a href="/nodeset/">Open OPC UA Hub &rarr;</a></div>
         </div>
       </div>
     </section>
@@ -796,10 +830,10 @@
       <div class="section-header">
         <div>
           <div class="section-kicker">05 &middot; Clean-Room Reference Portal</div>
-          <h2 class="section-title">81 Offline Engineering Guides &amp; Interactive Lookups</h2>
-          <p class="section-desc">Authored clean-room from public US Federal CMS specifications, UNECE UN/EDIFACT directories, ISO/INCITS COBOL, SAE J1939, ASAM ODX / ISO 14229, IEC 61850 SCL, FIX SBE, SAS TS-140, FDA TCG / CDISC, and ONC HL7 C-CDA / USCDI standards.</p>
+          <h2 class="section-title">85 Offline Engineering Guides &amp; Interactive Lookups</h2>
+          <p class="section-desc">Authored clean-room from public US Federal CMS specifications, UNECE UN/EDIFACT directories, ISO/INCITS COBOL, SAE J1939, ASAM ODX / ISO 14229, IEC 61850 SCL, OPC Foundation IEC 62541, FIX SBE, SAS TS-140, FDA TCG / CDISC, and ONC HL7 C-CDA / USCDI standards.</p>
         </div>
-        <button type="button" class="btn btn-sm btn-outline" onclick="openCmdPalette()">Search All 81 Guides (Ctrl+K)</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="openCmdPalette()">Search All 85 Guides (Ctrl+K)</button>
       </div>
 
       <div class="grid">
@@ -853,6 +887,11 @@
           <h3>IEC 61850-6 SCL, GOOSE/SV &amp; NERC-CIP &rarr;</h3>
           <p>Substation Comm Matrices &amp; Logical Nodes, IPv4/MAC/<code>APPID</code> collision checks, pure-JVM <code>GOOSE 0x88B8</code> PCAP decoding &amp; RFC 5737 scrubbing.</p>
         </a>
+        <a class="card card-link" href="/nodeset/">
+          <span class="card-tag">Industrial Automation &amp; IIoT</span>
+          <h3>OPC UA NodeSet2, Codegen &amp; Factory NDA &rarr;</h3>
+          <p>Zero-hijack <code>UANodeSet</code> AddressSpace exploration, duplicate <code>NodeId</code>/<code>ns=X</code> QA, <code>C99</code>/<code>Rust</code>/<code>Milo</code>/<code>Python</code> codegen &amp; Factory NDA scrubbing.</p>
+        </a>
       </div>
 
       <h3 style="margin-top:46px;margin-bottom:8px;">Frequently Asked Questions</h3>
@@ -877,7 +916,7 @@
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <span class="cmd-prefix">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 81 guides (e.g. 837P, COMP-3, ITCH, XPT, C-CDA, ODX, UDS, IEC 61850, GOOSE)..." autocomplete="off">
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 85 guides (e.g. 837P, COMP-3, ITCH, XPT, C-CDA, ODX, IEC 61850, OPC UA)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>
@@ -911,6 +950,7 @@
           <li><a href="/cda/">CdaPrism (HL7 C-CDA &amp; FHIR R4)</a></li>
           <li><a href="/odx/">OdxPrism (ASAM ODX &amp; UDS)</a></li>
           <li><a href="/scl/">SclPrism (IEC 61850 SCL &amp; GOOSE)</a></li>
+          <li><a href="/nodeset/">NodeSetPrism (OPC UA NodeSet2)</a></li>
           <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
         </ul>
       </div>
@@ -938,6 +978,7 @@
           <li><a href="/cda/ccda-to-fhir-r4-bundle-mapping-offline.html">C-CDA &rarr; FHIR R4 Mapping</a></li>
           <li><a href="/odx/iso-14229-uds-hex-nrc-0x7f-and-dtc-0x59-decoding.html">ISO 14229 UDS &amp; 0x7F NRC</a></li>
           <li><a href="/scl/goose-0x88b8-and-sv-0x88ba-layer2-pcap-asn1-ber-decoding.html">IEC 61850 GOOSE / SV Wire</a></li>
+          <li><a href="/nodeset/opc-ua-open62541-c99-rust-milo-asyncua-nodeid-codegen.html">OPC UA NodeId Codegen</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -962,12 +1003,13 @@
         <a href="https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer">CdaPrism #37167</a>
         <a href="https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer">OdxPrism #37168</a>
         <a href="https://plugins.jetbrains.com/plugin/37169-sclprism-iec-61850-viewer">SclPrism #37169</a>
+        <a href="https://plugins.jetbrains.com/plugin/37172-nodesetprism-opc-ua-viewer">NodeSetPrism #37172</a>
         <a href="https://github.com/EdiPrism">GitHub Org</a>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
       <p style="margin:0;">
-        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. ASAM and ODX are standards of ASAM e.V. (ISO 22901-1); UDS is standardized under ISO 14229. IEC 61850 is an international standard of the IEC; NERC CIP is a reliability standard of NERC. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. HL7, CDA, C-CDA, and FHIR are registered trademarks of Health Level Seven International. LOINC is a registered trademark of Regenstrief Institute, Inc. SNOMED CT is a registered trademark of SNOMED International. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, XptPrism, CdaPrism, OdxPrism, and SclPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, ASAM e.V., ISO, IEC, NERC, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, HL7 International, or JetBrains s.r.o.
+        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. ASAM and ODX are standards of ASAM e.V. (ISO 22901-1); UDS is standardized under ISO 14229. IEC 61850 is an international standard of the IEC; NERC CIP is a reliability standard of NERC. OPC UA and UANodeSet are specifications and trademarks of the OPC Foundation (IEC 62541). COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. HL7, CDA, C-CDA, and FHIR are registered trademarks of Health Level Seven International. LOINC is a registered trademark of Regenstrief Institute, Inc. SNOMED CT is a registered trademark of SNOMED International. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, XptPrism, CdaPrism, OdxPrism, SclPrism, and NodeSetPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, ASAM e.V., ISO, IEC, NERC, OPC Foundation, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, HL7 International, or JetBrains s.r.o.
       </p>
     </div>
   </footer>

@@ -40,6 +40,7 @@
   --v-cda: #22d3ee;
   --v-odx: #fb923c;
   --v-scl: #818cf8;
+  --v-nodeset: #c084fc;
 
   /* Semantic statuses */
   --ok: #34d399;
@@ -105,6 +106,12 @@ body[data-vertical="scl"] {
   --accent-soft: rgba(129, 140, 248, 0.11);
   --accent-border: rgba(129, 140, 248, 0.30);
 }
+body[data-vertical="nodeset"] {
+  --accent: #c084fc;
+  --accent-hover: #d8b4fe;
+  --accent-soft: rgba(192, 132, 252, 0.11);
+  --accent-border: rgba(192, 132, 252, 0.30);
+}
 
 [data-theme="light"] {
   --bg: #f6f5f0;
@@ -139,6 +146,7 @@ body[data-vertical="scl"] {
   --v-cda: #0891b2;
   --v-odx: #c2410c;
   --v-scl: #4338ca;
+  --v-nodeset: #7e22ce;
 
   --ok: #047857;
   --ok-soft: rgba(4, 120, 87, 0.08);
@@ -201,6 +209,12 @@ body[data-vertical="scl"] {
   --accent-hover: #3730a3;
   --accent-soft: rgba(67, 56, 202, 0.085);
   --accent-border: rgba(67, 56, 202, 0.26);
+}
+[data-theme="light"] body[data-vertical="nodeset"] {
+  --accent: #7e22ce;
+  --accent-hover: #6b21a8;
+  --accent-soft: rgba(126, 34, 206, 0.085);
+  --accent-border: rgba(126, 34, 206, 0.26);
 }
 
 /* Base Reset & Architectural Drafting Surface */
