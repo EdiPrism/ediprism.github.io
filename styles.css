@@ -37,6 +37,7 @@
   --v-can: #fb7185;
   --v-sbe: #60a5fa;
   --v-xpt: #34d399;
+  --v-cda: #22d3ee;
 
   /* Semantic statuses */
   --ok: #34d399;
@@ -84,6 +85,12 @@ body[data-vertical="xpt"] {
   --accent-soft: rgba(52, 211, 153, 0.11);
   --accent-border: rgba(52, 211, 153, 0.30);
 }
+body[data-vertical="cda"] {
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-soft: rgba(34, 211, 238, 0.11);
+  --accent-border: rgba(34, 211, 238, 0.30);
+}
 
 [data-theme="light"] {
   --bg: #f6f5f0;
@@ -115,6 +122,7 @@ body[data-vertical="xpt"] {
   --v-can: #be123c;
   --v-sbe: #1d4ed8;
   --v-xpt: #047857;
+  --v-cda: #0891b2;
 
   --ok: #047857;
   --ok-soft: rgba(4, 120, 87, 0.08);
@@ -159,6 +167,12 @@ body[data-vertical="xpt"] {
   --accent-hover: #065f46;
   --accent-soft: rgba(4, 120, 87, 0.085);
   --accent-border: rgba(4, 120, 87, 0.26);
+}
+[data-theme="light"] body[data-vertical="cda"] {
+  --accent: #0891b2;
+  --accent-hover: #0e7490;
+  --accent-soft: rgba(8, 145, 178, 0.085);
+  --accent-border: rgba(8, 145, 178, 0.26);
 }
 
 /* Base Reset & Architectural Drafting Surface */
@@ -846,6 +860,7 @@ h1 {
 .tw-hi-rose { background: rgba(251, 113, 133, 0.14); }
 .tw-hi-blue { background: rgba(96, 165, 250, 0.14); }
 .tw-hi-emerald { background: rgba(52, 211, 153, 0.14); }
+.tw-hi-cyan { background: rgba(34, 211, 238, 0.14); }
 
 .telemetry-readout {
   padding: 14px 18px;

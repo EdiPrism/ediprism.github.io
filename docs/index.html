@@ -78,6 +78,13 @@
                 <span class="nav-dropdown-desc">SAS V5/V8 .xpt IBM floats, Dataset-JSON v1.1, Define-XML &amp; FDA TCG</span>
               </span>
             </a>
+            <a class="nav-dropdown-item" href="/cda/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-cda);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">CdaPrism HL7 C-CDA <span class="nav-dropdown-id">#37167</span></span>
+                <span class="nav-dropdown-desc">HL7 CDA R2 / C-CDA R2.1 charts, USCDI QA, FHIR R4 &amp; HIPAA scrubber</span>
+              </span>
+            </a>
           </div>
         </div>
         <a class="nav-link" href="/docs/">Docs Hub</a>
@@ -108,10 +115,11 @@
         <a href="/can/"><span class="nav-dropdown-dot" style="background:var(--v-can);margin-top:0;"></span>CanPrism &mdash; CAN DBC &amp; AUTOSAR (#36115)</a>
         <a href="/sbe/"><span class="nav-dropdown-dot" style="background:var(--v-sbe);margin-top:0;"></span>SbePrism &mdash; FIX SBE, ITCH &amp; PCAP (#36273)</a>
         <a href="/xpt/"><span class="nav-dropdown-dot" style="background:var(--v-xpt);margin-top:0;"></span>XptPrism &mdash; CDISC XPT, Dataset-JSON &amp; Define-XML (#36702)</a>
+        <a href="/cda/"><span class="nav-dropdown-dot" style="background:var(--v-cda);margin-top:0;"></span>CdaPrism &mdash; HL7 C-CDA R2.1, USCDI &amp; FHIR R4 (#37167)</a>
       </div>
       <div class="mobile-drawer-group" style="margin-bottom:0;">
         <div class="mobile-drawer-label">Reference &amp; Trust</div>
-        <a href="/docs/">Documentation Hub (69 Guides)</a>
+        <a href="/docs/">Documentation Hub (73 Guides)</a>
         <a href="/edifact/">UN/EDIFACT Reference</a>
         <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
         <a href="/support.html">Support &amp; Enterprise Procurement</a>
@@ -165,6 +173,7 @@
   <li><a href="/cobol/"><strong>Mainframe COBOL &amp; EBCDIC Hub (EbcdicPrism):</strong></a> <a href="/cobol/comp-3-packed-decimal-byte-length.html">COMP-3 Byte Formula</a> &bull; <a href="/cobol/fix-s0c7-data-exception-ebcdic.html">S0C7 Diagnostics</a> &bull; <a href="/cobol/cobol-copybook-redefines-occurs-offsets.html">REDEFINES &amp; RDW Offsets</a> &bull; <a href="/cobol/ebcdic-codepages-ibm037-ibm1047-zoned-overpunch.html">IBM037 vs IBM1047 Overpunch</a> &bull; <a href="/cobol/pci-dss-binary-pan-luhn-scrubber.html">Offline PCI PAN Scrubber</a></li>
   <li><a href="/sbe/"><strong>Quant FIX SBE, ITCH 5.0 &amp; PCAP Hub (SbePrism):</strong></a> <a href="/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html">SBE Byte Offsets &amp; Evolution</a> &bull; <a href="/sbe/nasdaq-itch-50-moldudp64-48bit-nanosecond-timestamp-decoding.html">ITCH 5.0 &amp; MoldUDP64</a> &bull; <a href="/sbe/cme-mdp-30-binary-packet-sbe-pcap-decoding.html">CME MDP 3.0 &amp; Nanosecond PCAP</a> &bull; <a href="/sbe/zero-copy-cpp20-and-no-std-rust-sbe-wire-codecs.html">Zero-Copy C++20 &amp; Rust</a></li>
   <li><a href="/xpt/"><strong>Clinical CDISC XPT, Dataset-JSON &amp; Define-XML Hub (XptPrism):</strong></a> <a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">IBM 360 Hex Float &amp; .A&ndash;.Z Missing</a> &bull; <a href="/xpt/fda-tcg-sdtm-adam-xpt-validation-checklist.html">FDA TCG Pre-Submission QA</a> &bull; <a href="/xpt/cdisc-dataset-json-v11-and-define-xml-v21-guide.html">Dataset-JSON v1.1 &amp; Define-XML</a> &bull; <a href="/xpt/hipaa-usubjid-and-date-shift-clinical-scrubber.html">HIPAA USUBJID Date-Shift Scrubber</a></li>
+  <li><a href="/cda/"><strong>Healthcare HL7 C-CDA R2.1, USCDI &amp; FHIR R4 Hub (CdaPrism):</strong></a> <a href="/cda/ccda-r21-uscdi-validation-and-dangling-references.html">C-CDA R2.1 Validation &amp; Dangling #id</a> &bull; <a href="/cda/ccda-to-fhir-r4-bundle-mapping-offline.html">Offline C-CDA &rarr; FHIR R4 Mapping</a> &bull; <a href="/cda/hipaa-safe-harbor-ccda-xml-deidentification.html">HIPAA Safe Harbor C-CDA Scrubber</a></li>
 </ul>
       <h2 id="faq">Frequently Asked Engineering Questions</h2>
       <div class="faq-list">
@@ -217,7 +226,7 @@
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
         <span class="cmd-prefix">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 69 guides (e.g. 837P, COMP-3, S0C7, Motorola @0, ITCH, XPT, Define-XML)..." autocomplete="off">
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 73 guides (e.g. 837P, COMP-3, S0C7, Motorola @0, ITCH, XPT, C-CDA, FHIR R4)..." autocomplete="off">
         <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
       </div>
       <div id="cmdResults" class="cmd-results"></div>
@@ -248,6 +257,7 @@
           <li><a href="/can/">CanPrism (CAN &amp; AUTOSAR)</a></li>
           <li><a href="/sbe/">SbePrism (FIX SBE &amp; ITCH)</a></li>
           <li><a href="/xpt/">XptPrism (CDISC XPT &amp; Define-XML)</a></li>
+          <li><a href="/cda/">CdaPrism (HL7 C-CDA &amp; FHIR R4)</a></li>
           <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
         </ul>
       </div>
@@ -272,6 +282,7 @@
           <li><a href="/can/motorola-big-endian-vs-intel-little-endian-can-bit-numbering.html">CAN Motorola @0 vs Intel @1</a></li>
           <li><a href="/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html">FIX SBE Wire Alignment</a></li>
           <li><a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">SAS XPT IBM 360 Float</a></li>
+          <li><a href="/cda/ccda-to-fhir-r4-bundle-mapping-offline.html">C-CDA &rarr; FHIR R4 Mapping</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -293,12 +304,13 @@
         <a href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">CanPrism #36115</a>
         <a href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">SbePrism #36273</a>
         <a href="https://plugins.jetbrains.com/plugin/36702-xptprism-cdisc-xpt-viewer">XptPrism #36702</a>
+        <a href="https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer">CdaPrism #37167</a>
         <a href="https://github.com/EdiPrism">GitHub Org</a>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
       <p style="margin:0;">
-        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, and XptPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, or JetBrains s.r.o.
+        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. HL7, CDA, C-CDA, and FHIR are registered trademarks of Health Level Seven International. LOINC is a registered trademark of Regenstrief Institute, Inc. SNOMED CT is a registered trademark of SNOMED International. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, XptPrism, and CdaPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, HL7 International, or JetBrains s.r.o.
       </p>
     </div>
   </footer>

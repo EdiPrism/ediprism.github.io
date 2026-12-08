@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deterministic HmacSHA256 HIPAA Safe Harbor C-CDA XML PHI Scrubber — EdiPrism</title>
+  <meta name="description" content="How CdaPrism scrubs HL7 C-CDA XML files offline using keyed HmacSHA256: pseudonymizing patient names, MRNs, 3-digit ZIPs, narrative text PHI, &gt;89 ages, and longitudinal clinical dates while preserving XML validity.">
+  <link rel="canonical" href="https://ediprism.github.io/cda/hipaa-safe-harbor-ccda-xml-deidentification.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EdiPrism">
+  <meta property="og:title" content="Deterministic HmacSHA256 HIPAA Safe Harbor C-CDA XML PHI Scrubber — EdiPrism">
+  <meta property="og:description" content="How CdaPrism scrubs HL7 C-CDA XML files offline using keyed HmacSHA256: pseudonymizing patient names, MRNs, 3-digit ZIPs, narrative text PHI, &gt;89 ages, and longitudinal clinical dates while preserving XML validity.">
+  <meta property="og:url" content="https://ediprism.github.io/cda/hipaa-safe-harbor-ccda-xml-deidentification.html">
+  <meta property="og:image" content="https://ediprism.github.io/assets/og-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deterministic HmacSHA256 HIPAA Safe Harbor C-CDA XML PHI Scrubber — EdiPrism">
+  <meta name="twitter:description" content="How CdaPrism scrubs HL7 C-CDA XML files offline using keyed HmacSHA256: pseudonymizing patient names, MRNs, 3-digit ZIPs, narrative text PHI, &gt;89 ages, and longitudinal clinical dates while preserving XML validity.">
+  <meta name="twitter:image" content="https://ediprism.github.io/assets/og-banner.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('ediprism-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Deterministic HmacSHA256 HIPAA Safe Harbor C-CDA XML PHI Scrubber — EdiPrism","description":"How CdaPrism scrubs HL7 C-CDA XML files offline using keyed HmacSHA256: pseudonymizing patient names, MRNs, 3-digit ZIPs, narrative text PHI, >89 ages, and longitudinal clinical dates while preserving XML validity.","url":"https://ediprism.github.io/cda/hipaa-safe-harbor-ccda-xml-deidentification.html","author":{"@type":"Organization","name":"EdiPrism","url":"https://ediprism.github.io/"},"publisher":{"@type":"Organization","name":"EdiPrism"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EdiPrism","item":"https://ediprism.github.io/"},{"@type":"ListItem","position":2,"name":"HL7 C-CDA Hub","item":"https://ediprism.github.io/cda/"},{"@type":"ListItem","position":3,"name":"Deterministic HmacSHA256 HIPAA Safe Harbor C-CDA XML PHI Scrubber — EdiPrism","item":"https://ediprism.github.io/cda/hipaa-safe-harbor-ccda-xml-deidentification.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will two follow-up CCDs for the same patient stay linked after scrubbing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Reusing the same local session passphrase produces the exact same pseudonymized patient name, MRN, and per-patient day shift across longitudinal visits so semantic Ctrl+D diffs and HIE deduplication tests keep working."}}]}]}
+  </script>
+</head>
+<body data-vertical="cda">
+  <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="26" height="26" alt="EdiPrism mark">
+        <span>EdiPrism</span>
+        <span class="brand-sub">OFFLINE IDE SUITE</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary Navigation">
+        <div class="nav-dropdown" id="suiteDropdown">
+          <button type="button" class="nav-link" id="suiteDropdownBtn" aria-expanded="false" aria-haspopup="true">
+            <span>Plugins</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-panel" role="menu">
+            <a class="nav-dropdown-item" href="/x12/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-x12);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EdiPrism X12 EDIFACT <span class="nav-dropdown-id">#35990</span></span>
+                <span class="nav-dropdown-desc">ASC X12 (837/835/850) &amp; UN/EDIFACT loops, diff &amp; HIPAA scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/cobol/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-cobol);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EbcdicPrism Copybook <span class="nav-dropdown-id">#36104</span></span>
+                <span class="nav-dropdown-desc">COBOL .cpy offsets, EBCDIC/COMP-3 overlays, S0C7 &amp; PCI PAN scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/can/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-can);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">CanPrism DBC ARXML <span class="nav-dropdown-id">#36115</span></span>
+                <span class="nav-dropdown-desc">CAN/CAN FD 64-bit Motorola/Intel matrix, J1939, ARXML &amp; C99 codegen</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/sbe/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-sbe);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">SbePrism SBE ITCH <span class="nav-dropdown-id">#36273</span></span>
+                <span class="nav-dropdown-desc">FIX SBE XML offsets, ITCH 5.0/OUCH, nanosecond PCAP &amp; C++20/Rust</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/xpt/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-xpt);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">XptPrism CDISC XPT <span class="nav-dropdown-id">#36702</span></span>
+                <span class="nav-dropdown-desc">SAS V5/V8 .xpt IBM floats, Dataset-JSON v1.1, Define-XML &amp; FDA TCG</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/cda/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-cda);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">CdaPrism HL7 C-CDA <span class="nav-dropdown-id">#37167</span></span>
+                <span class="nav-dropdown-desc">HL7 CDA R2 / C-CDA R2.1 charts, USCDI QA, FHIR R4 &amp; HIPAA scrubber</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/docs/">Docs Hub</a>
+        <a class="nav-link" href="/edifact/">UN/EDIFACT</a>
+        <a class="nav-link" href="/security-air-gap.html">Air-Gap Security</a>
+        <a class="nav-link" href="/support.html">Support</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="cmd-trigger" onclick="openCmdPalette()" aria-label="Search documentation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search&hellip;</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle color theme"></button>
+        <a class="btn btn-sm nav-cta" href="https://plugins.jetbrains.com/vendor/EdiPrism">Marketplace</a>
+        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">JetBrains Plugin Suite</div>
+        <a href="/x12/"><span class="nav-dropdown-dot" style="background:var(--v-x12);margin-top:0;"></span>EdiPrism &mdash; ASC X12 &amp; UN/EDIFACT (#35990)</a>
+        <a href="/cobol/"><span class="nav-dropdown-dot" style="background:var(--v-cobol);margin-top:0;"></span>EbcdicPrism &mdash; COBOL &amp; EBCDIC (#36104)</a>
+        <a href="/can/"><span class="nav-dropdown-dot" style="background:var(--v-can);margin-top:0;"></span>CanPrism &mdash; CAN DBC &amp; AUTOSAR (#36115)</a>
+        <a href="/sbe/"><span class="nav-dropdown-dot" style="background:var(--v-sbe);margin-top:0;"></span>SbePrism &mdash; FIX SBE, ITCH &amp; PCAP (#36273)</a>
+        <a href="/xpt/"><span class="nav-dropdown-dot" style="background:var(--v-xpt);margin-top:0;"></span>XptPrism &mdash; CDISC XPT, Dataset-JSON &amp; Define-XML (#36702)</a>
+        <a href="/cda/"><span class="nav-dropdown-dot" style="background:var(--v-cda);margin-top:0;"></span>CdaPrism &mdash; HL7 C-CDA R2.1, USCDI &amp; FHIR R4 (#37167)</a>
+      </div>
+      <div class="mobile-drawer-group" style="margin-bottom:0;">
+        <div class="mobile-drawer-label">Reference &amp; Trust</div>
+        <a href="/docs/">Documentation Hub (73 Guides)</a>
+        <a href="/edifact/">UN/EDIFACT Reference</a>
+        <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
+        <a href="/support.html">Support &amp; Enterprise Procurement</a>
+      </div>
+    </div>
+  </header>
+  <div class="doc-shell">
+    <main class="doc-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span>
+        <a href="/cda/">HL7 C-CDA Hub</a> <span>/</span>
+        <span>HIPAA Safe Harbor</span>
+      </nav>
+      <div class="pill-row">
+        <span class="pill">Offline Clean-Room Spec</span>
+        <span class="pill pill-accent">HIPAA Safe Harbor</span>
+      </div>
+      <h1>HIPAA Safe Harbor <code>C-CDA</code> Scrubbing with Deterministic Interval-Preserving Date Shifts</h1>
+      <p class="lead">Naive regex redaction breaks C-CDA XML parsers and leaves patient names exposed inside human-readable <code>&lt;text&gt;</code> narrative blocks. <strong>CdaPrism</strong> scrubs structured headers, author contacts, narrative strings, and clinical timestamps deterministically offline.</p>
+
+      <h2 id="scrub-scope">What CdaPrism Scrubs Offline (<code>Alt+Shift+R</code>)</h2>
+<ul>
+  <li><strong>Structured Header PHI (<code>&lt;recordTarget&gt;</code> &amp; <code>&lt;author&gt;</code>):</strong> Deterministically pseudonymizes patient/author names, MRNs/SSNs, street addresses, cities, and phone/email telecoms using your local <code>HmacSHA256</code> session passphrase.</li>
+  <li><strong>HIPAA Safe Harbor ZIP &amp; Age &gt;89 Rules:</strong> Retains only the first 3 digits of postal codes (<code>02115 &rarr; 02100</code>) and truncates <code>birthTime</code> to a 4-digit year (masking patients older than 89 to <code>1935</code>).</li>
+  <li><strong>Narrative <code>&lt;text&gt;</code> Block Scrubbing:</strong> Replaces leaked patient names and MRNs inside every clinical section's HTML narrative so zero PHI survives in free text.</li>
+  <li><strong>Interval-Preserving Longitudinal Date Shifts:</strong> Applies a consistent per-patient day shift derived from <code>HmacSHA256(passphrase, MRN)</code> across all <code>effectiveTime</code> / <code>low</code> / <code>high</code> attributes so multi-visit admission and follow-up intervals remain clinically intact for automated regression tests.</li>
+</ul>
+      <div class="ide-frame" style="margin-top:32px;"><div class="ide-titlebar"><span class="ide-crumb"><strong>CdaPrism</strong> <span>&middot; JetBrains IDE Workspace</span></span><span class="ide-crumb-badge">0 Bytes Network Egress</span></div><img src="/assets/cda/06-hipaa-safe-harbor-scrubber.png" alt="Deterministic HmacSHA256 HIPAA Safe Harbor C-CDA XML PHI Scrubber — EdiPrism inside JetBrains IDE with CdaPrism" style="display:block;width:100%;height:auto;" loading="lazy"></div>
+      <h2 id="faq">Frequently Asked Engineering Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Will two follow-up CCDs for the same patient stay linked after scrubbing?</summary><p>Yes. Reusing the same local session passphrase produces the exact same pseudonymized patient name, MRN, and per-patient day shift across longitudinal visits so semantic Ctrl+D diffs and HIE deduplication tests keep working.</p></details>
+      </div>
+
+
+      <div class="cta-box">
+        <h3>Inspect, Validate, Diff, Convert to FHIR R4 &amp; HIPAA-Scrub C-CDA Offline</h3>
+        <p>
+          Never paste live patient <code>C-CDA</code> <code>CCD</code> or <code>Discharge Summary</code> XML charts into web viewers or cloud converters. <strong>CdaPrism HL7 C-CDA Viewer</strong> runs 100% air-gapped inside <strong>IntelliJ IDEA, Rider, PyCharm, DataGrip, GoLand, CLion, RustRover, and WebStorm</strong> with a forever-free core tier and a 14-day <code>[Pro]</code> trial.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer">Install CdaPrism (#37167) &rarr;</a>
+          <a class="btn btn-outline" href="https://github.com/EdiPrism/cdaprism">GitHub Docs &amp; Issues</a>
+        </div>
+      </div>
+    </main>
+
+    <aside class="doc-sidebar" aria-label="Article Navigation">
+      <div class="side-box">
+        <h4>On This Page</h4>
+        <ul class="side-list">
+          <li><a href="#scrub-scope">What CdaPrism Scrubs Offline (Alt+Shift+R)</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+
+        </ul>
+      </div>
+      <div class="side-box">
+        <h4>Related Reference Guides</h4>
+        <ul class="side-list">
+          <li><a href="/cda/">CdaPrism Product Hub</a></li>
+          <li><a href="/hipaa-scrub-837-835-test-fixtures.html">X12 837/835 HIPAA Scrubber</a></li>
+          <li><a href="/privacy.html">Air-Gap Privacy Policy</a></li>
+
+        </ul>
+      </div>
+      <div class="side-box side-cta">
+        <h4>CdaPrism &middot; Air-Gapped C-CDA</h4>
+        <p>
+          Inspect <code>LOINC</code>/<code>SNOMED</code>/<code>RxNorm</code> entries, catch dangling <code>#id</code> &amp; <code>HL7 TS</code> errors, convert to <code>FHIR R4</code>, and HIPAA-scrub PHI locally.
+        </p>
+        <a class="btn btn-sm" style="width:100%;" href="https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer">Install #37167 &rarr;</a>
+      </div>
+    </aside>
+  </div>
+  <div id="cmdModal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Search EdiPrism Documentation">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span class="cmd-prefix">&gt;</span>
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 73 guides (e.g. 837P, COMP-3, S0C7, Motorola @0, ITCH, XPT, C-CDA, FHIR R4)..." autocomplete="off">
+        <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate &middot; <kbd>Enter</kbd> open</span>
+        <span>100% Client-Side Index</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" width="22" height="22" alt="EdiPrism">
+          <span>EdiPrism</span>
+        </a>
+        <p class="footer-blurb">
+          Deterministic, 100% air-gapped protocol and binary data inspectors, semantic diffs, and test-fixture scrubbers for JetBrains IDEs. Zero servers, zero telemetry.
+        </p>
+        <a class="btn btn-sm" href="https://plugins.jetbrains.com/vendor/EdiPrism">JetBrains Marketplace &rarr;</a>
+      </div>
+      <div class="footer-col">
+        <h4>Plugin Suite</h4>
+        <ul>
+          <li><a href="/x12/">EdiPrism (X12 &amp; EDIFACT)</a></li>
+          <li><a href="/cobol/">EbcdicPrism (COBOL &amp; EBCDIC)</a></li>
+          <li><a href="/can/">CanPrism (CAN &amp; AUTOSAR)</a></li>
+          <li><a href="/sbe/">SbePrism (FIX SBE &amp; ITCH)</a></li>
+          <li><a href="/xpt/">XptPrism (CDISC XPT &amp; Define-XML)</a></li>
+          <li><a href="/cda/">CdaPrism (HL7 C-CDA &amp; FHIR R4)</a></li>
+          <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Healthcare &amp; Supply X12</h4>
+        <ul>
+          <li><a href="/x12/837p-professional-claim-loop-structure.html">837P Professional Claim</a></li>
+          <li><a href="/x12/835-electronic-remittance-advice-loops.html">835 ERA Remittance</a></li>
+          <li><a href="/x12/270-271-eligibility-benefit-inquiry-response.html">270 / 271 Eligibility</a></li>
+          <li><a href="/x12/850-purchase-order-po1-ctt-structure.html">850 Purchase Order</a></li>
+          <li><a href="/x12/856-advance-ship-notice-hl-shipment-pack-item.html">856 Advance Ship Notice</a></li>
+          <li><a href="/edifact/orders-purchase-order-bgm-lin-uns.html">EDIFACT ORDERS &amp; INVOIC</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Lookups &amp; Tools</h4>
+        <ul>
+          <li><a href="/x12-999-ik3-ik4-error-codes.html">999 IK3 / IK4 Error Lookup</a></li>
+          <li><a href="/guides/carc-rarc-835-cas-group-codes-lookup.html">835 CAS &amp; CARC Lookup</a></li>
+          <li><a href="/guides/npi-luhn-80840-check-digit-validation.html">NPI 80840 Luhn Calculator</a></li>
+          <li><a href="/cobol/comp-3-packed-decimal-byte-length.html">COMP-3 Byte Calculator</a></li>
+          <li><a href="/can/motorola-big-endian-vs-intel-little-endian-can-bit-numbering.html">CAN Motorola @0 vs Intel @1</a></li>
+          <li><a href="/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html">FIX SBE Wire Alignment</a></li>
+          <li><a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">SAS XPT IBM 360 Float</a></li>
+          <li><a href="/cda/ccda-to-fhir-r4-bundle-mapping-offline.html">C-CDA &rarr; FHIR R4 Mapping</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Security &amp; Legal</h4>
+        <ul>
+          <li><a href="/security-air-gap.html">Air-Gap Architecture</a></li>
+          <li><a href="/hipaa-scrub-837-835-test-fixtures.html">HIPAA Safe Harbor Scrubbing</a></li>
+          <li><a href="/ide/intellij-idea-java-kotlin-edi-staedi-workflow.html">JetBrains IDE Workflows</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/eula.html">EULA</a></li>
+          <li><a href="/support.html">Support &amp; Issue Trackers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div class="footer-legal-links">
+        <a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">EdiPrism #35990</a>
+        <a href="https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer">EbcdicPrism #36104</a>
+        <a href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">CanPrism #36115</a>
+        <a href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">SbePrism #36273</a>
+        <a href="https://plugins.jetbrains.com/plugin/36702-xptprism-cdisc-xpt-viewer">XptPrism #36702</a>
+        <a href="https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer">CdaPrism #37167</a>
+        <a href="https://github.com/EdiPrism">GitHub Org</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+      <p style="margin:0;">
+        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. HL7, CDA, C-CDA, and FHIR are registered trademarks of Health Level Seven International. LOINC is a registered trademark of Regenstrief Institute, Inc. SNOMED CT is a registered trademark of SNOMED International. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, XptPrism, and CdaPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, HL7 International, or JetBrains s.r.o.
+      </p>
+    </div>
+  </footer>
+  <script src="/assets/search-index.js"></script>
+  <script src="/assets/site.js?v=2"></script>
+</body>
+</html>
