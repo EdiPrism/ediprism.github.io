@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdxPrism ODX UDS Viewer — 100% Offline ASAM ODX 2.2.0, PDX &amp; ISO 14229 UDS Plugin for JetBrains IDEs</title>
+  <meta name="description" content="100% air-gapped ASAM ODX 2.2.0 / ISO 22901-1 (.odx, .odx-d, .pdx) and ISO 14229 UDS ECU diagnostics workbench inside CLion, PyCharm, IntelliJ IDEA, Rider, RustRover &amp; GoLand — with offline UDS hex/NRC/DTC decoding, dangling ID-REF &amp; bit-overlap validation, semantic Ctrl+D diff, C99/Python codegen, and OEM NDA scrubbing.">
+  <link rel="canonical" href="https://ediprism.github.io/odx/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EdiPrism">
+  <meta property="og:title" content="OdxPrism ODX UDS Viewer — 100% Offline ASAM ODX 2.2.0, PDX &amp; ISO 14229 UDS Plugin for JetBrains IDEs">
+  <meta property="og:description" content="100% air-gapped ASAM ODX 2.2.0 / ISO 22901-1 (.odx, .odx-d, .pdx) and ISO 14229 UDS ECU diagnostics workbench inside CLion, PyCharm, IntelliJ IDEA, Rider, RustRover &amp; GoLand — with offline UDS hex/NRC/DTC decoding, dangling ID-REF &amp; bit-overlap validation, semantic Ctrl+D diff, C99/Python codegen, and OEM NDA scrubbing.">
+  <meta property="og:url" content="https://ediprism.github.io/odx/">
+  <meta property="og:image" content="https://ediprism.github.io/assets/og-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OdxPrism ODX UDS Viewer — 100% Offline ASAM ODX 2.2.0, PDX &amp; ISO 14229 UDS Plugin for JetBrains IDEs">
+  <meta name="twitter:description" content="100% air-gapped ASAM ODX 2.2.0 / ISO 22901-1 (.odx, .odx-d, .pdx) and ISO 14229 UDS ECU diagnostics workbench inside CLion, PyCharm, IntelliJ IDEA, Rider, RustRover &amp; GoLand — with offline UDS hex/NRC/DTC decoding, dangling ID-REF &amp; bit-overlap validation, semantic Ctrl+D diff, C99/Python codegen, and OEM NDA scrubbing.">
+  <meta name="twitter:image" content="https://ediprism.github.io/assets/og-banner.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('ediprism-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"OdxPrism ODX UDS Viewer — 100% Offline ASAM ODX 2.2.0, PDX & ISO 14229 UDS Plugin for JetBrains IDEs","description":"100% air-gapped ASAM ODX 2.2.0 / ISO 22901-1 (.odx, .odx-d, .pdx) and ISO 14229 UDS ECU diagnostics workbench inside CLion, PyCharm, IntelliJ IDEA, Rider, RustRover & GoLand — with offline UDS hex/NRC/DTC decoding, dangling ID-REF & bit-overlap validation, semantic Ctrl+D diff, C99/Python codegen, and OEM NDA scrubbing.","url":"https://ediprism.github.io/odx/","author":{"@type":"Organization","name":"EdiPrism","url":"https://ediprism.github.io/"},"publisher":{"@type":"Organization","name":"EdiPrism"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EdiPrism","item":"https://ediprism.github.io/"},{"@type":"ListItem","position":2,"name":"Docs Hub","item":"https://ediprism.github.io/docs/"},{"@type":"ListItem","position":3,"name":"OdxPrism ODX UDS Viewer — 100% Offline ASAM ODX 2.2.0, PDX & ISO 14229 UDS Plugin for JetBrains IDEs","item":"https://ediprism.github.io/odx/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does OdxPrism open compressed .pdx ZIP containers without extracting them to disk?","acceptedAnswer":{"@type":"Answer","text":"Yes. OdxPrism reads ASAM .pdx ZIP containers in-memory via pure JDK ZipInputStream, indexing all embedded .odx-d, .odx-c, .odx-f, and .odx-v layers with zero external native binaries."}},{"@type":"Question","name":"Does OdxPrism pair cleanly with CanPrism for automotive ECU teams?","acceptedAnswer":{"@type":"Answer","text":"Yes. CanPrism (#36115) handles CAN/CAN FD .dbc, AUTOSAR .arxml, and SAE J1939 frame bit matrices, while OdxPrism (#37168) handles ASAM ODX/PDX diagnostic databases and ISO 14229 UDS payloads — both 100% air-gapped."}}]}]}
+  </script>
+</head>
+<body data-vertical="odx">
+  <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="26" height="26" alt="EdiPrism mark">
+        <span>EdiPrism</span>
+        <span class="brand-sub">OFFLINE IDE SUITE</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary Navigation">
+        <div class="nav-dropdown" id="suiteDropdown">
+          <button type="button" class="nav-link" id="suiteDropdownBtn" aria-expanded="false" aria-haspopup="true">
+            <span>Plugins</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-panel" role="menu">
+            <a class="nav-dropdown-item" href="/x12/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-x12);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EdiPrism X12 EDIFACT <span class="nav-dropdown-id">#35990</span></span>
+                <span class="nav-dropdown-desc">ASC X12 (837/835/850) &amp; UN/EDIFACT loops, diff &amp; HIPAA scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/cobol/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-cobol);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">EbcdicPrism Copybook <span class="nav-dropdown-id">#36104</span></span>
+                <span class="nav-dropdown-desc">COBOL .cpy offsets, EBCDIC/COMP-3 overlays, S0C7 &amp; PCI PAN scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/can/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-can);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">CanPrism DBC ARXML <span class="nav-dropdown-id">#36115</span></span>
+                <span class="nav-dropdown-desc">CAN/CAN FD 64-bit Motorola/Intel matrix, J1939, ARXML &amp; C99 codegen</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/sbe/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-sbe);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">SbePrism SBE ITCH <span class="nav-dropdown-id">#36273</span></span>
+                <span class="nav-dropdown-desc">FIX SBE XML offsets, ITCH 5.0/OUCH, nanosecond PCAP &amp; C++20/Rust</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/xpt/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-xpt);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">XptPrism CDISC XPT <span class="nav-dropdown-id">#36702</span></span>
+                <span class="nav-dropdown-desc">SAS V5/V8 .xpt IBM floats, Dataset-JSON v1.1, Define-XML &amp; FDA TCG</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/cda/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-cda);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">CdaPrism HL7 C-CDA <span class="nav-dropdown-id">#37167</span></span>
+                <span class="nav-dropdown-desc">HL7 CDA R2 / C-CDA R2.1 charts, USCDI QA, FHIR R4 &amp; HIPAA scrubber</span>
+              </span>
+            </a>
+            <a class="nav-dropdown-item" href="/odx/" role="menuitem">
+              <span class="nav-dropdown-dot" style="background:var(--v-odx);"></span>
+              <span class="nav-dropdown-meta">
+                <span class="nav-dropdown-title">OdxPrism ODX UDS <span class="nav-dropdown-id">#37168</span></span>
+                <span class="nav-dropdown-desc">ASAM ODX 2.2.0 / .pdx, ISO 14229 UDS hex/NRC/DTC, C99 &amp; NDA scrubber</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="/docs/">Docs Hub</a>
+        <a class="nav-link" href="/edifact/">UN/EDIFACT</a>
+        <a class="nav-link" href="/security-air-gap.html">Air-Gap Security</a>
+        <a class="nav-link" href="/support.html">Support</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="cmd-trigger" onclick="openCmdPalette()" aria-label="Search documentation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search&hellip;</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="Toggle color theme"></button>
+        <a class="btn btn-sm nav-cta" href="https://plugins.jetbrains.com/vendor/EdiPrism">Marketplace</a>
+        <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">JetBrains Plugin Suite</div>
+        <a href="/x12/"><span class="nav-dropdown-dot" style="background:var(--v-x12);margin-top:0;"></span>EdiPrism &mdash; ASC X12 &amp; UN/EDIFACT (#35990)</a>
+        <a href="/cobol/"><span class="nav-dropdown-dot" style="background:var(--v-cobol);margin-top:0;"></span>EbcdicPrism &mdash; COBOL &amp; EBCDIC (#36104)</a>
+        <a href="/can/"><span class="nav-dropdown-dot" style="background:var(--v-can);margin-top:0;"></span>CanPrism &mdash; CAN DBC &amp; AUTOSAR (#36115)</a>
+        <a href="/sbe/"><span class="nav-dropdown-dot" style="background:var(--v-sbe);margin-top:0;"></span>SbePrism &mdash; FIX SBE, ITCH &amp; PCAP (#36273)</a>
+        <a href="/xpt/"><span class="nav-dropdown-dot" style="background:var(--v-xpt);margin-top:0;"></span>XptPrism &mdash; CDISC XPT, Dataset-JSON &amp; Define-XML (#36702)</a>
+        <a href="/cda/"><span class="nav-dropdown-dot" style="background:var(--v-cda);margin-top:0;"></span>CdaPrism &mdash; HL7 C-CDA R2.1, USCDI &amp; FHIR R4 (#37167)</a>
+        <a href="/odx/"><span class="nav-dropdown-dot" style="background:var(--v-odx);margin-top:0;"></span>OdxPrism &mdash; ASAM ODX, PDX &amp; ISO 14229 UDS (#37168)</a>
+      </div>
+      <div class="mobile-drawer-group" style="margin-bottom:0;">
+        <div class="mobile-drawer-label">Reference &amp; Trust</div>
+        <a href="/docs/">Documentation Hub (77 Guides)</a>
+        <a href="/edifact/">UN/EDIFACT Reference</a>
+        <a href="/security-air-gap.html">Air-Gap Security Architecture</a>
+        <a href="/support.html">Support &amp; Enterprise Procurement</a>
+      </div>
+    </div>
+  </header>
+  <div class="doc-shell">
+    <main class="doc-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span>
+        <a href="/docs/">Docs Hub</a> <span>/</span>
+        <span>OdxPrism Product Hub</span>
+      </nav>
+      <div class="pill-row">
+        <span class="pill">Offline Clean-Room Spec</span>
+        <span class="pill pill-accent">OdxPrism Product Hub</span>
+      </div>
+      <h1>Inspect, Validate, Decode, Diff &amp; Scrub <code>ASAM ODX</code>, <code>PDX</code> &amp; <code>ISO 14229 UDS</code> Offline</h1>
+      <p class="lead"><strong>OdxPrism ODX UDS Viewer</strong> brings deterministic, 100% offline ECU diagnostic inspection to <strong>CLion, PyCharm, IntelliJ IDEA, Rider, RustRover, DataGrip, GoLand, and WebStorm</strong> &mdash; engineered for automotive OEM, Tier-1 BMS/ADAS/ECU firmware, and HIL test teams prohibited by supplier NDAs from pasting proprietary <code>.odx</code> / <code>.pdx</code> files into web decoders or cloud LLMs.</p>
+
+      <h2 id="install">Install Inside Any JetBrains IDE (<code>2025.1+</code>)</h2>
+<div class="callout callout-sec">
+  <strong>Zero Restart Dynamic Plugin &bull; 100% Air-Gapped JVM Execution &bull; Zero OEM NDA Egress</strong>
+  Install directly from <a href="https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer">JetBrains Marketplace (<code>#37168</code>)</a> or open <strong>Settings / Preferences</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> / <kbd>Cmd</kbd>+<kbd>,</kbd>) &rarr; <strong>Plugins</strong> &rarr; <strong>Marketplace</strong> &rarr; search <strong><code>OdxPrism ODX UDS Viewer</code></strong> &rarr; click <strong>Install</strong>.
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 24px;">
+  <a class="btn btn-sm" href="https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer">Install OdxPrism (#37168) on Marketplace &rarr;</a>
+  <a class="btn btn-sm btn-outline" href="https://github.com/EdiPrism/odxprism">GitHub Documentation &amp; Quickstart</a>
+  <a class="btn btn-sm btn-outline" href="https://github.com/EdiPrism/odxprism/issues">Issue Tracker &amp; Feature Requests</a>
+  <a class="btn btn-sm btn-outline" href="/privacy.html">Air-Gapped NDA Privacy Attestation</a>
+  <a class="btn btn-sm btn-outline" href="/eula.html">End-User License Agreement</a>
+</div>
+      <h2 id="free-vs-pro">Free Tier vs. <code>[Pro]</code> Automotive ODX / PDX &amp; UDS Workbench</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Automotive Diagnostics Capability</th><th>Free Tier</th><th><code>[Pro]</code> (14-Day Trial)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Native <code>.odx</code> / <code>.odx-d</code> / <code>.odx-*</code> &amp; Compressed <code>.pdx</code> ZIP Explorer</strong> (Multi-layer <code>BASE-VARIANT</code>, <code>ECU-VARIANT</code>, <code>PROTOCOL</code> &amp; <code>FUNCTIONAL-GROUP</code> parsing with click-to-line XML sync)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+      <tr><td><strong><code>DIAG-SERVICE</code>, <code>DOP</code>, <code>COMPU-METHOD</code> &amp; 3-Byte <code>DTC</code> Catalog</strong> (Request/Positive-Response byte.bit offsets, <code>LINEAR</code> &amp; <code>TEXTTABLE</code> scaling, and <code>P</code>/<code>C</code>/<code>B</code>/<code>U</code> DTC decoding)</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+      <tr><td><strong>Fast XML Syntax Highlighting &amp; Zero Startup Nag Modals</strong></td><td class="yes">Included</td><td class="yes">Included</td></tr>
+      <tr><td><strong>Offline <code>ISO 14229 UDS</code> Hex Request, Positive Response, <code>0x7F NRC</code> &amp; <code>0x59</code> DTC Status Decoder</strong> matched directly against active ODX <code>COMPU-METHOD</code> formulas</td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+      <tr><td><strong>Offline ODX Structural Validator</strong> pinpointing dangling <code>REQUEST-REF</code>/<code>DOP-REF</code> links (<code>ODX-REF-001</code>), duplicate XML <code>ID</code>s &amp; parameter byte/bit overlaps (<code>ODX-LAY-001</code>)</td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+      <tr><td><strong>Semantic ODX / PDX Revision Diff (<code>Alt+Shift+B</code> &amp; Native <code>Ctrl+D</code>)</strong> masking XML GUIDs &amp; <code>DOC-REVISION</code> timestamps so real DID, offset &amp; scale changes stand out</td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+      <tr><td><strong>1-Click Offline <code>C99 (.h)</code> &amp; <code>Python (.py)</code> UDS Codegen, CSV Export &amp; Deterministic <code>HmacSHA256</code> OEM NDA Scrubber (<code>Alt+Shift+R</code>)</strong></td><td>&mdash;</td><td class="yes"><strong>Included</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+      <h2 id="odx-guides">ASAM ODX 2.2.0, ISO 14229 UDS &amp; OEM NDA Engineering Guides</h2>
+<div class="grid">
+  <a class="card card-link" href="/odx/iso-14229-uds-hex-nrc-0x7f-and-dtc-0x59-decoding.html"><span class="card-tag">ISO 14229 UDS</span><h3>ISO 14229 UDS Positive Responses, 0x7F NRC &amp; 0x59 DTC Status Mask Reference &rarr;</h3><p>Decode 0x22/0x62 DID payloads with ODX COMPU-METHOD math, 0x7F negative response codes, and 3-byte ISO P/C/B/U DTC status masks offline.</p></a>
+  <a class="card card-link" href="/odx/asam-odx-220-idref-validation-and-bit-overlap-checks.html"><span class="card-tag">ASAM ODX QA</span><h3>Catching Dangling ODX ID-REFs &amp; Parameter Bit-Overlaps Before ECU Release &rarr;</h3><p>How ODX-REF-001 and ODX-LAY-001 validation prevent broken HIL tester builds and corrupted DID signal extraction in .odx-d and .pdx archives.</p></a>
+  <a class="card card-link" href="/odx/oem-nda-odx-scrubber-and-c99-python-uds-codegen.html"><span class="card-tag">Codegen &amp; NDA</span><h3>Clean-Room C99 / Python UDS Codegen &amp; Deterministic OEM NDA Scrubbing &rarr;</h3><p>Generate zero-dependency C99/Python UDS decoders from ODX/PDX and anonymize ECU/DID/DTC names with HmacSHA256 while preserving ID-REF integrity.</p></a>
+</div>
+      <div class="ide-frame" style="margin-top:32px;"><div class="ide-titlebar"><span class="ide-crumb"><strong>OdxPrism</strong> <span>&middot; JetBrains IDE Workspace</span></span><span class="ide-crumb-badge">0 Bytes Network Egress</span></div><img src="/assets/odx/odxprism-showcase.gif" alt="OdxPrism ODX UDS Viewer — 100% Offline ASAM ODX 2.2.0, PDX &amp; ISO 14229 UDS Plugin for JetBrains IDEs inside JetBrains IDE with OdxPrism" style="display:block;width:100%;height:auto;" loading="lazy"></div>
+      <h2 id="faq">Frequently Asked Engineering Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Does OdxPrism open compressed .pdx ZIP containers without extracting them to disk?</summary><p>Yes. OdxPrism reads ASAM .pdx ZIP containers in-memory via pure JDK ZipInputStream, indexing all embedded .odx-d, .odx-c, .odx-f, and .odx-v layers with zero external native binaries.</p></details>
+        <details class="faq-item"><summary>Does OdxPrism pair cleanly with CanPrism for automotive ECU teams?</summary><p>Yes. CanPrism (#36115) handles CAN/CAN FD .dbc, AUTOSAR .arxml, and SAE J1939 frame bit matrices, while OdxPrism (#37168) handles ASAM ODX/PDX diagnostic databases and ISO 14229 UDS payloads — both 100% air-gapped.</p></details>
+      </div>
+
+
+      <div class="cta-box">
+        <h3>Inspect, Validate, Decode UDS Hex, Generate C99/Python &amp; NDA-Scrub ODX Offline</h3>
+        <p>
+          Never upload supplier-NDA <code>ASAM .odx</code> / <code>.pdx</code> ECU databases or diagnostic traces into browser decoders. <strong>OdxPrism ODX UDS Viewer</strong> runs 100% air-gapped inside <strong>CLion, PyCharm, IntelliJ IDEA, Rider, RustRover, DataGrip, GoLand, and WebStorm</strong> with a forever-free core tier and a 14-day <code>[Pro]</code> trial.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn" href="https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer">Install OdxPrism (#37168) &rarr;</a>
+          <a class="btn btn-outline" href="https://github.com/EdiPrism/odxprism">GitHub Docs &amp; Issues</a>
+        </div>
+      </div>
+    </main>
+
+    <aside class="doc-sidebar" aria-label="Article Navigation">
+      <div class="side-box">
+        <h4>On This Page</h4>
+        <ul class="side-list">
+          <li><a href="#install">Install Inside Any JetBrains IDE (2025.1+)</a></li>
+          <li><a href="#free-vs-pro">Free Tier vs. [Pro] Automotive ODX / PDX &amp; UDS Workbench</a></li>
+          <li><a href="#odx-guides">ASAM ODX 2.2.0, ISO 14229 UDS &amp; OEM NDA Engineering Guides</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+
+        </ul>
+      </div>
+      <div class="side-box">
+        <h4>Related Reference Guides</h4>
+        <ul class="side-list">
+          <li><a href="/odx/iso-14229-uds-hex-nrc-0x7f-and-dtc-0x59-decoding.html">ISO 14229 UDS Hex, 0x7F NRC & 0x59 DTC Guide</a></li>
+          <li><a href="/can/">CanPrism CAN DBC & AUTOSAR Hub</a></li>
+          <li><a href="/security-air-gap.html">Air-Gap Security Architecture</a></li>
+
+        </ul>
+      </div>
+      <div class="side-box side-cta">
+        <h4>OdxPrism &middot; Air-Gapped ODX</h4>
+        <p>
+          Explore <code>.odx</code>/<code>.pdx</code> services &amp; DTCs, decode <code>ISO 14229 UDS</code> hex / <code>0x7F NRC</code>, validate <code>ID-REF</code>s, generate <code>C99</code>/<code>Python</code>, and NDA-scrub locally.
+        </p>
+        <a class="btn btn-sm" style="width:100%;" href="https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer">Install #37168 &rarr;</a>
+      </div>
+    </aside>
+  </div>
+  <div id="cmdModal" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Search EdiPrism Documentation">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span class="cmd-prefix">&gt;</span>
+        <input id="cmdInput" class="cmd-input" type="search" placeholder="Search 77 guides (e.g. 837P, COMP-3, Motorola @0, ITCH, XPT, C-CDA, ODX, UDS)..." autocomplete="off">
+        <kbd onclick="closeCmdPalette()" style="cursor:pointer;">ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate &middot; <kbd>Enter</kbd> open</span>
+        <span>100% Client-Side Index</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" width="22" height="22" alt="EdiPrism">
+          <span>EdiPrism</span>
+        </a>
+        <p class="footer-blurb">
+          Deterministic, 100% air-gapped protocol and binary data inspectors, semantic diffs, and test-fixture scrubbers for JetBrains IDEs. Zero servers, zero telemetry.
+        </p>
+        <a class="btn btn-sm" href="https://plugins.jetbrains.com/vendor/EdiPrism">JetBrains Marketplace &rarr;</a>
+      </div>
+      <div class="footer-col">
+        <h4>Plugin Suite</h4>
+        <ul>
+          <li><a href="/x12/">EdiPrism (X12 &amp; EDIFACT)</a></li>
+          <li><a href="/cobol/">EbcdicPrism (COBOL &amp; EBCDIC)</a></li>
+          <li><a href="/can/">CanPrism (CAN &amp; AUTOSAR)</a></li>
+          <li><a href="/sbe/">SbePrism (FIX SBE &amp; ITCH)</a></li>
+          <li><a href="/xpt/">XptPrism (CDISC XPT &amp; Define-XML)</a></li>
+          <li><a href="/cda/">CdaPrism (HL7 C-CDA &amp; FHIR R4)</a></li>
+          <li><a href="/odx/">OdxPrism (ASAM ODX &amp; UDS)</a></li>
+          <li><a href="/changelog-and-roadmap.html">Releases &amp; Shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Healthcare &amp; Supply X12</h4>
+        <ul>
+          <li><a href="/x12/837p-professional-claim-loop-structure.html">837P Professional Claim</a></li>
+          <li><a href="/x12/835-electronic-remittance-advice-loops.html">835 ERA Remittance</a></li>
+          <li><a href="/x12/270-271-eligibility-benefit-inquiry-response.html">270 / 271 Eligibility</a></li>
+          <li><a href="/x12/850-purchase-order-po1-ctt-structure.html">850 Purchase Order</a></li>
+          <li><a href="/x12/856-advance-ship-notice-hl-shipment-pack-item.html">856 Advance Ship Notice</a></li>
+          <li><a href="/edifact/orders-purchase-order-bgm-lin-uns.html">EDIFACT ORDERS &amp; INVOIC</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Lookups &amp; Tools</h4>
+        <ul>
+          <li><a href="/x12-999-ik3-ik4-error-codes.html">999 IK3 / IK4 Error Lookup</a></li>
+          <li><a href="/guides/carc-rarc-835-cas-group-codes-lookup.html">835 CAS &amp; CARC Lookup</a></li>
+          <li><a href="/guides/npi-luhn-80840-check-digit-validation.html">NPI 80840 Luhn Calculator</a></li>
+          <li><a href="/cobol/comp-3-packed-decimal-byte-length.html">COMP-3 Byte Calculator</a></li>
+          <li><a href="/can/motorola-big-endian-vs-intel-little-endian-can-bit-numbering.html">CAN Motorola @0 vs Intel @1</a></li>
+          <li><a href="/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html">FIX SBE Wire Alignment</a></li>
+          <li><a href="/xpt/sas-v5-xpt-ibm-360-hex-float-and-special-missing.html">SAS XPT IBM 360 Float</a></li>
+          <li><a href="/cda/ccda-to-fhir-r4-bundle-mapping-offline.html">C-CDA &rarr; FHIR R4 Mapping</a></li>
+          <li><a href="/odx/iso-14229-uds-hex-nrc-0x7f-and-dtc-0x59-decoding.html">ISO 14229 UDS &amp; 0x7F NRC</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Security &amp; Legal</h4>
+        <ul>
+          <li><a href="/security-air-gap.html">Air-Gap Architecture</a></li>
+          <li><a href="/hipaa-scrub-837-835-test-fixtures.html">HIPAA Safe Harbor Scrubbing</a></li>
+          <li><a href="/ide/intellij-idea-java-kotlin-edi-staedi-workflow.html">JetBrains IDE Workflows</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/eula.html">EULA</a></li>
+          <li><a href="/support.html">Support &amp; Issue Trackers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div class="footer-legal-links">
+        <a href="https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact">EdiPrism #35990</a>
+        <a href="https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer">EbcdicPrism #36104</a>
+        <a href="https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer">CanPrism #36115</a>
+        <a href="https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer">SbePrism #36273</a>
+        <a href="https://plugins.jetbrains.com/plugin/36702-xptprism-cdisc-xpt-viewer">XptPrism #36702</a>
+        <a href="https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer">CdaPrism #37167</a>
+        <a href="https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer">OdxPrism #37168</a>
+        <a href="https://github.com/EdiPrism">GitHub Org</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+      <p style="margin:0;">
+        X12 is a registered trademark of X12 Incorporated. AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. ASAM and ODX are standards of ASAM e.V. (ISO 22901-1); UDS is standardized under ISO 14229. COBOL is an industry standard specification (INCITS/ISO/IEC 1989). FIX and Simple Binary Encoding (SBE) are trademarks or specifications of FIX Protocol Limited. Nasdaq, TotalView-ITCH, and OUCH are trademarks of Nasdaq, Inc. CME is a trademark of Chicago Mercantile Exchange Inc. CDISC, SDTM, ADaM, Define-XML, and Dataset-JSON are trademarks of Clinical Data Interchange Standards Consortium, Inc. SAS and XPORT are trademarks of SAS Institute Inc. HL7, CDA, C-CDA, and FHIR are registered trademarks of Health Level Seven International. LOINC is a registered trademark of Regenstrief Institute, Inc. SNOMED CT is a registered trademark of SNOMED International. IntelliJ IDEA, CLion, RustRover, PyCharm, DataGrip, Rider, GoLand, and WebStorm are trademarks of JetBrains s.r.o. EdiPrism, EbcdicPrism, CanPrism, SbePrism, XptPrism, CdaPrism, and OdxPrism are independent clean-room developer tools and are not affiliated with, endorsed by, or sponsored by X12 Incorporated, UNECE, IBM Corporation, Vector Informatik GmbH, SAE International, AUTOSAR, ASAM e.V., ISO, FIX Protocol Limited, Nasdaq, Inc., CME Group Inc., CDISC, SAS Institute Inc., FDA, HL7 International, or JetBrains s.r.o.
+      </p>
+    </div>
+  </footer>
+  <script src="/assets/search-index.js"></script>
+  <script src="/assets/site.js?v=2"></script>
+</body>
+</html>

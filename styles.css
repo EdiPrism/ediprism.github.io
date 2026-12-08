@@ -38,6 +38,7 @@
   --v-sbe: #60a5fa;
   --v-xpt: #34d399;
   --v-cda: #22d3ee;
+  --v-odx: #fb923c;
 
   /* Semantic statuses */
   --ok: #34d399;
@@ -91,6 +92,12 @@ body[data-vertical="cda"] {
   --accent-soft: rgba(34, 211, 238, 0.11);
   --accent-border: rgba(34, 211, 238, 0.30);
 }
+body[data-vertical="odx"] {
+  --accent: #fb923c;
+  --accent-hover: #fdba74;
+  --accent-soft: rgba(251, 146, 60, 0.11);
+  --accent-border: rgba(251, 146, 60, 0.30);
+}
 
 [data-theme="light"] {
   --bg: #f6f5f0;
@@ -123,6 +130,7 @@ body[data-vertical="cda"] {
   --v-sbe: #1d4ed8;
   --v-xpt: #047857;
   --v-cda: #0891b2;
+  --v-odx: #c2410c;
 
   --ok: #047857;
   --ok-soft: rgba(4, 120, 87, 0.08);
@@ -173,6 +181,12 @@ body[data-vertical="cda"] {
   --accent-hover: #0e7490;
   --accent-soft: rgba(8, 145, 178, 0.085);
   --accent-border: rgba(8, 145, 178, 0.26);
+}
+[data-theme="light"] body[data-vertical="odx"] {
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --accent-soft: rgba(194, 65, 12, 0.085);
+  --accent-border: rgba(194, 65, 12, 0.26);
 }
 
 /* Base Reset & Architectural Drafting Surface */
@@ -861,6 +875,7 @@ h1 {
 .tw-hi-blue { background: rgba(96, 165, 250, 0.14); }
 .tw-hi-emerald { background: rgba(52, 211, 153, 0.14); }
 .tw-hi-cyan { background: rgba(34, 211, 238, 0.14); }
+.tw-hi-orange { background: rgba(251, 146, 60, 0.14); }
 
 .telemetry-readout {
   padding: 14px 18px;

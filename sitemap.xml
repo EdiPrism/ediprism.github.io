@@ -43,6 +43,10 @@
   <url><loc>https://ediprism.github.io/ide/pycharm-python-x12-edifact-pytest-fixtures.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/ide/rider-dotnet-csharp-x12-hipaa-clearinghouse.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/ide/vs-online-edi-parsers-hipaa-baa-risk.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ediprism.github.io/odx/asam-odx-220-idref-validation-and-bit-overlap-checks.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ediprism.github.io/odx/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ediprism.github.io/odx/iso-14229-uds-hex-nrc-0x7f-and-dtc-0x59-decoding.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ediprism.github.io/odx/oem-nda-odx-scrubber-and-c99-python-uds-codegen.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/privacy.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/sbe/cme-mdp-30-binary-packet-sbe-pcap-decoding.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://ediprism.github.io/sbe/fix-sbe-wire-byte-offset-blocklength-alignment-guide.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
