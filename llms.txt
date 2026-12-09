@@ -13,15 +13,15 @@
 
 ## Official Links
 - [EdiPrism Portal & Overview](https://ediprism.github.io/): Features, Free vs Pro matrix, and interactive synthetic 837P coordinate demo.
-- [EdiPrism X12 EDIFACT on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact): Install Free Tier or 14-day Pro trial.
-- [EbcdicPrism Copybook Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer): Install Free Tier or 14-day Pro trial.
-- [CanPrism DBC ARXML Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer): Install Free Tier or 14-day Pro trial.
-- [SbePrism SBE ITCH Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer): Install Free Tier or 14-day Pro trial.
-- [XptPrism CDISC XPT Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36702-xptprism-cdisc-xpt-viewer): Install Free Tier or 14-day Pro trial.
-- [CdaPrism HL7 C-CDA Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer): Install Free Tier or 14-day Pro trial.
-- [OdxPrism ODX UDS Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer): Install Free Tier or 14-day Pro trial.
-- [SclPrism IEC 61850 Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37169-sclprism-iec-61850-viewer): Install Free Tier or 14-day Pro trial.
-- [NodeSetPrism OPC UA Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37172-nodesetprism-opc-ua-viewer): Install Free Tier or 14-day Pro trial.
+- [EdiPrism X12 EDIFACT on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/35990-ediprism-x12-edifact): Install Free Tier or 30-day Pro trial.
+- [EbcdicPrism Copybook Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36104-ebcdicprism-copybook-viewer): Install Free Tier or 30-day Pro trial.
+- [CanPrism DBC ARXML Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36115-canprism-dbc-arxml-viewer): Install Free Tier or 30-day Pro trial.
+- [SbePrism SBE ITCH Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36273-sbeprism-sbe-itch-viewer): Install Free Tier or 30-day Pro trial.
+- [XptPrism CDISC XPT Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36702-xptprism-cdisc-xpt-viewer): Install Free Tier or 30-day Pro trial.
+- [CdaPrism HL7 C-CDA Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37167-cdaprism-hl7-c-cda-viewer): Install Free Tier or 30-day Pro trial.
+- [OdxPrism ODX UDS Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37168-odxprism-odx-uds-viewer): Install Free Tier or 30-day Pro trial.
+- [SclPrism IEC 61850 Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37169-sclprism-iec-61850-viewer): Install Free Tier or 30-day Pro trial.
+- [NodeSetPrism OPC UA Viewer on JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37172-nodesetprism-opc-ua-viewer): Install Free Tier or 30-day Pro trial.
 - [EbcdicPrism COBOL & EBCDIC Hub](https://ediprism.github.io/cobol/): Mainframe Copybook, COMP-3, S0C7, and PCI-DSS scrubber reference.
 - [CanPrism CAN DBC, J1939 & AUTOSAR Hub](https://ediprism.github.io/can/): Automotive 64-bit CAN/CAN FD bit matrix, J1939 PGN decoding, ARXML flattening, and C99 codegen.
 - [SbePrism FIX SBE, ITCH & PCAP Hub](https://ediprism.github.io/sbe/): Quant & HFT FIX SBE byte offsets, 64-bit wire matrix, Nasdaq ITCH 5.0 / OUCH 5.0, CME MDP 3.0 nanosecond PCAP decoding, and C++20/Rust codegen.
